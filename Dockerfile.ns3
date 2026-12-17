@@ -1,0 +1,40 @@
+# NS-3 3.36.1 + BloodVoyagerS (BVS) image that regenerates the raw 1-week nanobot
+# trace (raw_ns3_traces/1_week_trace.csv) from toy_simulation.cc.
+#
+#   docker build -f Dockerfile.ns3 -t iobnt-ns3:3.36.1-bvs .
+#   ./generate_trace_container.sh
+FROM ubuntu:22.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      g++ cmake ninja-build python3 git ca-certificates curl bzip2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ns-3.36.1 release (pinned by checksum)
+ARG NS3_SHA256=7c81c2ff5e25e8a90f4b07a0147cea721401949ff3bd8be4f7976128d3144269
+RUN curl -sSL -o /tmp/ns3.tar.bz2 https://www.nsnam.org/releases/ns-allinone-3.36.1.tar.bz2 \
+    && echo "${NS3_SHA256}  /tmp/ns3.tar.bz2" | sha256sum -c - \
+    && tar xjf /tmp/ns3.tar.bz2 -C /tmp \
+    && mv /tmp/ns-allinone-3.36.1/ns-3.36.1 /opt/ns-3.36.1 \
+    && rm -rf /tmp/ns3.tar.bz2 /tmp/ns-allinone-3.36.1
+
+# BloodVoyagerS module for ns-3.36 (pinned by commit), plus its vasculature.csv
+ARG BVS_COMMIT=8a297b3a9e015e9c31382b051bb002392f94f45b
+RUN git clone -q https://github.com/RegineWendt/blood-voyager-s.git /tmp/bvs \
+    && git -C /tmp/bvs checkout -q ${BVS_COMMIT} \
+    && cp -r /tmp/bvs/blood-voyager-s-ns3.36/blood-voyager-s /opt/ns-3.36.1/src/blood-voyager-s \
+    && cp /tmp/bvs/vasculature.csv /opt/ns-3.36.1/vasculature.csv \
+    && rm -rf /tmp/bvs
+
+# The repo's scenario program (64 nanobots, 604800 s, injection vessel 15)
+COPY toy_simulation.cc /opt/ns-3.36.1/scratch/toy_simulation.cc
+
+# -ffp-contract=off: GCC on aarch64 fuses multiply-adds by default, x86-64 does not;
+# disabling it keeps floating-point results closer to an x86 build.
+WORKDIR /opt/ns-3.36.1
+RUN CXXFLAGS="-ffp-contract=off" ./ns3 configure --enable-modules=blood-voyager-s -G Ninja \
+    && ./ns3 build \
+    && ls build/scratch/ | grep toy_simulation
+
+COPY ns3_run_trace.sh /usr/local/bin/ns3_run_trace.sh
+ENTRYPOINT ["/usr/local/bin/ns3_run_trace.sh"]

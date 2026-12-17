@@ -8,7 +8,7 @@ import copy
 from utils import DataManager
 
 class DigitalPatientEngine:
-    def __init__(self, drug_name='Doxorubicin'):
+    def __init__(self, drug_name):
         self.Q_base = DataManager.get_advection_matrix()
         self.V = np.array([DataManager.VOLUMES.get(i, 1.0) for i in range(21)])
         
@@ -32,18 +32,20 @@ class DigitalPatientEngine:
         micro_steps = 60
         dt = dt_minutes / micro_steps
         
+        # Same mass balance as the former per-region loop, vectorized. Row and
+        # column 0 of Q are zero (1-based zones), so index 0 stays at zero.
+        out_rate = Q_dynamic.sum(axis=1)
+        cz = self.drug['clearance_zone']
+        
         for _ in range(micro_steps):
-            dC_dt = np.zeros(21)
-            for i in range(1, 21):
-                inflow = sum(Q_dynamic[j, i] * self.C[j] for j in range(1, 21))
-                outflow = sum(Q_dynamic[i, j] * self.C[i] for j in range(1, 21))
-                
-                elimination = 0
-                if i == self.drug['clearance_zone']:
-                    elimination = self.drug['k_elim'] * self.C[i] * self.V[i]
-                    
-                source = infusion_rate_pct if i == injection_zone else 0
-                dC_dt[i] = (inflow - outflow - elimination + source) / self.V[i]
+            inflow = Q_dynamic.T @ self.C
+            outflow = out_rate * self.C
+            elimination = np.zeros(21)
+            elimination[cz] = self.drug['k_elim'] * self.C[cz] * self.V[cz]
+            source = np.zeros(21)
+            source[injection_zone] = infusion_rate_pct
+            dC_dt = (inflow - outflow - elimination + source) / self.V
+            dC_dt[0] = 0.0
                 
             self.C += dC_dt * dt
             self.C = np.clip(self.C, 0, None)

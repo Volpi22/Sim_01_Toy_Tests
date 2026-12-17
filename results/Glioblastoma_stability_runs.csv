@@ -1,0 +1,6 @@
+Run,Best Deterministic Return,Best Return Std,Checkpoint,Selected,Seed
+1,42.118202335606746,5.3650469664417635,models/Glioblastoma_drqn_best_run1.pt,False,1
+2,2.4069999149405685,6.4085460688404075,models/Glioblastoma_drqn_best_run2.pt,False,2
+3,40.71216403202461,12.530108314638523,models/Glioblastoma_drqn_best_run3.pt,False,3
+4,43.07790901959869,6.412173349261956,models/Glioblastoma_drqn_best_run4.pt,True,4
+5,40.20535512780925,11.340353875857891,models/Glioblastoma_drqn_best_run5.pt,False,5

@@ -36,6 +36,10 @@ from sklearn.decomposition import PCA
 from environment import PredictiveChemoEnv
 from train import DRQN, CANCER_PROFILES
 
+ABLATION_SCENARIO = "Medium Growth (Typical)"
+PCA_SEED = 42
+PCA_SCENARIO = "Medium Growth (Typical)"
+
 def run_ablation_study(cancer_name, model_path, data_path, num_episodes=100):
     print(f"\n{'='*80}")
     print(f" RUNNING ZERO-MEMORY ABLATION STUDY: {cancer_name}")
@@ -49,7 +53,7 @@ def run_ablation_study(cancer_name, model_path, data_path, num_episodes=100):
         
     # 1. Load Intact Baseline directly from your existing evaluation CSV
     df = pd.read_csv(csv_path)
-    baseline_row = df[df['Scenario'] == 'Medium Growth (Typical)'].iloc[0]
+    baseline_row = df[df['Scenario'] == ABLATION_SCENARIO].iloc[0]
     
     results = {}
     results["Intact LSTM (Loaded)"] = {
@@ -76,18 +80,11 @@ def run_ablation_study(cancer_name, model_path, data_path, num_episodes=100):
     print(f"\nRunning 100 patients with: Ablated Memory (Zeroed)...")
     survivals, mhr_list, mat_list, returns = [], [], [], []
 
-    obs, _ = env.reset(seed=42)
-    ABSOLUTE_BASE_K_ELIM = env.engine.drug['k_elim']
-    ABSOLUTE_BASE_THRESHOLD = env.critical_toxicity_threshold
-
     for ep_idx in range(num_episodes):
         obs, _ = env.reset(seed=42 + ep_idx)
         
-        # Reset to typical baseline
-        env.engine.drug['k_elim'] = ABSOLUTE_BASE_K_ELIM
-        env.critical_toxicity_threshold = ABSOLUTE_BASE_THRESHOLD
-        env.engine.tumor_growth_rate = 0.025
-        env.is_resistant = False 
+        # Same patients and scenario as the intact row (each keeps their own k_elim)
+        env.apply_scenario(ABLATION_SCENARIO)
 
         initial_distance = env.prev_distance
         total_reward = 0.0
@@ -123,7 +120,21 @@ def run_ablation_study(cancer_name, model_path, data_path, num_episodes=100):
         "MER": np.mean(returns)
     }
 
+    os.makedirs("results", exist_ok=True)
+    ablation_csv = f"results/{cancer_name}_ablation_summary.csv"
+    pd.DataFrame([
+        {"Memory": mode, "Scenario": ABLATION_SCENARIO, "Accuracy (%)": v["Accuracy"],
+         "MHR (%)": v["MHR"], "MAT": v["MAT"], "MER": v["MER"]}
+        for mode, v in results.items()
+    ]).to_csv(ablation_csv, index=False)
+    print(f"Saved ablation numbers to {ablation_csv}")
+
     # 3. Plot the comparative bar chart
+    plot_ablation_chart(cancer_name, results)
+
+
+def plot_ablation_chart(cancer_name, results):
+    """Bar chart of intact vs. ablated LSTM; saved as PNG and as vector PDF (paper Fig. 5)."""
     modes = list(results.keys())
     labels = list(results[modes[0]].keys())
     intact_vals = list(results[modes[0]].values())
@@ -162,8 +173,21 @@ def run_ablation_study(cancer_name, model_path, data_path, num_episodes=100):
 
     os.makedirs("results", exist_ok=True)
     plt.savefig(f"results/{cancer_name}_ablation_chart.png", dpi=300, bbox_inches='tight')
+    plt.savefig(f"results/{cancer_name}_ablation_chart.pdf", bbox_inches='tight')
     plt.close()
-    print(f"Saved Ablation Chart to results/{cancer_name}_ablation_chart.png")
+    print(f"Saved Ablation Chart to results/{cancer_name}_ablation_chart.png and .pdf")
+
+
+def plot_ablation_chart_from_csv(cancer_name):
+    """Redraws the ablation chart from results/<X>_ablation_summary.csv (no simulation)."""
+    df = pd.read_csv(f"results/{cancer_name}_ablation_summary.csv")
+    results = {
+        row["Memory"]: {"Accuracy": row["Accuracy (%)"], "MHR": row["MHR (%)"],
+                        "MAT": row["MAT"], "MER": row["MER"]}
+        for _, row in df.iterrows()
+    }
+    plot_ablation_chart(cancer_name, results)
+
 
 def plot_pca_latent_space(cancer_name, model_path, data_path):
     print(f"\n{'='*80}")
@@ -181,7 +205,10 @@ def plot_pca_latent_space(cancer_name, model_path, data_path):
         tumor_zone=CANCER_PROFILES[cancer_name]['zone']
     )
 
-    obs, _ = env.reset(seed=42) # Use a single seed to plot one complete trajectory
+    # One complete trajectory: evaluation patient seed 42 under an explicit scenario,
+    # so the figure caption can state it.
+    obs, _ = env.reset(seed=PCA_SEED)
+    env.apply_scenario(PCA_SCENARIO)
     hidden = None
     terminated, truncated = False, False
     
@@ -243,11 +270,23 @@ def plot_pca_latent_space(cancer_name, model_path, data_path):
 
     os.makedirs("results", exist_ok=True)
     plt.savefig(f"results/{cancer_name}_pca_trajectory.png", dpi=300, bbox_inches='tight')
+    plt.savefig(f"results/{cancer_name}_pca_trajectory.pdf", bbox_inches='tight')
     plt.close()
-    print(f"Saved PCA Trajectory to results/{cancer_name}_pca_trajectory.png")
+    pd.DataFrame([{
+        "Seed": PCA_SEED, "Scenario": PCA_SCENARIO, "Steps": len(pca_x),
+        "PC1 Explained Variance (%)": pca.explained_variance_ratio_[0] * 100,
+        "PC2 Explained Variance (%)": pca.explained_variance_ratio_[1] * 100,
+        "Final Total Toxicity": toxicities[-1],
+    }]).to_csv(f"results/{cancer_name}_pca_summary.csv", index=False)
+    print(f"Saved PCA Trajectory to results/{cancer_name}_pca_trajectory.png/.pdf and _pca_summary.csv")
 
 if __name__ == "__main__":
+    # python model_study.py <cancer>               ablation study + PCA
+    # python model_study.py <cancer> --plot-only   redraw the ablation chart from its CSV
     target_cancer = sys.argv[1] if len(sys.argv) > 1 else "Glioblastoma"
+    if "--plot-only" in sys.argv:
+        plot_ablation_chart_from_csv(target_cancer)
+        sys.exit(0)
     model_file = f"models/{target_cancer}_drqn_best.pt"
     data_file = "datasets/1_week_sampling_schedule.parquet"
     

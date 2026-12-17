@@ -140,14 +140,17 @@ class DataManager:
         
         Q[2, 1] = 5.0; Q[3, 2] = 5.0; Q[1, 4] = 5.0 
         Q[4, 6] = 0.70; Q[4, 9] = 0.50; Q[4, 5] = 3.80
-        Q[5, 11] = 1.25; Q[5, 16] = 1.10; Q[5, 17] = 0.10; Q[5, 18] = 1.35
+        # Region 5 also feeds the liver (14) through a 0.10 L/min hepatic-artery branch,
+        # taken from the 5->18->19 limb, so that region 14 receives 1.35 L/min
+        # (1.25 portal + 0.10 arterial) as it sends to 15, and every region is balanced.
+        Q[5, 11] = 1.25; Q[5, 14] = 0.10; Q[5, 16] = 1.10; Q[5, 17] = 0.10; Q[5, 18] = 1.25
         Q[6, 7] = 0.70; Q[7, 8] = 0.70; Q[8, 20] = 0.70
         Q[9, 10] = 0.50; Q[10, 20] = 0.50
         Q[11, 12] = 1.25; Q[12, 13] = 1.25; Q[13, 14] = 1.25
         Q[14, 15] = 1.35; Q[15, 20] = 1.35                   
         Q[16, 20] = 1.10
         Q[17, 20] = 0.10
-        Q[18, 19] = 1.35; Q[19, 20] = 1.35
+        Q[18, 19] = 1.25; Q[19, 20] = 1.25
         Q[20, 3] = 5.0 
         
         return Q

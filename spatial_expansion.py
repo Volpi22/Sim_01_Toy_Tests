@@ -14,6 +14,7 @@ Usage Example:
 """
 
 import os
+import copy
 import json
 import argparse
 import random
@@ -25,8 +26,8 @@ import torch.optim as optim
 from collections import deque
 
 # Import existing core modules
-from environment import PredictiveChemoEnv
-from train import DRQN, CANCER_PROFILES
+from environment import PredictiveChemoEnv, SCENARIOS, preserve_global_rng
+from train import DRQN, CANCER_PROFILES, SELECTION_SEEDS_START, DEFAULT_SEED, seed_everything
 
 # =========================================================
 # SPATIAL EXPANSION MATRIX
@@ -79,10 +80,11 @@ def apply_spatial_mask(obs, allowed_zones):
             
     return masked_obs
 
+@preserve_global_rng()
 def evaluate_deterministic_masked(env, policy_net, device, allowed_zones, num_seeds=15):
     """Evaluates the policy using masked observations."""
     returns = []
-    for seed in range(42, 42 + num_seeds):
+    for seed in range(SELECTION_SEEDS_START, SELECTION_SEEDS_START + num_seeds):
         obs, _ = env.reset(seed=seed)
         hidden = None
         ep_return = 0.0
@@ -99,8 +101,12 @@ def evaluate_deterministic_masked(env, policy_net, device, allowed_zones, num_se
         returns.append(ep_return)
     return np.mean(returns)
 
-def train_masked_drqn_run(env, allowed_zones, device, params, total_episodes=1000):
+def train_masked_drqn_run(env, allowed_zones, device, params, total_episodes=1000, seed=None):
     """Executes a single training run for a specific spatial topology mask."""
+    if seed is not None:
+        seed_everything(seed)
+        env.action_space.seed(seed)
+        print(f"    Training seed: {seed}")
     policy_net = DRQN(input_dim=64, num_actions=10).to(device)
     target_net = DRQN(input_dim=64, num_actions=10).to(device)
     target_net.load_state_dict(policy_net.state_dict())
@@ -217,11 +223,13 @@ def train_masked_drqn_run(env, allowed_zones, device, params, total_episodes=100
             eval_mean = evaluate_deterministic_masked(env, policy_net, device, allowed_zones, num_seeds=10)
             if eval_mean > best_eval_return:
                 best_eval_return = eval_mean
-                best_state_dict = policy_net.state_dict()
+                # state_dict() returns live references to the parameters; copy it so
+                # later optimizer steps do not overwrite the best checkpoint.
+                best_state_dict = copy.deepcopy(policy_net.state_dict())
                 
     return best_eval_return, best_state_dict
 
-def train_and_select_best_stage(cancer_name, stage_idx, allowed_zones, data_path, params, num_runs=5):
+def train_and_select_best_stage(cancer_name, stage_idx, allowed_zones, data_path, params, num_runs=5, seed=None):
     """Executes the 5-run stability protocol and saves the single best model."""
     print(f"\n{'='*80}")
     print(f" TRAINING STAGE {stage_idx} ({len(allowed_zones)} Zones Active) | Cancer: {cancer_name}")
@@ -239,7 +247,9 @@ def train_and_select_best_stage(cancer_name, stage_idx, allowed_zones, data_path
     
     for run in range(1, num_runs + 1):
         print(f" -> Starting Run {run}/{num_runs}...")
-        run_best_ret, run_best_weights = train_masked_drqn_run(env, allowed_zones, device, params, total_episodes=1000)
+        # Stage s, run r trains with seed + 100*s + r.
+        run_seed = None if seed is None else seed + 100 * stage_idx + run
+        run_best_ret, run_best_weights = train_masked_drqn_run(env, allowed_zones, device, params, total_episodes=1000, seed=run_seed)
         print(f"    Run {run} Best Deterministic Return: {run_best_ret:.2f}")
         
         if run_best_ret > champion_return:
@@ -269,33 +279,14 @@ def evaluate_frozen_stage(cancer_name, stage_idx, allowed_zones, model_path, dat
         tumor_zone=CANCER_PROFILES[cancer_name]['zone']
     )
 
-    scenarios = [
-        "Low Growth (Late-Stage)", "Medium Growth (Typical)", 
-        "High Growth (Early-Stage)", "Resistance (Dead-End)", "Toxicity (Slippery Road)"
-    ]
-    
-    obs, _ = env.reset(seed=42)
-    ABSOLUTE_BASE_K_ELIM = env.engine.drug['k_elim']
-    ABSOLUTE_BASE_THRESHOLD = env.critical_toxicity_threshold
-    
     scenario_results = []
     
-    for scenario in scenarios:
+    for scenario in SCENARIOS:
         metrics = {'survivals': [], 'mhr': [], 'mat': []}
 
         for ep_idx in range(100):
             obs, _ = env.reset(seed=42 + ep_idx)
-            env.engine.drug['k_elim'] = ABSOLUTE_BASE_K_ELIM
-            env.critical_toxicity_threshold = ABSOLUTE_BASE_THRESHOLD
-            env.engine.tumor_growth_rate = 0.025
-            env.is_resistant = False 
-            
-            if scenario == "Low Growth (Late-Stage)": env.engine.tumor_growth_rate = 0.005 
-            elif scenario == "High Growth (Early-Stage)": env.engine.tumor_growth_rate = 0.050 
-            elif scenario == "Resistance (Dead-End)": env.is_resistant = True 
-            elif scenario == "Toxicity (Slippery Road)":
-                env.engine.drug['k_elim'] *= 0.50                          
-                env.critical_toxicity_threshold *= 0.75
+            env.apply_scenario(scenario)  # each patient keeps their own k_elim
 
             initial_distance = env.prev_distance
             hidden = None
@@ -336,6 +327,8 @@ def evaluate_frozen_stage(cancer_name, stage_idx, allowed_zones, model_path, dat
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--cancer", type=str, choices=list(CANCER_PROFILES.keys()), required=True)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED,
+                        help="Base seed: stage s, run r trains with seed + 100*s + r.")
     args = parser.parse_args()
 
     cancer = args.cancer
@@ -362,7 +355,7 @@ if __name__ == "__main__":
         
         # 1. Train 5 models and save the absolute best one
         best_model_path = train_and_select_best_stage(
-            cancer, stage_idx, allowed_zones, data_path, params, num_runs=5
+            cancer, stage_idx, allowed_zones, data_path, params, num_runs=5, seed=args.seed
         )
         
         # 2. Evaluate the champion model across the 100-patient protocol

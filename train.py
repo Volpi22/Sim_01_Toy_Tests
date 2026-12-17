@@ -24,16 +24,18 @@ CLI Arguments:
 
 import os
 import json
+import shutil
 import argparse
 import random
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 import torch.optim as optim
 import optuna
 import matplotlib.pyplot as plt
 from collections import deque
-from environment import PredictiveChemoEnv
+from environment import PredictiveChemoEnv, preserve_global_rng
 from logger import EpisodeLogger
 
 torch.backends.mkldnn.enabled = False            
@@ -45,6 +47,23 @@ CANCER_PROFILES = {
     "Renal_Cell_Carcinoma": {"zone": 16, "drug": "Cisplatin"},
     "Glioblastoma": {"zone": 7, "drug": "Carmustine"}
 }
+
+# Patients used to select checkpoints during training; disjoint from the
+# evaluation patients (seeds 42-141).
+SELECTION_SEEDS_START = 1000
+
+# Base seed of the training runs and the hyperparameter search (--seed).
+DEFAULT_SEED = 0
+
+
+def seed_everything(seed):
+    """Seeds every RNG a training run uses: Python and NumPy (patients, exploration,
+    replay sampling, telemetry errors) and PyTorch (network initialization).
+    Bit-identical repeats also need the same thread count (run_container.sh: 1)."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.use_deterministic_algorithms(True, warn_only=True)
 
 class DRQN(nn.Module):
     def __init__(self, input_dim=64, hidden_dim=128, num_actions=10):
@@ -71,9 +90,10 @@ class EpisodeReplayBuffer:
     def __len__(self):
         return len(self.buffer)
 
+@preserve_global_rng()
 def evaluate_deterministic_policy(env, policy_net, device, num_seeds=15):
     returns = []
-    for seed in range(42, 42 + num_seeds):
+    for seed in range(SELECTION_SEEDS_START, SELECTION_SEEDS_START + num_seeds):
         obs, _ = env.reset(seed=seed)
         hidden = None
         ep_return = 0.0
@@ -89,10 +109,11 @@ def evaluate_deterministic_policy(env, policy_net, device, num_seeds=15):
         returns.append(ep_return)
     return np.mean(returns), np.std(returns)
 
+@preserve_global_rng()
 def run_telemetry_eval(env, policy_net, device, episode_idx, cancer_name, run_suffix=""):
     """Runs a single detailed evaluation and saves the telemetry dashboards."""
     logger = EpisodeLogger()
-    obs, _ = env.reset(seed=42) 
+    obs, _ = env.reset(seed=SELECTION_SEEDS_START)
     hidden = None
     terminated, truncated = False, False
     prev_action = 0
@@ -127,9 +148,14 @@ def run_telemetry_eval(env, policy_net, device, episode_idx, cancer_name, run_su
     logger.save_csv(df, f"results/telemetry/{save_prefix}_log.csv")
     logger.plot_summary(df, f"results/telemetry/{save_prefix}_summary.png")
 
-def train_drqn_specialist(cancer_name, data_path, total_episodes=1000, trial=None, run_suffix="", **kwargs):
+def train_drqn_specialist(cancer_name, data_path, total_episodes=1000, trial=None, run_suffix="", seed=None, **kwargs):
+    if seed is not None:
+        seed_everything(seed)
+        print(f"[INFO] Training seed: {seed}")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     env = PredictiveChemoEnv(schedule_parquet_path=data_path, drug_name=CANCER_PROFILES[cancer_name]['drug'], tumor_zone=CANCER_PROFILES[cancer_name]['zone'])
+    if seed is not None:
+        env.action_space.seed(seed)
 
     policy_net = DRQN(input_dim=64, num_actions=10).to(device)
     target_net = DRQN(input_dim=64, num_actions=10).to(device)
@@ -296,7 +322,8 @@ def train_drqn_specialist(cancer_name, data_path, total_episodes=1000, trial=Non
 
     return best_eval_return, best_eval_std, training_history 
 
-def optuna_objective(trial, cancer_name, data_path):
+def optuna_objective(trial, cancer_name, data_path, seed=None):
+    # Every trial trains with the same seed, so trials differ only by their hyperparameters.
     lr = trial.suggest_float('lr', 1e-5, 1e-3, log=True)
     gamma = trial.suggest_float('gamma', 0.98, 0.999)
     # Batch size 8 is removed for stability. Enforcing larger batch updates.
@@ -310,6 +337,7 @@ def optuna_objective(trial, cancer_name, data_path):
         total_episodes=1000, 
         trial=trial,
         run_suffix="",  
+        seed=seed,
         lr=lr, 
         gamma=gamma, 
         batch_size=batch_size, 
@@ -355,14 +383,14 @@ def run_standard_training(cancer_name, data_path, total_episodes, run_suffix="",
     
     print(f"[INFO] Training plot saved to {plot_path}")
     print(f"Training Complete. Best Deterministic Return: {best_score} ± {best_std}")
-    return best_score
+    return best_score, best_std
 
-def run_stability_check(cancer_name, data_path, total_episodes, num_runs=5, **kwargs):
+def run_stability_check(cancer_name, data_path, total_episodes, num_runs=5, seed=None, **kwargs):
     print(f"\n{'='*80}")
     print(f" STARTING STABILITY CHECK: {num_runs} INDEPENDENT RUNS FOR {cancer_name}")
     print(f"{'='*80}\n")
     
-    scores = []
+    scores, stds = [], []
     for i in range(1, num_runs + 1):
         print(f"\n{'-'*40}")
         print(f" STABILITY RUN {i} / {num_runs}")
@@ -370,14 +398,16 @@ def run_stability_check(cancer_name, data_path, total_episodes, num_runs=5, **kw
         
         run_suffix = f"_run{i}"
         
-        score = run_standard_training(
+        score, std = run_standard_training(
             cancer_name, 
             data_path, 
             total_episodes=total_episodes, 
             run_suffix=run_suffix, 
+            seed=None if seed is None else seed + i,
             **kwargs
         )
         scores.append(score)
+        stds.append(std)
         
     print(f"\n{'='*80}")
     print(f" STABILITY CHECK COMPLETE FOR {cancer_name}")
@@ -386,6 +416,26 @@ def run_stability_check(cancer_name, data_path, total_episodes, num_runs=5, **kw
         print(f" Run {i}: {score:.2f}")
     print(f"----------------------------------------")
     print(f" Mean Return: {np.mean(scores):.2f} ± {np.std(scores):.2f}")
+
+    # Select the run with the highest best deterministic return (on the selection
+    # seeds) and make it the model that evaluate.py and model_study.py load.
+    selected = int(np.argmax(scores)) + 1
+    src = f"models/{cancer_name}_drqn_best_run{selected}.pt"
+    dst = f"models/{cancer_name}_drqn_best.pt"
+    shutil.copyfile(src, dst)
+    print(f" Selected run {selected}: copied {src} -> {dst}")
+
+    os.makedirs("results", exist_ok=True)
+    runs_csv = f"results/{cancer_name}_stability_runs.csv"
+    pd.DataFrame({
+        "Run": range(1, num_runs + 1),
+        "Best Deterministic Return": scores,
+        "Best Return Std": stds,
+        "Checkpoint": [f"models/{cancer_name}_drqn_best_run{i}.pt" for i in range(1, num_runs + 1)],
+        "Selected": [i == selected for i in range(1, num_runs + 1)],
+        "Seed": [None if seed is None else seed + i for i in range(1, num_runs + 1)],
+    }).to_csv(runs_csv, index=False)
+    print(f" Saved per-run best returns to {runs_csv}")
     print(f"{'='*80}\n")
 
 
@@ -395,6 +445,8 @@ if __name__ == "__main__":
     parser.add_argument("--episodes", type=int, default=1000)
     parser.add_argument("--optimize", action="store_true")
     parser.add_argument("--stability_check", action="store_true", help="Run multiple independent training runs to verify stability.")
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED,
+                        help="Base seed: optimization trials use it, stability run i uses seed+i.")
     args = parser.parse_args()
 
     dataset_path = "datasets/1_week_sampling_schedule.parquet"
@@ -411,19 +463,20 @@ if __name__ == "__main__":
             print(f"[INFO] Loading optimized parameters from {param_file}...")
             with open(param_file, 'r') as f:
                 loaded_params = json.load(f)
-            run_stability_check(args.cancer, dataset_path, args.episodes, num_runs=5, **loaded_params)
+            run_stability_check(args.cancer, dataset_path, args.episodes, num_runs=5, seed=args.seed, **loaded_params)
         else:
             print(f"[WARNING] Parameter file {param_file} not found. Running with hardcoded defaults.")
-            run_stability_check(args.cancer, dataset_path, args.episodes, num_runs=5)
+            run_stability_check(args.cancer, dataset_path, args.episodes, num_runs=5, seed=args.seed)
 
     elif args.optimize:
         print(f"Running Optuna Hyperparameter Optimization for {args.cancer}...")
         
         # Wait 5 trials to get a baseline. Do not prune anyone before episode 100. Check every 50.
         pruner = optuna.pruners.MedianPruner(n_startup_trials=5, n_warmup_steps=100, interval_steps=50)
-        study = optuna.create_study(direction='maximize', pruner=pruner)
+        sampler = optuna.samplers.TPESampler(seed=args.seed)
+        study = optuna.create_study(direction='maximize', pruner=pruner, sampler=sampler)
         
-        study.optimize(lambda trial: optuna_objective(trial, args.cancer, dataset_path), n_trials=20)
+        study.optimize(lambda trial: optuna_objective(trial, args.cancer, dataset_path, seed=args.seed), n_trials=20)
         
         best_params = study.best_trial.params
         print(f"\nOptimization Complete! Best Parameters: {best_params}")
@@ -440,7 +493,7 @@ if __name__ == "__main__":
             print(f"[INFO] Loading optimized parameters from {param_file}...")
             with open(param_file, 'r') as f:
                 loaded_params = json.load(f)
-            run_standard_training(args.cancer, dataset_path, args.episodes, **loaded_params)
+            run_standard_training(args.cancer, dataset_path, args.episodes, seed=args.seed, **loaded_params)
         else:
             print(f"[WARNING] Parameter file {param_file} not found. Running with hardcoded defaults.")
-            run_standard_training(args.cancer, dataset_path, args.episodes)
+            run_standard_training(args.cancer, dataset_path, args.episodes, seed=args.seed)

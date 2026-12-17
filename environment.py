@@ -3,12 +3,66 @@ import pandas as pd
 import gymnasium as gym
 from gymnasium import spaces
 from simulation import DigitalPatientEngine
+from utils import DataManager
 import random
+from contextlib import contextmanager
 from utils import debug
 
+
+@contextmanager
+def preserve_global_rng():
+    """Saves and restores the global `random` and NumPy RNG states.
+
+    reset(seed=...) re-seeds both global generators, so an evaluation run in the
+    middle of training would otherwise restart the training stream from the same
+    state after every evaluation. Usable as a decorator.
+    """
+    py_state = random.getstate()
+    np_state = np.random.get_state()
+    try:
+        yield
+    finally:
+        random.setstate(py_state)
+        np.random.set_state(np_state)
+
+# Evaluation scenarios shared by evaluate.py, baselines.py, model_study.py and
+# spatial_expansion.py (see PredictiveChemoEnv.apply_scenario).
+SCENARIOS = [
+    "Low Growth (Late-Stage)",
+    "Medium Growth (Typical)",
+    "High Growth (Early-Stage)",
+    "Resistance (Dead-End)",
+    "Toxicity (Slippery Road)",
+]
+
 class PredictiveChemoEnv(gym.Env):
-    def __init__(self, schedule_parquet_path, drug_name='Doxorubicin', tumor_zone=14):
+    # Localization error of the telemetry (alpha, as in the SIGSPATIAL paper): each
+    # minute, each region's reading is, with probability alpha, one taken in another
+    # region. 'random' draws that region uniformly among the other 19; 'neighbor'
+    # among the regions connected to it in the flow matrix.
+    ALPHA_MODES = ("random", "neighbor")
+
+    def __init__(self, schedule_parquet_path, drug_name, tumor_zone=14,
+                 alpha=0.30, alpha_mode="random", alpha_on_drug=True, beta_drug=0.01):
         super(PredictiveChemoEnv, self).__init__()
+        if alpha_mode not in self.ALPHA_MODES:
+            raise ValueError(f"Unknown alpha_mode: {alpha_mode}")
+        self.alpha = alpha
+        self.alpha_mode = alpha_mode
+        self.alpha_on_drug = alpha_on_drug
+        # Measurement noise on drug concentration, the same rule as beta in the
+        # dataset (dataset_generation.py): with probability beta_drug a region's
+        # reading is the value of another region (uniform among the other 19).
+        self.beta_drug = beta_drug
+        self.beta_sources = [np.array([j for j in range(20) if j != i]) for i in range(20)]
+        # Candidate source regions for each region (0-based indices).
+        Q = DataManager.get_advection_matrix()[1:, 1:]
+        if alpha_mode == "neighbor":
+            connected = (Q > 0) | (Q.T > 0)
+            self.alpha_sources = [np.flatnonzero(connected[i]) for i in range(20)]
+        else:
+            self.alpha_sources = [np.array([j for j in range(20) if j != i]) for i in range(20)]
+        self.obs_rng = np.random.default_rng(0)
         
         self.schedule_df = pd.read_parquet(schedule_parquet_path)
         self.max_available_minute = len(self.schedule_df) - 255 
@@ -28,7 +82,7 @@ class PredictiveChemoEnv(gym.Env):
             low=-10.0, high=10.0, 
             shape=(64,), dtype=np.float32
         )
-        self.engine = DigitalPatientEngine()
+        self.engine = DigitalPatientEngine(drug_name=self.drug_name)
         
         # ---------------------------------------------------------
         # CONFIGURABLE CLINICAL & REWARD CONSTANTS
@@ -40,7 +94,11 @@ class PredictiveChemoEnv(gym.Env):
         self.safe_toxicity_threshold = 30.0
         self.toxicity_scale = 0.05 
         self.efficacy_scale = 500.0
-        self.critical_toxicity_threshold = 50.0 
+        self.base_critical_toxicity_threshold = 50.0
+        self.critical_toxicity_threshold = self.base_critical_toxicity_threshold
+        # When False, crossing the threshold no longer ends the episode (used by
+        # the clinical baselines), but the threshold still drives the stress response.
+        self.allow_termination = True
         
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
@@ -54,13 +112,19 @@ class PredictiveChemoEnv(gym.Env):
         
         self.patient_clearance_factor = np.random.uniform(0.80, 1.20)
         
-        self.engine = DigitalPatientEngine()
+        self.engine = DigitalPatientEngine(drug_name=self.drug_name)
         self.engine.drug['k_elim'] *= self.patient_clearance_factor
+        # This patient's own elimination rate; apply_scenario() restores it.
+        self.patient_k_elim = self.engine.drug['k_elim']
+        self.critical_toxicity_threshold = self.base_critical_toxicity_threshold
         
         self.engine.tumor_growth_rate = np.random.uniform(0.015, 0.035)
         
         # Renamed from organ_recovery_rate for mathematical clarity
         self.toxicity_retention = np.random.uniform(0.93, 0.97)
+        # Separate stream for the telemetry localization error, drawn after the
+        # patient parameters so those stay the same for a given seed.
+        self.obs_rng = np.random.default_rng(np.random.randint(0, 2**31 - 1))
         
         self.current_step = 0
         self.max_steps = 240
@@ -82,12 +146,35 @@ class PredictiveChemoEnv(gym.Env):
             ((initial_temp - self.mu_B_temp[tz_idx]) / 0.2)**2
         )
         
-        self.last_valid_ph = np.copy(self.session_data[15, 0:20])
-        self.last_valid_temp = np.copy(self.session_data[15, 20:40])
-        self.last_valid_tox = np.zeros(20)
+        self.last_valid_ph, self.last_valid_temp, self.last_valid_tox = self._misattribute(
+            self.session_data[15, 0:20], self.session_data[15, 20:40], np.zeros(20))
         
         self.is_resistant = False 
         return self._get_obs(), {}
+
+    def apply_scenario(self, scenario):
+        """Applies an evaluation scenario to the patient drawn by the last reset().
+
+        Modifiers start from this patient's own k_elim and the base threshold, so
+        each evaluation patient keeps their own clearance (the toxicity scenario
+        halves it).
+        """
+        if scenario not in SCENARIOS:
+            raise ValueError(f"Unknown scenario: {scenario}")
+        self.engine.drug['k_elim'] = self.patient_k_elim
+        self.critical_toxicity_threshold = self.base_critical_toxicity_threshold
+        self.engine.tumor_growth_rate = 0.025
+        self.is_resistant = False
+
+        if scenario == "Low Growth (Late-Stage)":
+            self.engine.tumor_growth_rate = 0.005
+        elif scenario == "High Growth (Early-Stage)":
+            self.engine.tumor_growth_rate = 0.050
+        elif scenario == "Resistance (Dead-End)":
+            self.is_resistant = True
+        elif scenario == "Toxicity (Slippery Road)":
+            self.engine.drug['k_elim'] *= 0.50
+            self.critical_toxicity_threshold *= 0.75
 
     def _calc_tumor_distance(self, current_ph, current_temp):
         tz_idx = self.tumor_zone - 1
@@ -95,14 +182,46 @@ class PredictiveChemoEnv(gym.Env):
         z_temp = (current_temp[tz_idx] - self.mu_B_temp[tz_idx]) / 0.2
         return np.sqrt(z_ph**2 + z_temp**2)
 
+    def _misattribute(self, ph, temp, tox):
+        """Applies the telemetry errors to one minute of readings. Returns copies.
+
+        alpha: a misattributed region reports the reading (pH and temperature
+        together) of a source region; drug concentration too if alpha_on_drug.
+        beta_drug: then, each region's drug reading is, with probability beta_drug,
+        the reading of another region.
+        """
+        ph, temp, tox = np.copy(ph), np.copy(temp), np.copy(tox)
+        wrong = np.zeros(20, dtype=bool)
+        if self.alpha > 0.0:
+            wrong = self.obs_rng.random(20) < self.alpha
+            src = np.arange(20)
+            for i in np.flatnonzero(wrong):
+                src[i] = self.obs_rng.choice(self.alpha_sources[i])
+            ph, temp = ph[src], temp[src]
+            if self.alpha_on_drug:
+                tox = tox[src]
+        noisy = np.zeros(20, dtype=bool)
+        if self.beta_drug > 0.0:
+            noisy = self.obs_rng.random(20) < self.beta_drug
+            src = np.arange(20)
+            for i in np.flatnonzero(noisy):
+                src[i] = self.obs_rng.choice(self.beta_sources[i])
+            tox = tox[src]
+        self.last_alpha_wrong = wrong
+        self.last_beta_drug_wrong = noisy
+        return ph, temp, tox
+
     def _get_obs(self):
         z_ph = (self.last_valid_ph - self.mu_B_ph) / 0.05
         z_temp = (self.last_valid_temp - self.mu_B_temp) / 0.2
         norm_tox = self.last_valid_tox / self.engine.drug['C_safe']
-        norm_total_tox = self.total_toxicity / self.critical_toxicity_threshold
+        # Normalized by the nominal T_max in every scenario; the scenario limit is
+        # only used for the crash check in step().
+        norm_total_tox = self.total_toxicity / self.base_critical_toxicity_threshold
         
+        # The clearance-organ concentration is read through the same telemetry.
         clearance_idx = self.engine.drug['clearance_zone'] - 1
-        clearance_conc = self.engine.C[clearance_idx + 1] / self.engine.drug['C_safe']
+        clearance_conc = self.last_valid_tox[clearance_idx] / self.engine.drug['C_safe']
         
         obs = np.concatenate([
             z_ph, z_temp, norm_tox, 
@@ -123,7 +242,7 @@ class PredictiveChemoEnv(gym.Env):
             
         self.current_dose = new_dose
         
-        stress_factor = min(0.30, 0.30 * (self.total_toxicity / self.critical_toxicity_threshold))
+        stress_factor = min(0.30, 0.30 * (self.total_toxicity / self.base_critical_toxicity_threshold))
         cardiac_multiplier = 1.0 + stress_factor
         
         # Capture pre-step mass
@@ -164,9 +283,10 @@ class PredictiveChemoEnv(gym.Env):
         self.total_toxicity = (self.total_toxicity * self.toxicity_retention) + step_tox      
         true_tox = self.engine.C[1:21]
         
-        self.last_valid_ph = np.copy(true_ph)
-        self.last_valid_temp = np.copy(true_temp)
-        self.last_valid_tox = np.copy(true_tox)
+        # The agent observes the telemetry with the localization error; reward and
+        # toxicity bookkeeping below use the true values.
+        self.last_valid_ph, self.last_valid_temp, self.last_valid_tox = self._misattribute(
+            true_ph, true_temp, true_tox)
 
         # Distance bookkeeping
         curr_dist = self._calc_tumor_distance(true_ph, true_temp)
@@ -192,7 +312,7 @@ class PredictiveChemoEnv(gym.Env):
         truncated = self.current_step >= self.max_steps 
         
         terminal_penalty = 0.0
-        if self.total_toxicity > self.critical_toxicity_threshold:
+        if self.allow_termination and self.total_toxicity > self.critical_toxicity_threshold:
             terminated = True
             terminal_penalty = 100.0
             reward_raw -= terminal_penalty  

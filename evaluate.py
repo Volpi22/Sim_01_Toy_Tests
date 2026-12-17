@@ -34,32 +34,15 @@ from environment import PredictiveChemoEnv
 from train import DRQN, CANCER_PROFILES
 
 # Inside evaluate.py
-def run_scenario(env, model, device, scenario_name):
-    obs, _ = env.reset()
-    
-    # 1. Capture pure baselines
-    baseline_k_elim = env.engine.drug['k_elim']
-    baseline_threshold = env.critical_toxicity_threshold
-    tz_idx = env.tumor_zone - 1  # [NEW] Get the tumor zone index for the observation array
-    
-    # 2. Reset environment to pure baselines BEFORE applying scenario modifiers
-    env.engine.drug['k_elim'] = baseline_k_elim
-    env.critical_toxicity_threshold = baseline_threshold
-    env.engine.tumor_growth_rate = 0.025
-    env.is_resistant = False 
-    
-    # 3. Apply scenario-specific mutations
-    if scenario_name == "Low Growth (Late-Stage)":
-        env.engine.tumor_growth_rate = 0.005 
-    elif scenario_name == "Medium Growth (Typical)":
-        env.engine.tumor_growth_rate = 0.025 
-    elif scenario_name == "High Growth (Early-Stage)":
-        env.engine.tumor_growth_rate = 0.050 
-    elif scenario_name == "Resistance (Dead-End)":
-        env.is_resistant = True 
-    elif scenario_name == "Toxicity (Slippery Road)":
-        env.engine.drug['k_elim'] *= 0.50                          
-        env.critical_toxicity_threshold *= 0.75
+# Dashboard patient: the same seed for every scenario, so the columns differ only by
+# the scenario (and the run is reproducible).
+DASHBOARD_SEED = 42
+
+def run_scenario(env, model, device, scenario_name, seed=DASHBOARD_SEED):
+    obs, _ = env.reset(seed=seed)
+    tz_idx = env.tumor_zone - 1
+    cz_idx = env.engine.drug['clearance_zone'] - 1
+    env.apply_scenario(scenario_name)
         
     hidden = None
     terminated = False
@@ -67,9 +50,12 @@ def run_scenario(env, model, device, scenario_name):
     total_reward = 0
     max_tox_observed = 0.0
     
+    # 'obs_*' are the readings the agent received (with the alpha/beta telemetry
+    # errors applied in PredictiveChemoEnv); 'true_*' are the simulated values.
     history = {
-        'time': [], 'tumor_ph': [], 'tumor_temp': [],
-        'clearance_temp': [], 'clearance_ph': [], 'dose': [], 'toxicity': []
+        'time': [], 'obs_tumor_ph': [], 'obs_tumor_temp': [], 'true_tumor_ph': [], 'true_tumor_temp': [],
+        'obs_clearance_temp': [], 'true_clearance_temp': [], 'dose': [], 'toxicity': [],
+        'healthy_ph': env.mu_B_ph[tz_idx], 'healthy_temp': env.mu_B_temp[tz_idx],
     }
     action_counts = np.zeros(10)
     
@@ -88,7 +74,7 @@ def run_scenario(env, model, device, scenario_name):
         action_counts[action] += 1
         next_obs, reward, terminated, truncated, info = env.step(action)
 
-        current_tox = next_obs[60] * env.critical_toxicity_threshold
+        current_tox = env.total_toxicity
         max_tox_observed = max(max_tox_observed, current_tox)
         
         # [NEW] Step-by-step diagnostic log 
@@ -106,34 +92,15 @@ def run_scenario(env, model, device, scenario_name):
         
         print(f"{env.current_step:<4} | {action:<3} | {env.current_dose*100:>3.0f}% | {ce:>5.2f} | {hill:>5.2f} | {kill:>6.4f} | {growth:>6.4f} | {mass:>5.3f} | {dmass:>7.4f} | {dist:>5.2f} | {ddist:>7.4f} | {reward:>6.2f} | {q_str}")
         
-        # [NEW] Introduce the alpha and beta variability for the dashboard plots
-        
-        # 1. Pull the EXACT noisy observation the agent saw for the tumor
-        # obs[0:20] is pH, obs[20:40] is Temp
-        noisy_tumor_ph = next_obs[tz_idx]
-        noisy_tumor_temp = next_obs[20 + tz_idx]
-        
-        # 2. Simulate the alpha/beta noise for the clearance organ telemetry
-        def simulate_sensor_noise(true_val, beta, alpha, baseline):
-            # Beta: Precision error (Gaussian noise)
-            val = true_val + np.random.normal(0, beta)
-            # Alpha: Localization error (30% chance to mix with healthy baseline flow)
-            if np.random.rand() < alpha:
-                val = (val + baseline) / 2.0 
-            return val
-            
-        noisy_clearance_ph = simulate_sensor_noise(info['clearance_ph'], beta=0.10, alpha=0.30, baseline=7.4)
-        noisy_clearance_temp = simulate_sensor_noise(info['clearance_temp'], beta=0.01, alpha=0.30, baseline=37.0)
-
         history['time'].append(env.current_step)
-        
-        # [UPDATED] Append the noisy data instead of the flat ground truth
-        history['tumor_ph'].append(noisy_tumor_ph)
-        history['tumor_temp'].append(noisy_tumor_temp)
-        history['clearance_temp'].append(noisy_clearance_temp)
-        history['clearance_ph'].append(noisy_clearance_ph) 
-        history['toxicity'].append(next_obs[60] * env.critical_toxicity_threshold) 
-        history['dose'].append(next_obs[61] * 100)
+        history['obs_tumor_ph'].append(env.last_valid_ph[tz_idx])
+        history['obs_tumor_temp'].append(env.last_valid_temp[tz_idx])
+        history['true_tumor_ph'].append(info['real_ph'])
+        history['true_tumor_temp'].append(info['real_temp'])
+        history['obs_clearance_temp'].append(env.last_valid_temp[cz_idx])
+        history['true_clearance_temp'].append(info['clearance_temp'])
+        history['toxicity'].append(env.total_toxicity)
+        history['dose'].append(env.current_dose * 100)
         
         obs = next_obs
         total_reward += reward
@@ -170,35 +137,14 @@ def run_frozen_ai_evaluation(cancer_name, model_path, data_path, num_episodes=10
     scenario_results = []
     raw_episode_data = []
 
-    # [FIX] Capture absolute baseline constants ONCE outside the loops
-    obs, _ = env.reset(seed=42)
-    ABSOLUTE_BASE_K_ELIM = env.engine.drug['k_elim']
-    ABSOLUTE_BASE_THRESHOLD = env.critical_toxicity_threshold
-
     for scenario in scenarios:
         print(f"Running Frozen 100-Patient Protocol for: {scenario}...")
         metrics = {'survivals': [], 'mhr': [], 'mat': [], 'returns': []}
 
         for ep_idx in range(num_episodes):
             obs, _ = env.reset(seed=42 + ep_idx)
-            
-            # [FIX] Reset environment to absolute baselines BEFORE applying scenario modifiers
-            env.engine.drug['k_elim'] = ABSOLUTE_BASE_K_ELIM
-            env.critical_toxicity_threshold = ABSOLUTE_BASE_THRESHOLD
-            env.engine.tumor_growth_rate = 0.025
-            env.is_resistant = False 
-            
-            if scenario == "Low Growth (Late-Stage)":
-                env.engine.tumor_growth_rate = 0.005 
-            elif scenario == "Medium Growth (Typical)":
-                env.engine.tumor_growth_rate = 0.025 
-            elif scenario == "High Growth (Early-Stage)":
-                env.engine.tumor_growth_rate = 0.050 
-            elif scenario == "Resistance (Dead-End)":
-                env.is_resistant = True 
-            elif scenario == "Toxicity (Slippery Road)":
-                env.engine.drug['k_elim'] *= 0.50                          
-                env.critical_toxicity_threshold *= 0.75
+            # Each patient keeps their own k_elim; the scenario is applied on top.
+            env.apply_scenario(scenario)
 
             initial_distance = env.prev_distance
             hidden = None
@@ -283,11 +229,6 @@ def evaluate_specialist(cancer_name, model_path, data_path):
         "Toxicity (Slippery Road)"
     ]
     results = {}
-    env.reset()
-    
-    tz_idx = env.tumor_zone - 1
-    healthy_baseline_ph = env.mu_B_ph[tz_idx]
-    healthy_baseline_temp = env.mu_B_temp[tz_idx]
 
     for scenario in scenarios:
         print(f"Running Scenario: {scenario}...")
@@ -310,9 +251,9 @@ def evaluate_specialist(cancer_name, model_path, data_path):
             f.write(f"Total Reward  : {res['reward']:.2f}\n")
             f.write(f"Final Toxicity: {res['final_tox']:.2f} / {res['threshold']:.1f}\n\n")
             
-    plot_comparative_dashboard(cancer_name, results, scenarios, healthy_baseline_ph, healthy_baseline_temp)
+    plot_comparative_dashboard(cancer_name, results, scenarios)
 
-def plot_comparative_dashboard(cancer_name, results, scenarios, healthy_ph, healthy_temp):
+def plot_comparative_dashboard(cancer_name, results, scenarios):
     plt.style.use('dark_background')
     num_cols = len(scenarios)
     fig, axs = plt.subplots(4, num_cols, figsize=(5 * num_cols, 14), sharex='col', sharey='row')
@@ -321,22 +262,26 @@ def plot_comparative_dashboard(cancer_name, results, scenarios, healthy_ph, heal
     for col, scenario in enumerate(scenarios):
         history = results[scenario]['history']
         threshold = results[scenario]['threshold']
-        smoothed_clearance = pd.Series(history['clearance_temp']).rolling(window=10, min_periods=1).mean()
+        smoothed_clearance = pd.Series(history['obs_clearance_temp']).rolling(window=10, min_periods=1).mean()
         
         axs[0, col].set_title(scenario, fontsize=14, fontweight='bold', pad=10)
         
-        axs[0, col].plot(history['time'], history['tumor_ph'], color='#00FFFF', linewidth=2) 
-        axs[0, col].axhline(y=healthy_ph, color='#32CD32', linestyle='--', alpha=0.8) 
+        axs[0, col].plot(history['time'], history['obs_tumor_ph'], color='#00FFFF', linewidth=0.8, alpha=0.5, label='Tumor (telemetry)')
+        axs[0, col].plot(history['time'], history['true_tumor_ph'], color='#00FFFF', linewidth=2, label='Tumor (true)')
+        axs[0, col].axhline(y=history['healthy_ph'], color='#32CD32', linestyle='--', alpha=0.8, label='Healthy baseline')
         axs[0, col].grid(True, alpha=0.15)
-        if col == 0: axs[0, col].set_ylabel('Tumor pH')
+        if col == 0:
+            axs[0, col].set_ylabel('Tumor pH')
+            axs[0, col].legend(loc='lower right', fontsize=9)
 
-        axs[1, col].plot(history['time'], history['tumor_temp'], color='#FF4500', linewidth=2, label='Tumor') 
-        axs[1, col].plot(history['time'], smoothed_clearance, color='#FFD700', linewidth=2, alpha=0.8, label='Clearance Organ (Smoothed)') 
-        axs[1, col].axhline(y=healthy_temp, color='#32CD32', linestyle='--', alpha=0.8)
+        axs[1, col].plot(history['time'], history['obs_tumor_temp'], color='#FF4500', linewidth=0.8, alpha=0.5, label='Tumor (telemetry)')
+        axs[1, col].plot(history['time'], history['true_tumor_temp'], color='#FF4500', linewidth=2, label='Tumor (true)')
+        axs[1, col].plot(history['time'], smoothed_clearance, color='#FFD700', linewidth=2, alpha=0.8, label='Clearance organ (telemetry, 10-min mean)')
+        axs[1, col].axhline(y=history['healthy_temp'], color='#32CD32', linestyle='--', alpha=0.8)
         axs[1, col].grid(True, alpha=0.15)
         if col == 0: 
             axs[1, col].set_ylabel('Temp (°C)')
-            axs[1, col].legend(loc='upper right', fontsize=10)
+            axs[1, col].legend(loc='upper right', fontsize=9)
 
         axs[2, col].step(history['time'], history['dose'], color='#FF00FF', linewidth=2, where='post') 
         axs[2, col].set_ylim(-5, 115) 
@@ -348,7 +293,7 @@ def plot_comparative_dashboard(cancer_name, results, scenarios, healthy_ph, heal
         axs[3, col].axhline(y=threshold, color='#FF0000', linestyle='-', linewidth=2, alpha=0.7)
         axs[3, col].grid(True, alpha=0.15)
         axs[3, col].set_xlabel('Simulation Time (Minutes)')
-        if col == 0: axs[3, col].set_ylabel('Systemic Toxicity')
+        if col == 0: axs[3, col].set_ylabel('Systemic Toxicity (T_acc)')
 
     plt.tight_layout(rect=[0, 0, 1, 0.96])
     save_path = f"results/{cancer_name}_stress_dashboard.png"

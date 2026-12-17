@@ -1,0 +1,15 @@
+[2026-11-30T14:01:38+00:00] START 1_optimize: python train.py --cancer Glioblastoma --optimize --seed 0
+[2026-11-30T15:32:45+00:00] DONE  1_optimize
+[2026-11-30T15:32:45+00:00] START 2_stability_check: python train.py --cancer Glioblastoma --stability_check --seed 0
+[2026-11-30T16:06:04+00:00] DONE  2_stability_check
+[2026-11-30T16:06:04+00:00] START 3_frozen_eval: python evaluate.py --cancer Glioblastoma --frozen
+[2026-11-30T16:08:05+00:00] DONE  3_frozen_eval
+[2026-11-30T16:08:05+00:00] START 4_dashboard: python evaluate.py --cancer Glioblastoma
+[2026-11-30T16:08:13+00:00] DONE  4_dashboard
+[2026-11-30T16:08:13+00:00] START 5_baselines: python baselines.py --cancer Glioblastoma
+[2026-11-30T16:11:29+00:00] DONE  5_baselines
+[2026-11-30T16:11:29+00:00] START 6_model_study: python model_study.py Glioblastoma
+[2026-11-30T16:11:56+00:00] DONE  6_model_study
+[2026-11-30T16:11:56+00:00] START 7_spatial: python spatial_expansion.py --cancer Glioblastoma --seed 0
+[2026-11-30T18:08:25+00:00] DONE  7_spatial
+[2026-11-30T18:08:25+00:00] ALL DONE
