@@ -10,12 +10,15 @@ import numpy as np
 import random
 from utils import DataManager, ProcessorUtils, StatsUtils, EnergyModel
 
-RAW_NS3_TRACE = os.path.expanduser("~/EXPERIMENTS/Sim_01_Toy_Tests/raw_ns3_traces/1_week_trace.csv")
+# Written by generate_trace_container.sh (NS-3 3.36.1 + BloodVoyagerS container)
+RAW_NS3_TRACE = os.path.join("raw_ns3_traces", "1_week_trace.csv")
 OUTPUT_DIR = "datasets"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "1_week_sampling_schedule.parquet")
 
 class IoBNT_DataExtractor:
     def __init__(self, alpha=0.30, beta_ph=0.10, beta_temp=0.01):
+        # alpha (localization error) is not applied here: it is applied per region
+        # and minute in PredictiveChemoEnv (environment.py).
         self.alpha = alpha
         self.beta_ph = beta_ph
         self.beta_temp = beta_temp

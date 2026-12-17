@@ -1,0 +1,1562 @@
+Running on CPU
+[INFO] Loading optimized parameters from config/Glioblastoma_best_params.json...
+
+================================================================================
+ STARTING STABILITY CHECK: 5 INDEPENDENT RUNS FOR Glioblastoma
+================================================================================
+
+
+----------------------------------------
+ STABILITY RUN 1 / 5
+----------------------------------------
+Starting Standard Training for Glioblastoma...
+Using Parameters: {'seed': 1, 'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+[INFO] Training seed: 1
+Ep   20 | Rew:    -9.2 | Surv: DEAD  | Tox:  51.3 | Mass: 0.8511 | UniqA: 10 | Loss:  0.07 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.80
+Ep   30 | Rew:    -8.0 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5326 | UniqA: 10 | Loss:  0.06 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.71
+Ep   40 | Rew:    -9.7 | Surv: DEAD  | Tox:  51.1 | Mass: 0.7954 | UniqA: 10 | Loss:  0.07 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.63
+Ep   50 | Rew:    -7.4 | Surv: DEAD  | Tox:  50.3 | Mass: 0.4949 | UniqA: 10 | Loss:  0.09 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.57
+>>> EVALUATION EP   50 | Det. Return:   -2.29 ±  5.53  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.714 |     +0.899
+ Toxicity             |     +0.469 |     +0.582
+ Distance             |     +0.155 |     +0.119
+ Hill                 |     +0.505 |     +0.582
+ Mass                 |     -0.298 |     -0.453
+Ep   60 | Rew:    -5.1 | Surv: DEAD  | Tox:  50.3 | Mass: 0.6750 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.51
+Ep   70 | Rew:   -14.2 | Surv: DEAD  | Tox:  50.8 | Mass: 0.7061 | UniqA:  9 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.02 | Eps: 0.45
+Ep   80 | Rew:    -7.6 | Surv: DEAD  | Tox:  50.7 | Mass: 0.4677 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.02 | Eps: 0.40
+Ep   90 | Rew:    -0.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.3806 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.02 | Eps: 0.36
+Ep  100 | Rew:   -14.8 | Surv: DEAD  | Tox:  50.5 | Mass: 0.7324 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.32
+>>> EVALUATION EP  100 | Det. Return:   -8.34 ±  3.78
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.507 |     +0.843
+ Toxicity             |     -0.069 |     +0.103
+ Distance             |     +0.082 |     +0.184
+ Hill                 |     +0.049 |     +0.103
+ Mass                 |     +0.330 |     +0.032
+Ep  110 | Rew:    -9.3 | Surv: DEAD  | Tox:  50.9 | Mass: 0.7730 | UniqA:  8 | Loss:  0.05 | AvgQ:  -0.2 | ∇LSTM: 0.02 | Eps: 0.29
+Ep  120 | Rew:   -13.4 | Surv: DEAD  | Tox:  50.3 | Mass: 0.7919 | UniqA:  9 | Loss:  0.06 | AvgQ:  -0.2 | ∇LSTM: 0.03 | Eps: 0.26
+Ep  130 | Rew:    -3.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4278 | UniqA:  9 | Loss:  0.03 | AvgQ:  -0.3 | ∇LSTM: 0.02 | Eps: 0.23
+Ep  140 | Rew:    -7.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6102 | UniqA:  8 | Loss:  0.04 | AvgQ:  -0.4 | ∇LSTM: 0.03 | Eps: 0.20
+Ep  150 | Rew:   -12.6 | Surv: DEAD  | Tox:  50.4 | Mass: 0.8972 | UniqA:  8 | Loss:  0.04 | AvgQ:  -0.4 | ∇LSTM: 0.03 | Eps: 0.18
+>>> EVALUATION EP  150 | Det. Return:   -8.70 ±  3.64
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.506 |     +0.842
+ Toxicity             |     -0.086 |     +0.082
+ Distance             |     +0.063 |     +0.133
+ Hill                 |     +0.033 |     +0.082
+ Mass                 |     +0.346 |     +0.053
+Ep  160 | Rew:    -6.1 | Surv: DEAD  | Tox:  51.3 | Mass: 0.6620 | UniqA: 10 | Loss:  0.02 | AvgQ:  -0.5 | ∇LSTM: 0.01 | Eps: 0.16
+Ep  170 | Rew:   -12.0 | Surv: DEAD  | Tox:  50.6 | Mass: 0.8506 | UniqA:  8 | Loss:  0.02 | AvgQ:  -0.6 | ∇LSTM: 0.02 | Eps: 0.14
+Ep  180 | Rew:   -10.2 | Surv: DEAD  | Tox:  50.5 | Mass: 0.8178 | UniqA:  6 | Loss:  0.02 | AvgQ:  -0.6 | ∇LSTM: 0.02 | Eps: 0.13
+Ep  190 | Rew:   -12.7 | Surv: DEAD  | Tox:  50.9 | Mass: 0.7343 | UniqA:  9 | Loss:  0.02 | AvgQ:  -0.6 | ∇LSTM: 0.03 | Eps: 0.12
+Ep  200 | Rew:    -7.2 | Surv: DEAD  | Tox:  50.6 | Mass: 0.4936 | UniqA:  8 | Loss:  0.02 | AvgQ:  -0.7 | ∇LSTM: 0.03 | Eps: 0.10
+>>> EVALUATION EP  200 | Det. Return:   -8.93 ±  4.05
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.576 |     +0.884
+ Toxicity             |     -0.001 |     +0.200
+ Distance             |     +0.139 |     +0.274
+ Hill                 |     +0.107 |     +0.200
+ Mass                 |     +0.249 |     -0.065
+Ep  210 | Rew:    -8.6 | Surv: DEAD  | Tox:  50.8 | Mass: 0.5392 | UniqA: 10 | Loss:  0.02 | AvgQ:  -0.8 | ∇LSTM: 0.06 | Eps: 0.09
+Ep  220 | Rew:    -6.1 | Surv: DEAD  | Tox:  51.2 | Mass: 0.6710 | UniqA:  6 | Loss:  0.02 | AvgQ:  -0.7 | ∇LSTM: 0.08 | Eps: 0.08
+Ep  230 | Rew:   -13.5 | Surv: DEAD  | Tox:  50.7 | Mass: 0.6252 | UniqA:  8 | Loss:  0.02 | AvgQ:  -0.8 | ∇LSTM: 0.05 | Eps: 0.07
+Ep  240 | Rew:    -6.5 | Surv: DEAD  | Tox:  50.5 | Mass: 0.5498 | UniqA:  6 | Loss:  0.01 | AvgQ:  -0.8 | ∇LSTM: 0.06 | Eps: 0.07
+Ep  250 | Rew:   -11.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6630 | UniqA:  8 | Loss:  0.02 | AvgQ:  -0.9 | ∇LSTM: 0.04 | Eps: 0.06
+>>> EVALUATION EP  250 | Det. Return:   -7.73 ±  3.48
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.633 |     +0.931
+ Toxicity             |     -0.022 |     +0.209
+ Distance             |     +0.121 |     +0.264
+ Hill                 |     +0.084 |     +0.209
+ Mass                 |     +0.268 |     -0.054
+Ep  260 | Rew:    -6.0 | Surv: DEAD  | Tox:  50.8 | Mass: 0.5175 | UniqA:  7 | Loss:  0.02 | AvgQ:  -1.0 | ∇LSTM: 0.12 | Eps: 0.05
+Ep  270 | Rew:   -12.8 | Surv: DEAD  | Tox:  50.1 | Mass: 0.8934 | UniqA:  6 | Loss:  0.02 | AvgQ:  -1.0 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  280 | Rew:   -10.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7994 | UniqA:  6 | Loss:  0.02 | AvgQ:  -1.0 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  290 | Rew:   -11.2 | Surv: DEAD  | Tox:  50.2 | Mass: 0.8259 | UniqA:  7 | Loss:  0.03 | AvgQ:  -1.0 | ∇LSTM: 0.17 | Eps: 0.05
+Ep  300 | Rew:   -10.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6446 | UniqA:  6 | Loss:  0.02 | AvgQ:  -1.1 | ∇LSTM: 0.15 | Eps: 0.05
+>>> EVALUATION EP  300 | Det. Return:   -8.55 ±  4.27
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.550 |     +0.857
+ Toxicity             |     +0.207 |     +0.329
+ Distance             |     +0.262 |     +0.308
+ Hill                 |     +0.295 |     +0.329
+ Mass                 |     +0.056 |     -0.169
+Ep  310 | Rew:    -9.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7874 | UniqA:  7 | Loss:  0.02 | AvgQ:  -1.1 | ∇LSTM: 0.19 | Eps: 0.05
+Ep  320 | Rew:   -10.5 | Surv: DEAD  | Tox:  50.9 | Mass: 0.6729 | UniqA:  8 | Loss:  0.01 | AvgQ:  -1.2 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  330 | Rew:   -12.8 | Surv: DEAD  | Tox:  50.2 | Mass: 0.8683 | UniqA:  4 | Loss:  0.02 | AvgQ:  -1.1 | ∇LSTM: 0.11 | Eps: 0.05
+Ep  340 | Rew:     3.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.2470 | UniqA:  9 | Loss:  0.02 | AvgQ:  -1.0 | ∇LSTM: 0.18 | Eps: 0.05
+Ep  350 | Rew:   -10.5 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6711 | UniqA:  9 | Loss:  0.01 | AvgQ:  -1.1 | ∇LSTM: 0.06 | Eps: 0.05
+>>> EVALUATION EP  350 | Det. Return:   -5.66 ±  4.54
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.664 |     +0.877
+ Toxicity             |     +0.356 |     +0.408
+ Distance             |     +0.277 |     +0.267
+ Hill                 |     +0.401 |     +0.408
+ Mass                 |     -0.144 |     -0.217
+Ep  360 | Rew:   -12.6 | Surv: DEAD  | Tox:  50.4 | Mass: 0.8770 | UniqA:  8 | Loss:  0.01 | AvgQ:  -1.1 | ∇LSTM: 0.08 | Eps: 0.05
+Ep  370 | Rew:    -8.8 | Surv: DEAD  | Tox:  50.2 | Mass: 0.6647 | UniqA:  7 | Loss:  0.02 | AvgQ:  -1.1 | ∇LSTM: 0.34 | Eps: 0.05
+Ep  380 | Rew:   -15.0 | Surv: DEAD  | Tox:  50.3 | Mass: 0.7343 | UniqA:  8 | Loss:  0.02 | AvgQ:  -1.0 | ∇LSTM: 0.51 | Eps: 0.05
+Ep  390 | Rew:    -4.6 | Surv: DEAD  | Tox:  50.3 | Mass: 0.5312 | UniqA:  7 | Loss:  0.02 | AvgQ:  -1.1 | ∇LSTM: 0.09 | Eps: 0.05
+Ep  400 | Rew:    45.7 | Surv: ALIVE | Tox:  32.8 | Mass: 0.0500 | UniqA:  8 | Loss:  0.02 | AvgQ:  -0.9 | ∇LSTM: 0.29 | Eps: 0.05
+>>> EVALUATION EP  400 | Det. Return:   25.54 ± 17.12  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.883 |     +0.953
+ Toxicity             |     +0.549 |     +0.658
+ Distance             |     -0.013 |     +0.010
+ Hill                 |     +0.566 |     +0.658
+ Mass                 |     -0.383 |     -0.412
+Ep  410 | Rew:   -14.8 | Surv: ALIVE | Tox:  10.1 | Mass: 1.0000 | UniqA:  7 | Loss:  0.03 | AvgQ:  -0.7 | ∇LSTM: 0.47 | Eps: 0.05
+Ep  420 | Rew:   -13.8 | Surv: ALIVE | Tox:   7.6 | Mass: 1.0000 | UniqA:  5 | Loss:  0.03 | AvgQ:  -0.6 | ∇LSTM: 0.52 | Eps: 0.05
+Ep  430 | Rew:    20.4 | Surv: ALIVE | Tox:  48.0 | Mass: 0.1414 | UniqA: 10 | Loss:  0.03 | AvgQ:  -0.8 | ∇LSTM: 0.26 | Eps: 0.05
+Ep  440 | Rew:    17.8 | Surv: DEAD  | Tox:  50.0 | Mass: 0.1534 | UniqA:  7 | Loss:  0.05 | AvgQ:  -0.1 | ∇LSTM: 0.65 | Eps: 0.05
+Ep  450 | Rew:    43.0 | Surv: ALIVE | Tox:  29.6 | Mass: 0.0500 | UniqA:  8 | Loss:  0.04 | AvgQ:  -0.3 | ∇LSTM: 1.72 | Eps: 0.05
+>>> EVALUATION EP  450 | Det. Return:   34.68 ±  8.22  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.996 |     +0.996
+ Toxicity             |     +0.710 |     +0.796
+ Distance             |     -0.318 |     -0.394
+ Hill                 |     +0.724 |     +0.804
+ Mass                 |     -0.494 |     -0.466
+Ep  460 | Rew:    48.3 | Surv: ALIVE | Tox:  25.8 | Mass: 0.0500 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.3 | ∇LSTM: 0.36 | Eps: 0.05
+Ep  470 | Rew:    33.5 | Surv: ALIVE | Tox:  42.3 | Mass: 0.1075 | UniqA:  9 | Loss:  0.04 | AvgQ:  -0.2 | ∇LSTM: 0.30 | Eps: 0.05
+Ep  480 | Rew:    26.4 | Surv: ALIVE | Tox:  47.8 | Mass: 0.0598 | UniqA:  5 | Loss:  0.04 | AvgQ:  -0.1 | ∇LSTM: 1.21 | Eps: 0.05
+Ep  490 | Rew:    35.2 | Surv: ALIVE | Tox:  40.1 | Mass: 0.0952 | UniqA:  8 | Loss:  0.02 | AvgQ:  -0.7 | ∇LSTM: 0.53 | Eps: 0.05
+Ep  500 | Rew:    44.1 | Surv: ALIVE | Tox:  25.6 | Mass: 0.0890 | UniqA:  9 | Loss:  0.05 | AvgQ:   0.3 | ∇LSTM: 0.26 | Eps: 0.05
+>>> EVALUATION EP  500 | Det. Return:   35.13 ± 11.58  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.999 |     +0.999
+ Toxicity             |     +0.624 |     +0.603
+ Distance             |     -0.339 |     -0.378
+ Hill                 |     +0.491 |     +0.284
+ Mass                 |     -0.458 |     -0.467
+Ep  510 | Rew:    44.2 | Surv: ALIVE | Tox:  35.7 | Mass: 0.0508 | UniqA:  9 | Loss:  0.07 | AvgQ:   0.3 | ∇LSTM: 7.09 | Eps: 0.05
+Ep  520 | Rew:    43.2 | Surv: ALIVE | Tox:  40.3 | Mass: 0.0500 | UniqA:  8 | Loss:  0.11 | AvgQ:   0.6 | ∇LSTM: 0.79 | Eps: 0.05
+Ep  530 | Rew:    42.2 | Surv: ALIVE | Tox:  32.6 | Mass: 0.1230 | UniqA: 10 | Loss:  0.11 | AvgQ:   1.0 | ∇LSTM: 2.90 | Eps: 0.05
+Ep  540 | Rew:    34.8 | Surv: ALIVE | Tox:  36.9 | Mass: 0.1101 | UniqA:  8 | Loss:  0.08 | AvgQ:   0.9 | ∇LSTM: 3.75 | Eps: 0.05
+Ep  550 | Rew:    34.5 | Surv: ALIVE | Tox:  36.7 | Mass: 0.1192 | UniqA:  7 | Loss:  0.09 | AvgQ:   0.8 | ∇LSTM: 11.97 | Eps: 0.05
+>>> EVALUATION EP  550 | Det. Return:   38.52 ± 11.58  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.999 |     +0.998
+ Toxicity             |     +0.642 |     +0.656
+ Distance             |     -0.132 |     -0.114
+ Hill                 |     +0.634 |     +0.659
+ Mass                 |     -0.321 |     -0.152
+Ep  560 | Rew:    34.8 | Surv: ALIVE | Tox:  27.5 | Mass: 0.1777 | UniqA:  9 | Loss:  0.13 | AvgQ:   1.9 | ∇LSTM: 9.25 | Eps: 0.05
+Ep  570 | Rew:    45.7 | Surv: ALIVE | Tox:  35.0 | Mass: 0.0500 | UniqA:  9 | Loss:  0.10 | AvgQ:   2.0 | ∇LSTM: 4.97 | Eps: 0.05
+Ep  580 | Rew:    44.0 | Surv: ALIVE | Tox:  29.6 | Mass: 0.0724 | UniqA:  9 | Loss:  0.07 | AvgQ:   1.6 | ∇LSTM: 6.76 | Eps: 0.05
+Ep  590 | Rew:    33.0 | Surv: ALIVE | Tox:  19.4 | Mass: 0.1938 | UniqA:  7 | Loss:  0.08 | AvgQ:   2.6 | ∇LSTM: 0.90 | Eps: 0.05
+Ep  600 | Rew:    35.5 | Surv: ALIVE | Tox:  31.5 | Mass: 0.1797 | UniqA:  8 | Loss:  0.12 | AvgQ:   2.3 | ∇LSTM: 3.89 | Eps: 0.05
+>>> EVALUATION EP  600 | Det. Return:   34.47 ±  7.86
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.995 |     +0.993
+ Toxicity             |     +0.689 |     +0.739
+ Distance             |     -0.286 |     -0.360
+ Hill                 |     +0.709 |     +0.828
+ Mass                 |     -0.463 |     -0.434
+Ep  610 | Rew:    39.4 | Surv: ALIVE | Tox:  41.3 | Mass: 0.0500 | UniqA: 10 | Loss:  0.20 | AvgQ:   3.1 | ∇LSTM: 11.22 | Eps: 0.05
+Ep  620 | Rew:    41.8 | Surv: ALIVE | Tox:  41.7 | Mass: 0.0500 | UniqA:  8 | Loss:  0.11 | AvgQ:   2.5 | ∇LSTM: 3.32 | Eps: 0.05
+Ep  630 | Rew:    36.8 | Surv: ALIVE | Tox:  40.8 | Mass: 0.0647 | UniqA:  9 | Loss:  0.15 | AvgQ:   1.7 | ∇LSTM: 6.90 | Eps: 0.05
+Ep  640 | Rew:    45.1 | Surv: ALIVE | Tox:  29.6 | Mass: 0.0724 | UniqA: 10 | Loss:  0.21 | AvgQ:   3.4 | ∇LSTM: 14.71 | Eps: 0.05
+Ep  650 | Rew:    45.3 | Surv: ALIVE | Tox:  37.1 | Mass: 0.0500 | UniqA:  8 | Loss:  0.17 | AvgQ:   3.0 | ∇LSTM: 6.04 | Eps: 0.05
+>>> EVALUATION EP  650 | Det. Return:   39.23 ±  8.48  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.933 |     +0.959
+ Toxicity             |     +0.758 |     +0.809
+ Distance             |     -0.540 |     -0.583
+ Hill                 |     +0.751 |     +0.826
+ Mass                 |     -0.671 |     -0.756
+Ep  660 | Rew:    41.3 | Surv: ALIVE | Tox:  35.5 | Mass: 0.0854 | UniqA:  8 | Loss:  0.10 | AvgQ:   3.2 | ∇LSTM: 22.70 | Eps: 0.05
+Ep  670 | Rew:    37.1 | Surv: ALIVE | Tox:  40.8 | Mass: 0.1314 | UniqA: 10 | Loss:  0.15 | AvgQ:   5.4 | ∇LSTM: 0.48 | Eps: 0.05
+Ep  680 | Rew:    40.0 | Surv: ALIVE | Tox:  38.1 | Mass: 0.0634 | UniqA:  8 | Loss:  0.10 | AvgQ:   4.2 | ∇LSTM: 6.96 | Eps: 0.05
+Ep  690 | Rew:    39.4 | Surv: ALIVE | Tox:  30.0 | Mass: 0.1376 | UniqA:  9 | Loss:  0.16 | AvgQ:   6.0 | ∇LSTM: 1.70 | Eps: 0.05
+Ep  700 | Rew:    40.6 | Surv: ALIVE | Tox:  30.5 | Mass: 0.1292 | UniqA:  8 | Loss:  0.18 | AvgQ:   5.6 | ∇LSTM: 0.87 | Eps: 0.05
+>>> EVALUATION EP  700 | Det. Return:   35.90 ±  9.11
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.991 |     +0.989
+ Toxicity             |     +0.642 |     +0.651
+ Distance             |     -0.198 |     -0.261
+ Hill                 |     +0.681 |     +0.829
+ Mass                 |     -0.386 |     -0.327
+Ep  710 | Rew:    10.4 | Surv: DEAD  | Tox:  50.0 | Mass: 0.2509 | UniqA:  8 | Loss:  0.25 | AvgQ:   6.6 | ∇LSTM: 15.43 | Eps: 0.05
+Ep  720 | Rew:    34.7 | Surv: ALIVE | Tox:  44.1 | Mass: 0.1036 | UniqA:  9 | Loss:  0.24 | AvgQ:   7.4 | ∇LSTM: 10.76 | Eps: 0.05
+Ep  730 | Rew:    25.6 | Surv: ALIVE | Tox:  46.5 | Mass: 0.0840 | UniqA:  8 | Loss:  0.17 | AvgQ:   8.2 | ∇LSTM: 5.66 | Eps: 0.05
+Ep  740 | Rew:    40.1 | Surv: ALIVE | Tox:  32.2 | Mass: 0.1204 | UniqA:  9 | Loss:  0.18 | AvgQ:   7.0 | ∇LSTM: 22.94 | Eps: 0.05
+Ep  750 | Rew:    -6.4 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7080 | UniqA:  8 | Loss:  0.31 | AvgQ:   7.8 | ∇LSTM: 3.90 | Eps: 0.05
+>>> EVALUATION EP  750 | Det. Return:   42.12 ±  5.37  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.999 |     +0.998
+ Toxicity             |     +0.630 |     +0.639
+ Distance             |     -0.108 |     -0.083
+ Hill                 |     +0.631 |     +0.670
+ Mass                 |     -0.298 |     -0.117
+Ep  760 | Rew:    -7.1 | Surv: DEAD  | Tox:  50.0 | Mass: 0.7103 | UniqA:  4 | Loss:  0.20 | AvgQ:   7.4 | ∇LSTM: 14.61 | Eps: 0.05
+Ep  770 | Rew:    40.9 | Surv: ALIVE | Tox:  34.9 | Mass: 0.1192 | UniqA:  9 | Loss:  0.26 | AvgQ:   9.5 | ∇LSTM: 9.87 | Eps: 0.05
+Ep  780 | Rew:    46.4 | Surv: ALIVE | Tox:  35.4 | Mass: 0.0500 | UniqA: 10 | Loss:  0.20 | AvgQ:   6.4 | ∇LSTM: 13.16 | Eps: 0.05
+Ep  790 | Rew:    34.9 | Surv: ALIVE | Tox:  41.9 | Mass: 0.0500 | UniqA:  8 | Loss:  0.21 | AvgQ:  10.6 | ∇LSTM: 8.03 | Eps: 0.05
+Ep  800 | Rew:    50.0 | Surv: ALIVE | Tox:  32.2 | Mass: 0.0500 | UniqA:  8 | Loss:  0.24 | AvgQ:   9.0 | ∇LSTM: 35.46 | Eps: 0.05
+>>> EVALUATION EP  800 | Det. Return:   32.91 ± 18.36
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.877 |     +0.918
+ Toxicity             |     +0.755 |     +0.764
+ Distance             |     -0.501 |     -0.416
+ Hill                 |     +0.707 |     +0.787
+ Mass                 |     -0.696 |     -0.706
+Ep  810 | Rew:    38.1 | Surv: ALIVE | Tox:  43.5 | Mass: 0.0500 | UniqA:  8 | Loss:  0.20 | AvgQ:   8.5 | ∇LSTM: 36.92 | Eps: 0.05
+Ep  820 | Rew:    38.8 | Surv: ALIVE | Tox:  39.0 | Mass: 0.0972 | UniqA:  9 | Loss:  0.27 | AvgQ:  10.3 | ∇LSTM: 7.92 | Eps: 0.05
+Ep  830 | Rew:    42.3 | Surv: ALIVE | Tox:  37.9 | Mass: 0.0501 | UniqA: 10 | Loss:  0.18 | AvgQ:  12.0 | ∇LSTM: 6.00 | Eps: 0.05
+Ep  840 | Rew:     1.0 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5107 | UniqA:  6 | Loss:  0.19 | AvgQ:  10.1 | ∇LSTM: 17.57 | Eps: 0.05
+Ep  850 | Rew:    -7.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.8449 | UniqA:  4 | Loss:  0.16 | AvgQ:  11.1 | ∇LSTM: 0.54 | Eps: 0.05
+>>> EVALUATION EP  850 | Det. Return:   41.10 ±  9.53
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.969 |     +0.964
+ Toxicity             |     +0.332 |     +0.255
+ Distance             |     +0.270 |     +0.299
+ Hill                 |     +0.459 |     +0.813
+ Mass                 |     +0.026 |     +0.267
+Ep  860 | Rew:    44.8 | Surv: ALIVE | Tox:  33.3 | Mass: 0.0851 | UniqA:  8 | Loss:  0.20 | AvgQ:  12.6 | ∇LSTM: 13.05 | Eps: 0.05
+Ep  870 | Rew:    18.6 | Surv: DEAD  | Tox:  50.0 | Mass: 0.1590 | UniqA:  7 | Loss:  0.13 | AvgQ:  10.7 | ∇LSTM: 2.07 | Eps: 0.05
+Ep  880 | Rew:    -7.7 | Surv: DEAD  | Tox:  50.4 | Mass: 0.7763 | UniqA:  6 | Loss:  0.15 | AvgQ:  13.3 | ∇LSTM: 5.38 | Eps: 0.05
+Ep  890 | Rew:    -4.8 | Surv: DEAD  | Tox:  50.3 | Mass: 0.6822 | UniqA:  6 | Loss:  0.17 | AvgQ:  13.3 | ∇LSTM: 0.19 | Eps: 0.05
+Ep  900 | Rew:    26.5 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0899 | UniqA:  9 | Loss:  0.12 | AvgQ:  13.3 | ∇LSTM: 0.30 | Eps: 0.05
+>>> EVALUATION EP  900 | Det. Return:   36.26 ± 15.11
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.870 |     +0.914
+ Toxicity             |     +0.753 |     +0.762
+ Distance             |     -0.506 |     -0.489
+ Hill                 |     +0.705 |     +0.794
+ Mass                 |     -0.680 |     -0.727
+Ep  910 | Rew:    -2.7 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6705 | UniqA:  6 | Loss:  0.12 | AvgQ:  12.8 | ∇LSTM: 0.93 | Eps: 0.05
+Ep  920 | Rew:   -12.9 | Surv: DEAD  | Tox:  50.6 | Mass: 0.8841 | UniqA:  5 | Loss:  0.12 | AvgQ:  14.0 | ∇LSTM: 2.84 | Eps: 0.05
+Ep  930 | Rew:    11.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.1913 | UniqA:  5 | Loss:  0.14 | AvgQ:  14.9 | ∇LSTM: 2.82 | Eps: 0.05
+Ep  940 | Rew:   -11.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.8820 | UniqA:  2 | Loss:  0.14 | AvgQ:  14.7 | ∇LSTM: 8.34 | Eps: 0.05
+Ep  950 | Rew:    35.3 | Surv: ALIVE | Tox:  40.2 | Mass: 0.0604 | UniqA:  7 | Loss:  0.14 | AvgQ:  15.4 | ∇LSTM: 0.50 | Eps: 0.05
+>>> EVALUATION EP  950 | Det. Return:   20.48 ± 22.55
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.700 |     +0.900
+ Toxicity             |     +0.467 |     +0.616
+ Distance             |     +0.082 |     -0.037
+ Hill                 |     +0.491 |     +0.616
+ Mass                 |     -0.292 |     -0.536
+Ep  960 | Rew:    -3.6 | Surv: DEAD  | Tox:  50.8 | Mass: 0.6266 | UniqA:  3 | Loss:  0.12 | AvgQ:  15.8 | ∇LSTM: 2.09 | Eps: 0.05
+Ep  970 | Rew:    30.9 | Surv: ALIVE | Tox:  40.9 | Mass: 0.0500 | UniqA:  8 | Loss:  0.13 | AvgQ:  16.2 | ∇LSTM: 2.05 | Eps: 0.05
+Ep  980 | Rew:   -11.2 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7744 | UniqA:  2 | Loss:  0.11 | AvgQ:  16.0 | ∇LSTM: 8.35 | Eps: 0.05
+Ep  990 | Rew:   -10.3 | Surv: DEAD  | Tox:  50.1 | Mass: 0.8008 | UniqA:  6 | Loss:  0.15 | AvgQ:  16.7 | ∇LSTM: 1.18 | Eps: 0.05
+Ep 1000 | Rew:    40.4 | Surv: ALIVE | Tox:  38.6 | Mass: 0.0500 | UniqA:  9 | Loss:  0.10 | AvgQ:  16.9 | ∇LSTM: 0.25 | Eps: 0.05
+>>> EVALUATION EP 1000 | Det. Return:   15.96 ± 14.78
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.598 |     +0.872
+ Toxicity             |     +0.274 |     +0.466
+ Distance             |     +0.264 |     +0.233
+ Hill                 |     +0.324 |     +0.466
+ Mass                 |     -0.077 |     -0.349
+[INFO] Training plot saved to results/Glioblastoma_training_curve_run1.png
+Training Complete. Best Deterministic Return: 42.118202335606746 ± 5.3650469664417635
+
+----------------------------------------
+ STABILITY RUN 2 / 5
+----------------------------------------
+Starting Standard Training for Glioblastoma...
+Using Parameters: {'seed': 2, 'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+[INFO] Training seed: 2
+Ep   20 | Rew:   -10.3 | Surv: DEAD  | Tox:  50.0 | Mass: 0.5743 | UniqA: 10 | Loss:  0.07 | AvgQ:   0.0 | ∇LSTM: 0.03 | Eps: 0.80
+Ep   30 | Rew:   -12.7 | Surv: DEAD  | Tox:  51.1 | Mass: 0.8576 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.0 | ∇LSTM: 0.03 | Eps: 0.71
+Ep   40 | Rew:    -3.3 | Surv: DEAD  | Tox:  50.5 | Mass: 0.4053 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.0 | ∇LSTM: 0.03 | Eps: 0.63
+Ep   50 | Rew:    -3.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.4406 | UniqA: 10 | Loss:  0.09 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.57
+>>> EVALUATION EP   50 | Det. Return:   -8.22 ±  3.52  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.645 |     +0.925
+ Toxicity             |     -0.063 |     +0.162
+ Distance             |     +0.076 |     +0.234
+ Hill                 |     +0.044 |     +0.162
+ Mass                 |     +0.306 |     -0.030
+Ep   60 | Rew:   -13.0 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6544 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.51
+Ep   70 | Rew:    -4.7 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6931 | UniqA:  9 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.45
+Ep   80 | Rew:    -7.9 | Surv: DEAD  | Tox:  50.7 | Mass: 0.6034 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.2 | ∇LSTM: 0.02 | Eps: 0.40
+Ep   90 | Rew:    -8.8 | Surv: DEAD  | Tox:  50.8 | Mass: 0.7279 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.3 | ∇LSTM: 0.03 | Eps: 0.36
+Ep  100 | Rew:   -13.8 | Surv: DEAD  | Tox:  50.4 | Mass: 0.7644 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.3 | ∇LSTM: 0.03 | Eps: 0.32
+>>> EVALUATION EP  100 | Det. Return:   -6.72 ±  4.52  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.636 |     +0.916
+ Toxicity             |     -0.109 |     +0.102
+ Distance             |     +0.028 |     +0.134
+ Hill                 |     +0.002 |     +0.102
+ Mass                 |     +0.345 |     +0.028
+Ep  110 | Rew:    -5.1 | Surv: DEAD  | Tox:  50.4 | Mass: 0.5555 | UniqA:  9 | Loss:  0.04 | AvgQ:  -0.4 | ∇LSTM: 0.05 | Eps: 0.29
+Ep  120 | Rew:    -9.4 | Surv: DEAD  | Tox:  51.2 | Mass: 0.7747 | UniqA:  8 | Loss:  0.05 | AvgQ:  -0.5 | ∇LSTM: 0.03 | Eps: 0.26
+Ep  130 | Rew:    -8.4 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6189 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.6 | ∇LSTM: 0.03 | Eps: 0.23
+Ep  140 | Rew:     0.1 | Surv: DEAD  | Tox:  50.1 | Mass: 0.3181 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.6 | ∇LSTM: 0.06 | Eps: 0.20
+Ep  150 | Rew:    -8.9 | Surv: DEAD  | Tox:  50.3 | Mass: 0.5476 | UniqA:  9 | Loss:  0.03 | AvgQ:  -0.7 | ∇LSTM: 0.02 | Eps: 0.18
+>>> EVALUATION EP  150 | Det. Return:   -6.75 ±  4.48
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.580 |     +0.900
+ Toxicity             |     -0.097 |     +0.105
+ Distance             |     +0.041 |     +0.113
+ Hill                 |     +0.013 |     +0.105
+ Mass                 |     +0.336 |     +0.014
+Ep  160 | Rew:    -4.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.4615 | UniqA:  9 | Loss:  0.02 | AvgQ:  -0.7 | ∇LSTM: 0.04 | Eps: 0.16
+Ep  170 | Rew:    -5.5 | Surv: DEAD  | Tox:  50.0 | Mass: 0.7036 | UniqA:  9 | Loss:  0.02 | AvgQ:  -0.8 | ∇LSTM: 0.03 | Eps: 0.14
+Ep  180 | Rew:    -2.3 | Surv: DEAD  | Tox:  50.8 | Mass: 0.6229 | UniqA:  8 | Loss:  0.03 | AvgQ:  -0.8 | ∇LSTM: 0.06 | Eps: 0.13
+Ep  190 | Rew:     3.1 | Surv: DEAD  | Tox:  50.2 | Mass: 0.3698 | UniqA:  9 | Loss:  0.02 | AvgQ:  -0.7 | ∇LSTM: 0.02 | Eps: 0.12
+Ep  200 | Rew:    -1.4 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5573 | UniqA:  7 | Loss:  0.03 | AvgQ:  -0.6 | ∇LSTM: 0.04 | Eps: 0.10
+>>> EVALUATION EP  200 | Det. Return:    2.41 ±  6.41  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.747 |     +0.926
+ Toxicity             |     +0.446 |     +0.606
+ Distance             |     +0.110 |     +0.049
+ Hill                 |     +0.475 |     +0.606
+ Mass                 |     -0.287 |     -0.469
+Ep  210 | Rew:    -9.5 | Surv: DEAD  | Tox:  50.5 | Mass: 0.7341 | UniqA:  7 | Loss:  0.02 | AvgQ:  -0.5 | ∇LSTM: 0.02 | Eps: 0.09
+Ep  220 | Rew:    -1.4 | Surv: DEAD  | Tox:  50.3 | Mass: 0.4671 | UniqA:  7 | Loss:  0.02 | AvgQ:  -0.4 | ∇LSTM: 0.02 | Eps: 0.08
+Ep  230 | Rew:    -7.6 | Surv: DEAD  | Tox:  50.4 | Mass: 0.5807 | UniqA:  8 | Loss:  0.03 | AvgQ:  -0.2 | ∇LSTM: 0.10 | Eps: 0.07
+Ep  240 | Rew:    -6.6 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6827 | UniqA:  5 | Loss:  0.05 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.07
+Ep  250 | Rew:    -6.1 | Surv: DEAD  | Tox:  50.3 | Mass: 0.5691 | UniqA:  5 | Loss:  0.05 | AvgQ:   0.0 | ∇LSTM: 0.03 | Eps: 0.06
+>>> EVALUATION EP  250 | Det. Return:    0.86 ±  6.44
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.792 |     +0.927
+ Toxicity             |     +0.528 |     +0.540
+ Distance             |     +0.131 |     +0.104
+ Hill                 |     +0.537 |     +0.540
+ Mass                 |     -0.395 |     -0.398
+Ep  260 | Rew:    -9.9 | Surv: DEAD  | Tox:  50.3 | Mass: 0.8149 | UniqA:  6 | Loss:  0.05 | AvgQ:   0.1 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  270 | Rew:    -5.0 | Surv: DEAD  | Tox:  50.4 | Mass: 0.5995 | UniqA:  6 | Loss:  0.05 | AvgQ:   0.3 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  280 | Rew:    10.1 | Surv: DEAD  | Tox:  50.3 | Mass: 0.1708 | UniqA:  4 | Loss:  0.06 | AvgQ:   0.4 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  290 | Rew:    -2.6 | Surv: DEAD  | Tox:  50.5 | Mass: 0.5369 | UniqA:  5 | Loss:  0.07 | AvgQ:   0.4 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  300 | Rew:     6.1 | Surv: DEAD  | Tox:  50.4 | Mass: 0.2227 | UniqA:  5 | Loss:  0.07 | AvgQ:   0.7 | ∇LSTM: 0.08 | Eps: 0.05
+>>> EVALUATION EP  300 | Det. Return:    0.86 ±  6.32
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.794 |     +0.931
+ Toxicity             |     +0.512 |     +0.530
+ Distance             |     +0.148 |     +0.112
+ Hill                 |     +0.523 |     +0.530
+ Mass                 |     -0.372 |     -0.393
+Ep  310 | Rew:    -0.3 | Surv: DEAD  | Tox:  50.1 | Mass: 0.3955 | UniqA:  3 | Loss:  0.10 | AvgQ:   0.7 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  320 | Rew:     8.4 | Surv: DEAD  | Tox:  50.4 | Mass: 0.1820 | UniqA:  4 | Loss:  0.11 | AvgQ:   0.9 | ∇LSTM: 0.11 | Eps: 0.05
+Ep  330 | Rew:     3.0 | Surv: DEAD  | Tox:  50.2 | Mass: 0.2931 | UniqA:  7 | Loss:  0.08 | AvgQ:   1.2 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  340 | Rew:    -7.4 | Surv: DEAD  | Tox:  50.4 | Mass: 0.5862 | UniqA:  6 | Loss:  0.11 | AvgQ:   1.3 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  350 | Rew:    -1.0 | Surv: DEAD  | Tox:  50.2 | Mass: 0.4816 | UniqA:  5 | Loss:  0.10 | AvgQ:   1.5 | ∇LSTM: 0.04 | Eps: 0.05
+>>> EVALUATION EP  350 | Det. Return:    0.80 ±  6.27
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.794 |     +0.931
+ Toxicity             |     +0.512 |     +0.530
+ Distance             |     +0.148 |     +0.112
+ Hill                 |     +0.523 |     +0.530
+ Mass                 |     -0.372 |     -0.393
+Ep  360 | Rew:    -3.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4693 | UniqA:  7 | Loss:  0.11 | AvgQ:   1.7 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  370 | Rew:    -7.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6796 | UniqA:  8 | Loss:  0.10 | AvgQ:   1.9 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  380 | Rew:    -4.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5568 | UniqA:  6 | Loss:  0.17 | AvgQ:   2.0 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  390 | Rew:    -3.1 | Surv: DEAD  | Tox:  50.0 | Mass: 0.4845 | UniqA:  5 | Loss:  0.09 | AvgQ:   2.3 | ∇LSTM: 0.08 | Eps: 0.05
+Ep  400 | Rew:   -10.0 | Surv: DEAD  | Tox:  50.9 | Mass: 0.8401 | UniqA:  5 | Loss:  0.15 | AvgQ:   2.4 | ∇LSTM: 0.04 | Eps: 0.05
+>>> EVALUATION EP  400 | Det. Return:    0.87 ±  6.33
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.794 |     +0.931
+ Toxicity             |     +0.512 |     +0.530
+ Distance             |     +0.148 |     +0.112
+ Hill                 |     +0.523 |     +0.530
+ Mass                 |     -0.372 |     -0.393
+Ep  410 | Rew:    -0.6 | Surv: DEAD  | Tox:  50.0 | Mass: 0.4964 | UniqA:  7 | Loss:  0.11 | AvgQ:   2.6 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  420 | Rew:    -8.2 | Surv: DEAD  | Tox:  50.8 | Mass: 0.7850 | UniqA:  4 | Loss:  0.14 | AvgQ:   2.8 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  430 | Rew:    -6.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7331 | UniqA:  7 | Loss:  0.12 | AvgQ:   2.9 | ∇LSTM: 0.05 | Eps: 0.05
+Ep  440 | Rew:    -6.1 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5567 | UniqA:  5 | Loss:  0.19 | AvgQ:   3.1 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  450 | Rew:    -9.8 | Surv: DEAD  | Tox:  50.7 | Mass: 0.8225 | UniqA:  6 | Loss:  0.12 | AvgQ:   3.2 | ∇LSTM: 0.02 | Eps: 0.05
+>>> EVALUATION EP  450 | Det. Return:    0.83 ±  6.28
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.794 |     +0.931
+ Toxicity             |     +0.512 |     +0.530
+ Distance             |     +0.148 |     +0.112
+ Hill                 |     +0.523 |     +0.530
+ Mass                 |     -0.372 |     -0.393
+Ep  460 | Rew:     4.9 | Surv: DEAD  | Tox:  50.2 | Mass: 0.2726 | UniqA:  5 | Loss:  0.14 | AvgQ:   3.4 | ∇LSTM: 0.05 | Eps: 0.05
+Ep  470 | Rew:    -8.4 | Surv: DEAD  | Tox:  50.8 | Mass: 0.7955 | UniqA:  3 | Loss:  0.16 | AvgQ:   3.5 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  480 | Rew:    -6.3 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5489 | UniqA:  6 | Loss:  0.15 | AvgQ:   3.6 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  490 | Rew:    -3.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6193 | UniqA:  3 | Loss:  0.15 | AvgQ:   3.8 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  500 | Rew:    -8.3 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7837 | UniqA:  5 | Loss:  0.18 | AvgQ:   3.9 | ∇LSTM: 0.08 | Eps: 0.05
+>>> EVALUATION EP  500 | Det. Return:    0.83 ±  6.32
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.794 |     +0.931
+ Toxicity             |     +0.510 |     +0.526
+ Distance             |     +0.151 |     +0.111
+ Hill                 |     +0.522 |     +0.526
+ Mass                 |     -0.371 |     -0.390
+Ep  510 | Rew:    -7.2 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6732 | UniqA:  4 | Loss:  0.19 | AvgQ:   4.1 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  520 | Rew:     4.3 | Surv: DEAD  | Tox:  50.3 | Mass: 0.3101 | UniqA:  6 | Loss:  0.15 | AvgQ:   4.2 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  530 | Rew:    -0.7 | Surv: DEAD  | Tox:  50.4 | Mass: 0.4920 | UniqA:  4 | Loss:  0.16 | AvgQ:   4.3 | ∇LSTM: 0.05 | Eps: 0.05
+Ep  540 | Rew:     0.7 | Surv: DEAD  | Tox:  50.0 | Mass: 0.4595 | UniqA:  9 | Loss:  0.19 | AvgQ:   4.4 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  550 | Rew:    -3.6 | Surv: DEAD  | Tox:  50.8 | Mass: 0.6254 | UniqA:  3 | Loss:  0.17 | AvgQ:   4.6 | ∇LSTM: 0.04 | Eps: 0.05
+>>> EVALUATION EP  550 | Det. Return:    0.89 ±  6.34
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.792 |     +0.927
+ Toxicity             |     +0.528 |     +0.540
+ Distance             |     +0.131 |     +0.104
+ Hill                 |     +0.537 |     +0.540
+ Mass                 |     -0.395 |     -0.398
+Ep  560 | Rew:    -7.7 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6010 | UniqA:  5 | Loss:  0.19 | AvgQ:   4.7 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  570 | Rew:     5.5 | Surv: DEAD  | Tox:  50.2 | Mass: 0.2556 | UniqA:  7 | Loss:  0.16 | AvgQ:   4.8 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  580 | Rew:   -10.0 | Surv: DEAD  | Tox:  50.1 | Mass: 0.8229 | UniqA:  6 | Loss:  0.20 | AvgQ:   4.9 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  590 | Rew:    -1.5 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5150 | UniqA:  5 | Loss:  0.17 | AvgQ:   5.0 | ∇LSTM: 0.08 | Eps: 0.05
+Ep  600 | Rew:    -8.1 | Surv: DEAD  | Tox:  50.5 | Mass: 0.7633 | UniqA:  5 | Loss:  0.18 | AvgQ:   5.1 | ∇LSTM: 0.05 | Eps: 0.05
+>>> EVALUATION EP  600 | Det. Return:    0.76 ±  6.31
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.793 |     +0.926
+ Toxicity             |     +0.525 |     +0.532
+ Distance             |     +0.142 |     +0.116
+ Hill                 |     +0.534 |     +0.532
+ Mass                 |     -0.391 |     -0.389
+Ep  610 | Rew:    -4.2 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6292 | UniqA:  6 | Loss:  0.17 | AvgQ:   5.2 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  620 | Rew:    -8.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.7450 | UniqA:  8 | Loss:  0.19 | AvgQ:   5.3 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  630 | Rew:     6.2 | Surv: DEAD  | Tox:  50.2 | Mass: 0.2827 | UniqA:  5 | Loss:  0.17 | AvgQ:   5.4 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  640 | Rew:    -4.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6730 | UniqA:  7 | Loss:  0.15 | AvgQ:   5.5 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  650 | Rew:    -2.5 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6303 | UniqA:  6 | Loss:  0.18 | AvgQ:   5.6 | ∇LSTM: 0.03 | Eps: 0.05
+>>> EVALUATION EP  650 | Det. Return:    1.03 ±  6.31
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.793 |     +0.926
+ Toxicity             |     +0.525 |     +0.532
+ Distance             |     +0.142 |     +0.116
+ Hill                 |     +0.534 |     +0.532
+ Mass                 |     -0.391 |     -0.389
+Ep  660 | Rew:    -7.7 | Surv: DEAD  | Tox:  50.6 | Mass: 0.7246 | UniqA:  6 | Loss:  0.20 | AvgQ:   5.8 | ∇LSTM: 0.08 | Eps: 0.05
+Ep  670 | Rew:    -9.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.8413 | UniqA:  4 | Loss:  0.16 | AvgQ:   5.9 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  680 | Rew:    -7.4 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6072 | UniqA:  7 | Loss:  0.20 | AvgQ:   6.0 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  690 | Rew:   -10.0 | Surv: DEAD  | Tox:  50.7 | Mass: 0.7594 | UniqA:  4 | Loss:  0.20 | AvgQ:   6.1 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  700 | Rew:     9.4 | Surv: DEAD  | Tox:  50.0 | Mass: 0.1903 | UniqA:  9 | Loss:  0.19 | AvgQ:   6.2 | ∇LSTM: 0.05 | Eps: 0.05
+>>> EVALUATION EP  700 | Det. Return:    0.95 ±  6.36
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.793 |     +0.926
+ Toxicity             |     +0.525 |     +0.532
+ Distance             |     +0.142 |     +0.116
+ Hill                 |     +0.534 |     +0.532
+ Mass                 |     -0.391 |     -0.389
+Ep  710 | Rew:    -1.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.3941 | UniqA:  6 | Loss:  0.19 | AvgQ:   6.3 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  720 | Rew:    -2.5 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5741 | UniqA:  7 | Loss:  0.23 | AvgQ:   6.3 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  730 | Rew:    -6.4 | Surv: DEAD  | Tox:  50.3 | Mass: 0.5043 | UniqA:  6 | Loss:  0.19 | AvgQ:   6.5 | ∇LSTM: 0.01 | Eps: 0.05
+Ep  740 | Rew:    -0.9 | Surv: DEAD  | Tox:  50.2 | Mass: 0.3694 | UniqA:  6 | Loss:  0.24 | AvgQ:   6.6 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  750 | Rew:    -2.9 | Surv: DEAD  | Tox:  50.5 | Mass: 0.5191 | UniqA:  8 | Loss:  0.19 | AvgQ:   6.7 | ∇LSTM: 0.10 | Eps: 0.05
+>>> EVALUATION EP  750 | Det. Return:    1.29 ±  6.54
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.793 |     +0.926
+ Toxicity             |     +0.525 |     +0.532
+ Distance             |     +0.142 |     +0.116
+ Hill                 |     +0.534 |     +0.532
+ Mass                 |     -0.391 |     -0.389
+Ep  760 | Rew:     0.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.3247 | UniqA:  8 | Loss:  0.19 | AvgQ:   6.8 | ∇LSTM: 0.08 | Eps: 0.05
+Ep  770 | Rew:    -3.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.4254 | UniqA:  4 | Loss:  0.17 | AvgQ:   6.8 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  780 | Rew:    -5.0 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6056 | UniqA:  6 | Loss:  0.19 | AvgQ:   6.9 | ∇LSTM: 0.11 | Eps: 0.05
+Ep  790 | Rew:    -9.8 | Surv: DEAD  | Tox:  50.5 | Mass: 0.8249 | UniqA:  4 | Loss:  0.22 | AvgQ:   7.0 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  800 | Rew:    -8.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6046 | UniqA:  3 | Loss:  0.18 | AvgQ:   7.1 | ∇LSTM: 0.08 | Eps: 0.05
+>>> EVALUATION EP  800 | Det. Return:   -0.01 ±  6.73
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.763 |     +0.935
+ Toxicity             |     +0.411 |     +0.566
+ Distance             |     +0.167 |     +0.143
+ Hill                 |     +0.438 |     +0.566
+ Mass                 |     -0.254 |     -0.409
+Ep  810 | Rew:    -3.8 | Surv: DEAD  | Tox:  51.0 | Mass: 0.6373 | UniqA:  6 | Loss:  0.20 | AvgQ:   7.2 | ∇LSTM: 0.01 | Eps: 0.05
+Ep  820 | Rew:    -3.3 | Surv: DEAD  | Tox:  50.6 | Mass: 0.4469 | UniqA:  4 | Loss:  0.20 | AvgQ:   7.3 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  830 | Rew:    12.6 | Surv: DEAD  | Tox:  50.3 | Mass: 0.1482 | UniqA:  6 | Loss:  0.20 | AvgQ:   7.4 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  840 | Rew:    -5.0 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6030 | UniqA:  6 | Loss:  0.22 | AvgQ:   7.4 | ∇LSTM: 0.04 | Eps: 0.05
+Ep  850 | Rew:    -7.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5939 | UniqA:  6 | Loss:  0.23 | AvgQ:   7.5 | ∇LSTM: 0.03 | Eps: 0.05
+>>> EVALUATION EP  850 | Det. Return:    1.36 ±  6.54
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.792 |     +0.926
+ Toxicity             |     +0.524 |     +0.550
+ Distance             |     +0.125 |     +0.103
+ Hill                 |     +0.533 |     +0.550
+ Mass                 |     -0.394 |     -0.406
+Ep  860 | Rew:    -4.4 | Surv: DEAD  | Tox:  50.4 | Mass: 0.5093 | UniqA:  6 | Loss:  0.22 | AvgQ:   7.6 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  870 | Rew:    -6.0 | Surv: DEAD  | Tox:  50.0 | Mass: 0.6211 | UniqA:  7 | Loss:  0.22 | AvgQ:   7.7 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  880 | Rew:    -7.8 | Surv: DEAD  | Tox:  50.7 | Mass: 0.7486 | UniqA:  6 | Loss:  0.25 | AvgQ:   7.7 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  890 | Rew:     0.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.3566 | UniqA:  5 | Loss:  0.25 | AvgQ:   7.8 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  900 | Rew:    -8.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7375 | UniqA:  6 | Loss:  0.33 | AvgQ:   7.9 | ∇LSTM: 0.04 | Eps: 0.05
+>>> EVALUATION EP  900 | Det. Return:    1.19 ±  6.45
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.792 |     +0.927
+ Toxicity             |     +0.523 |     +0.547
+ Distance             |     +0.129 |     +0.107
+ Hill                 |     +0.532 |     +0.547
+ Mass                 |     -0.392 |     -0.407
+Ep  910 | Rew:    -9.5 | Surv: DEAD  | Tox:  50.6 | Mass: 0.8378 | UniqA:  4 | Loss:  0.23 | AvgQ:   7.9 | ∇LSTM: 0.19 | Eps: 0.05
+Ep  920 | Rew:     9.4 | Surv: DEAD  | Tox:  50.4 | Mass: 0.1852 | UniqA:  5 | Loss:  0.19 | AvgQ:   7.9 | ∇LSTM: 0.14 | Eps: 0.05
+Ep  930 | Rew:    -2.0 | Surv: DEAD  | Tox:  50.4 | Mass: 0.3874 | UniqA:  5 | Loss:  0.24 | AvgQ:   8.0 | ∇LSTM: 0.08 | Eps: 0.05
+Ep  940 | Rew:    -7.4 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6805 | UniqA:  5 | Loss:  0.30 | AvgQ:   8.1 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  950 | Rew:     0.2 | Surv: DEAD  | Tox:  50.4 | Mass: 0.3162 | UniqA:  5 | Loss:  0.27 | AvgQ:   8.1 | ∇LSTM: 0.01 | Eps: 0.05
+>>> EVALUATION EP  950 | Det. Return:    0.73 ±  6.44
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.785 |     +0.926
+ Toxicity             |     +0.499 |     +0.523
+ Distance             |     +0.203 |     +0.154
+ Hill                 |     +0.528 |     +0.523
+ Mass                 |     -0.303 |     -0.379
+Ep  960 | Rew:     3.8 | Surv: DEAD  | Tox:  50.3 | Mass: 0.2874 | UniqA:  6 | Loss:  0.24 | AvgQ:   8.2 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  970 | Rew:     0.9 | Surv: DEAD  | Tox:  50.2 | Mass: 0.3050 | UniqA:  7 | Loss:  0.23 | AvgQ:   8.2 | ∇LSTM: 0.11 | Eps: 0.05
+Ep  980 | Rew:     2.8 | Surv: DEAD  | Tox:  50.3 | Mass: 0.3230 | UniqA:  7 | Loss:  0.28 | AvgQ:   8.3 | ∇LSTM: 0.05 | Eps: 0.05
+Ep  990 | Rew:     9.1 | Surv: DEAD  | Tox:  50.5 | Mass: 0.1877 | UniqA:  6 | Loss:  0.26 | AvgQ:   8.3 | ∇LSTM: 0.05 | Eps: 0.05
+Ep 1000 | Rew:    -4.3 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6805 | UniqA:  4 | Loss:  0.31 | AvgQ:   8.4 | ∇LSTM: 0.10 | Eps: 0.05
+>>> EVALUATION EP 1000 | Det. Return:    1.06 ±  6.29
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.792 |     +0.927
+ Toxicity             |     +0.528 |     +0.540
+ Distance             |     +0.131 |     +0.104
+ Hill                 |     +0.537 |     +0.540
+ Mass                 |     -0.395 |     -0.398
+[INFO] Training plot saved to results/Glioblastoma_training_curve_run2.png
+Training Complete. Best Deterministic Return: 2.4069999149405685 ± 6.4085460688404075
+
+----------------------------------------
+ STABILITY RUN 3 / 5
+----------------------------------------
+Starting Standard Training for Glioblastoma...
+Using Parameters: {'seed': 3, 'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+[INFO] Training seed: 3
+Ep   20 | Rew:    -7.1 | Surv: DEAD  | Tox:  50.3 | Mass: 0.7368 | UniqA: 10 | Loss:  0.07 | AvgQ:   0.0 | ∇LSTM: 0.03 | Eps: 0.80
+Ep   30 | Rew:   -13.4 | Surv: DEAD  | Tox:  50.4 | Mass: 0.8304 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.71
+Ep   40 | Rew:   -13.2 | Surv: DEAD  | Tox:  50.5 | Mass: 0.7017 | UniqA: 10 | Loss:  0.08 | AvgQ:  -0.0 | ∇LSTM: 0.03 | Eps: 0.63
+Ep   50 | Rew:    -9.9 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6877 | UniqA: 10 | Loss:  0.10 | AvgQ:  -0.1 | ∇LSTM: 0.04 | Eps: 0.57
+>>> EVALUATION EP   50 | Det. Return:   -8.54 ±  3.87  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.603 |     +0.947
+ Toxicity             |     -0.134 |     +0.093
+ Distance             |     -0.013 |     +0.063
+ Hill                 |     -0.025 |     +0.093
+ Mass                 |     +0.361 |     +0.025
+Ep   60 | Rew:    -7.1 | Surv: DEAD  | Tox:  50.4 | Mass: 0.7192 | UniqA:  9 | Loss:  0.06 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.51
+Ep   70 | Rew:   -11.4 | Surv: DEAD  | Tox:  51.1 | Mass: 0.7843 | UniqA:  9 | Loss:  0.08 | AvgQ:  -0.2 | ∇LSTM: 0.03 | Eps: 0.45
+Ep   80 | Rew:    -2.5 | Surv: DEAD  | Tox:  50.5 | Mass: 0.4483 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.2 | ∇LSTM: 0.04 | Eps: 0.40
+Ep   90 | Rew:    -2.8 | Surv: DEAD  | Tox:  50.2 | Mass: 0.4939 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.3 | ∇LSTM: 0.03 | Eps: 0.36
+Ep  100 | Rew:    -8.7 | Surv: DEAD  | Tox:  50.7 | Mass: 0.5789 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.4 | ∇LSTM: 0.03 | Eps: 0.32
+>>> EVALUATION EP  100 | Det. Return:   -8.27 ±  3.82  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.568 |     +0.888
+ Toxicity             |     -0.019 |     +0.191
+ Distance             |     +0.115 |     +0.242
+ Hill                 |     +0.084 |     +0.191
+ Mass                 |     +0.270 |     -0.030
+Ep  110 | Rew:    -9.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7046 | UniqA: 10 | Loss:  0.03 | AvgQ:  -0.5 | ∇LSTM: 0.02 | Eps: 0.29
+Ep  120 | Rew:   -11.3 | Surv: DEAD  | Tox:  50.3 | Mass: 0.8684 | UniqA:  9 | Loss:  0.04 | AvgQ:  -0.5 | ∇LSTM: 0.02 | Eps: 0.26
+Ep  130 | Rew:    -7.4 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5077 | UniqA:  8 | Loss:  0.03 | AvgQ:  -0.6 | ∇LSTM: 0.02 | Eps: 0.23
+Ep  140 | Rew:    -1.9 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5656 | UniqA:  9 | Loss:  0.03 | AvgQ:  -0.7 | ∇LSTM: 0.02 | Eps: 0.20
+Ep  150 | Rew:    22.5 | Surv: ALIVE | Tox:  33.9 | Mass: 0.2015 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.7 | ∇LSTM: 0.07 | Eps: 0.18
+>>> EVALUATION EP  150 | Det. Return:  -14.28 ±  0.52
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +1.000
+ Toxicity             |     +0.301 |     +0.325
+ Distance             |     +0.293 |     +0.268
+ Hill                 |     +0.281 |     +0.231
+ Mass                 |     +0.219 |     +0.290
+Ep  160 | Rew:    -4.9 | Surv: ALIVE | Tox:  38.5 | Mass: 0.6511 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.5 | ∇LSTM: 0.03 | Eps: 0.16
+Ep  170 | Rew:    -3.8 | Surv: ALIVE | Tox:  31.9 | Mass: 0.6814 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.3 | ∇LSTM: 0.06 | Eps: 0.14
+Ep  180 | Rew:   -12.0 | Surv: ALIVE | Tox:  37.1 | Mass: 0.8680 | UniqA: 10 | Loss:  0.03 | AvgQ:  -0.2 | ∇LSTM: 0.04 | Eps: 0.13
+Ep  190 | Rew:   -15.4 | Surv: ALIVE | Tox:  14.6 | Mass: 1.0000 | UniqA: 10 | Loss:  0.04 | AvgQ:  -0.1 | ∇LSTM: 0.03 | Eps: 0.12
+Ep  200 | Rew:   -15.8 | Surv: ALIVE | Tox:  20.0 | Mass: 1.0000 | UniqA:  7 | Loss:  0.03 | AvgQ:  -0.1 | ∇LSTM: 0.04 | Eps: 0.10
+>>> EVALUATION EP  200 | Det. Return:  -14.16 ±  0.55
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +1.000
+ Toxicity             |       +nan |       +nan
+ Distance             |     +0.293 |     +0.267
+ Hill                 |       +nan |       +nan
+ Mass                 |     +0.219 |     +0.290
+Ep  210 | Rew:   -14.3 | Surv: ALIVE | Tox:  14.9 | Mass: 1.0000 | UniqA:  9 | Loss:  0.02 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.09
+Ep  220 | Rew:   -14.7 | Surv: ALIVE | Tox:  23.5 | Mass: 1.0000 | UniqA:  8 | Loss:  0.01 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.08
+Ep  230 | Rew:   -14.8 | Surv: ALIVE | Tox:   9.4 | Mass: 1.0000 | UniqA:  6 | Loss:  0.01 | AvgQ:   0.0 | ∇LSTM: 0.01 | Eps: 0.07
+Ep  240 | Rew:   -15.8 | Surv: ALIVE | Tox:  15.7 | Mass: 1.0000 | UniqA:  7 | Loss:  0.02 | AvgQ:   0.0 | ∇LSTM: 0.01 | Eps: 0.07
+Ep  250 | Rew:    12.8 | Surv: ALIVE | Tox:  23.3 | Mass: 0.3859 | UniqA: 10 | Loss:  0.02 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.06
+>>> EVALUATION EP  250 | Det. Return:  -14.44 ±  0.73
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.999 |     +0.999
+ Toxicity             |     +0.331 |     +0.340
+ Distance             |     +0.299 |     +0.275
+ Hill                 |     +0.267 |     +0.337
+ Mass                 |     +0.226 |     +0.296
+Ep  260 | Rew:    -8.5 | Surv: ALIVE | Tox:  19.9 | Mass: 0.8111 | UniqA:  8 | Loss:  0.01 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  270 | Rew:    37.0 | Surv: ALIVE | Tox:  22.8 | Mass: 0.1083 | UniqA:  8 | Loss:  0.03 | AvgQ:   0.0 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  280 | Rew:    13.3 | Surv: ALIVE | Tox:  40.1 | Mass: 0.3719 | UniqA:  8 | Loss:  0.02 | AvgQ:   0.1 | ∇LSTM: 0.02 | Eps: 0.05
+Ep  290 | Rew:    -7.7 | Surv: ALIVE | Tox:  28.3 | Mass: 0.7874 | UniqA:  8 | Loss:  0.02 | AvgQ:   0.1 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  300 | Rew:   -15.6 | Surv: ALIVE | Tox:  20.0 | Mass: 1.0000 | UniqA:  5 | Loss:  0.01 | AvgQ:   0.1 | ∇LSTM: 0.06 | Eps: 0.05
+>>> EVALUATION EP  300 | Det. Return:  -14.35 ±  0.75
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +0.999
+ Toxicity             |     +0.346 |     +0.346
+ Distance             |     +0.306 |     +0.280
+ Hill                 |     +0.330 |     +0.329
+ Mass                 |     +0.233 |     +0.307
+Ep  310 | Rew:   -11.0 | Surv: ALIVE | Tox:  24.2 | Mass: 0.9004 | UniqA:  8 | Loss:  0.01 | AvgQ:   0.1 | ∇LSTM: 0.11 | Eps: 0.05
+Ep  320 | Rew:    15.5 | Surv: ALIVE | Tox:  24.7 | Mass: 0.3925 | UniqA:  8 | Loss:  0.03 | AvgQ:   0.2 | ∇LSTM: 0.13 | Eps: 0.05
+Ep  330 | Rew:    43.6 | Surv: ALIVE | Tox:  30.0 | Mass: 0.0759 | UniqA:  9 | Loss:  0.02 | AvgQ:   0.2 | ∇LSTM: 0.06 | Eps: 0.05
+Ep  340 | Rew:    46.9 | Surv: ALIVE | Tox:  31.2 | Mass: 0.0500 | UniqA: 10 | Loss:  0.03 | AvgQ:   0.3 | ∇LSTM: 0.03 | Eps: 0.05
+Ep  350 | Rew:    36.6 | Surv: ALIVE | Tox:  24.1 | Mass: 0.1312 | UniqA:  7 | Loss:  0.02 | AvgQ:   0.4 | ∇LSTM: 0.60 | Eps: 0.05
+>>> EVALUATION EP  350 | Det. Return:   27.98 ±  9.52  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.999 |     +0.999
+ Toxicity             |     +0.731 |     +0.843
+ Distance             |     -0.398 |     -0.472
+ Hill                 |     +0.701 |     +0.649
+ Mass                 |     -0.553 |     -0.549
+Ep  360 | Rew:    36.4 | Surv: ALIVE | Tox:  20.2 | Mass: 0.1788 | UniqA:  8 | Loss:  0.03 | AvgQ:   0.6 | ∇LSTM: 0.18 | Eps: 0.05
+Ep  370 | Rew:    46.4 | Surv: ALIVE | Tox:  28.2 | Mass: 0.0572 | UniqA:  8 | Loss:  0.04 | AvgQ:   0.7 | ∇LSTM: 1.18 | Eps: 0.05
+Ep  380 | Rew:    40.3 | Surv: ALIVE | Tox:  41.9 | Mass: 0.0500 | UniqA:  8 | Loss:  0.06 | AvgQ:   0.9 | ∇LSTM: 1.00 | Eps: 0.05
+Ep  390 | Rew:    46.5 | Surv: ALIVE | Tox:  31.9 | Mass: 0.0586 | UniqA:  9 | Loss:  0.05 | AvgQ:   1.5 | ∇LSTM: 1.26 | Eps: 0.05
+Ep  400 | Rew:    47.4 | Surv: ALIVE | Tox:  29.2 | Mass: 0.0500 | UniqA:  9 | Loss:  0.06 | AvgQ:   1.6 | ∇LSTM: 0.97 | Eps: 0.05
+>>> EVALUATION EP  400 | Det. Return:   40.71 ± 12.53  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.842 |     +0.931
+ Toxicity             |     +0.628 |     +0.606
+ Distance             |     -0.084 |     -0.097
+ Hill                 |     +0.624 |     +0.606
+ Mass                 |     -0.509 |     -0.501
+Ep  410 | Rew:    47.4 | Surv: ALIVE | Tox:  34.9 | Mass: 0.0500 | UniqA:  6 | Loss:  0.08 | AvgQ:   1.7 | ∇LSTM: 0.67 | Eps: 0.05
+Ep  420 | Rew:    44.1 | Surv: ALIVE | Tox:  30.3 | Mass: 0.0926 | UniqA: 10 | Loss:  0.03 | AvgQ:   1.7 | ∇LSTM: 0.58 | Eps: 0.05
+Ep  430 | Rew:    23.3 | Surv: ALIVE | Tox:  47.1 | Mass: 0.1256 | UniqA:  9 | Loss:  0.07 | AvgQ:   2.0 | ∇LSTM: 1.49 | Eps: 0.05
+Ep  440 | Rew:    46.5 | Surv: ALIVE | Tox:  33.2 | Mass: 0.0500 | UniqA:  7 | Loss:  0.06 | AvgQ:   2.4 | ∇LSTM: 0.38 | Eps: 0.05
+Ep  450 | Rew:    35.1 | Surv: ALIVE | Tox:  42.6 | Mass: 0.0650 | UniqA:  9 | Loss:  0.05 | AvgQ:   2.5 | ∇LSTM: 0.93 | Eps: 0.05
+>>> EVALUATION EP  450 | Det. Return:   39.26 ± 13.67
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.841 |     +0.927
+ Toxicity             |     +0.647 |     +0.667
+ Distance             |     -0.217 |     -0.136
+ Hill                 |     +0.634 |     +0.667
+ Mass                 |     -0.572 |     -0.550
+Ep  460 | Rew:    24.8 | Surv: ALIVE | Tox:  47.2 | Mass: 0.0500 | UniqA:  7 | Loss:  0.06 | AvgQ:   3.1 | ∇LSTM: 1.69 | Eps: 0.05
+Ep  470 | Rew:    43.3 | Surv: ALIVE | Tox:  36.8 | Mass: 0.0536 | UniqA:  6 | Loss:  0.04 | AvgQ:   2.9 | ∇LSTM: 2.05 | Eps: 0.05
+Ep  480 | Rew:    42.4 | Surv: ALIVE | Tox:  38.3 | Mass: 0.0898 | UniqA:  9 | Loss:  0.09 | AvgQ:   3.9 | ∇LSTM: 0.93 | Eps: 0.05
+Ep  490 | Rew:     1.1 | Surv: DEAD  | Tox:  50.3 | Mass: 0.5373 | UniqA:  6 | Loss:  0.08 | AvgQ:   4.6 | ∇LSTM: 1.31 | Eps: 0.05
+Ep  500 | Rew:    23.2 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0969 | UniqA:  6 | Loss:  0.08 | AvgQ:   4.3 | ∇LSTM: 2.25 | Eps: 0.05
+>>> EVALUATION EP  500 | Det. Return:   32.79 ± 18.77
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.769 |     +0.901
+ Toxicity             |     +0.609 |     +0.665
+ Distance             |     -0.159 |     -0.160
+ Hill                 |     +0.606 |     +0.665
+ Mass                 |     -0.490 |     -0.591
+Ep  510 | Rew:    -3.8 | Surv: DEAD  | Tox:  50.0 | Mass: 0.7060 | UniqA:  5 | Loss:  0.13 | AvgQ:   4.7 | ∇LSTM: 4.74 | Eps: 0.05
+Ep  520 | Rew:    45.8 | Surv: ALIVE | Tox:  36.7 | Mass: 0.0500 | UniqA:  6 | Loss:  0.09 | AvgQ:   5.2 | ∇LSTM: 1.37 | Eps: 0.05
+Ep  530 | Rew:    21.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.1295 | UniqA:  8 | Loss:  0.07 | AvgQ:   5.7 | ∇LSTM: 2.01 | Eps: 0.05
+Ep  540 | Rew:    18.1 | Surv: DEAD  | Tox:  50.0 | Mass: 0.1009 | UniqA:  7 | Loss:  0.08 | AvgQ:   5.4 | ∇LSTM: 1.18 | Eps: 0.05
+Ep  550 | Rew:    17.4 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0674 | UniqA:  9 | Loss:  0.03 | AvgQ:   5.6 | ∇LSTM: 1.30 | Eps: 0.05
+>>> EVALUATION EP  550 | Det. Return:   30.14 ± 20.00
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.726 |     +0.887
+ Toxicity             |     +0.621 |     +0.653
+ Distance             |     -0.084 |     -0.159
+ Hill                 |     +0.638 |     +0.653
+ Mass                 |     -0.444 |     -0.579
+Ep  560 | Rew:    38.1 | Surv: ALIVE | Tox:  38.4 | Mass: 0.0717 | UniqA:  8 | Loss:  0.05 | AvgQ:   6.9 | ∇LSTM: 0.38 | Eps: 0.05
+Ep  570 | Rew:    25.4 | Surv: ALIVE | Tox:  43.9 | Mass: 0.1029 | UniqA:  7 | Loss:  0.03 | AvgQ:   6.2 | ∇LSTM: 0.47 | Eps: 0.05
+Ep  580 | Rew:    12.9 | Surv: DEAD  | Tox:  50.0 | Mass: 0.2342 | UniqA:  9 | Loss:  0.05 | AvgQ:   7.5 | ∇LSTM: 0.54 | Eps: 0.05
+Ep  590 | Rew:    -4.3 | Surv: DEAD  | Tox:  50.4 | Mass: 0.6889 | UniqA:  6 | Loss:  0.05 | AvgQ:   7.7 | ∇LSTM: 0.21 | Eps: 0.05
+Ep  600 | Rew:     1.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4984 | UniqA:  6 | Loss:  0.08 | AvgQ:   7.1 | ∇LSTM: 10.58 | Eps: 0.05
+>>> EVALUATION EP  600 | Det. Return:   25.25 ± 21.65
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.556 |     +0.871
+ Toxicity             |     +0.157 |     +0.382
+ Distance             |     +0.243 |     +0.290
+ Hill                 |     +0.228 |     +0.382
+ Mass                 |     +0.058 |     -0.240
+Ep  610 | Rew:    -8.5 | Surv: DEAD  | Tox:  50.9 | Mass: 0.8042 | UniqA:  7 | Loss:  0.03 | AvgQ:   7.5 | ∇LSTM: 1.97 | Eps: 0.05
+Ep  620 | Rew:    40.6 | Surv: ALIVE | Tox:  35.0 | Mass: 0.0901 | UniqA:  8 | Loss:  0.06 | AvgQ:   7.7 | ∇LSTM: 1.05 | Eps: 0.05
+Ep  630 | Rew:    41.0 | Surv: ALIVE | Tox:  38.3 | Mass: 0.0676 | UniqA:  8 | Loss:  0.05 | AvgQ:   9.1 | ∇LSTM: 0.65 | Eps: 0.05
+Ep  640 | Rew:    22.8 | Surv: ALIVE | Tox:  45.0 | Mass: 0.0578 | UniqA:  9 | Loss:  0.03 | AvgQ:   8.2 | ∇LSTM: 0.83 | Eps: 0.05
+Ep  650 | Rew:    31.3 | Surv: ALIVE | Tox:  43.3 | Mass: 0.0500 | UniqA:  8 | Loss:  0.04 | AvgQ:   8.8 | ∇LSTM: 1.42 | Eps: 0.05
+>>> EVALUATION EP  650 | Det. Return:   12.04 ± 21.89
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.582 |     +0.892
+ Toxicity             |     +0.035 |     +0.260
+ Distance             |     +0.186 |     +0.291
+ Hill                 |     +0.135 |     +0.260
+ Mass                 |     +0.206 |     -0.120
+Ep  660 | Rew:    -1.9 | Surv: DEAD  | Tox:  50.5 | Mass: 0.5706 | UniqA:  6 | Loss:  0.06 | AvgQ:   9.1 | ∇LSTM: 2.51 | Eps: 0.05
+Ep  670 | Rew:    -3.5 | Surv: DEAD  | Tox:  50.8 | Mass: 0.6849 | UniqA:  6 | Loss:  0.04 | AvgQ:  10.0 | ∇LSTM: 2.31 | Eps: 0.05
+Ep  680 | Rew:    -0.4 | Surv: DEAD  | Tox:  50.2 | Mass: 0.4181 | UniqA:  8 | Loss:  0.04 | AvgQ:  10.2 | ∇LSTM: 1.28 | Eps: 0.05
+Ep  690 | Rew:     2.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4091 | UniqA:  8 | Loss:  0.03 | AvgQ:   9.9 | ∇LSTM: 0.62 | Eps: 0.05
+Ep  700 | Rew:    21.1 | Surv: ALIVE | Tox:  46.7 | Mass: 0.0500 | UniqA: 10 | Loss:  0.05 | AvgQ:  10.3 | ∇LSTM: 0.41 | Eps: 0.05
+>>> EVALUATION EP  700 | Det. Return:   13.16 ± 21.80
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.445 |     +0.817
+ Toxicity             |     +0.002 |     +0.165
+ Distance             |     +0.176 |     +0.302
+ Hill                 |     +0.114 |     +0.165
+ Mass                 |     +0.259 |     -0.032
+Ep  710 | Rew:    -9.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7135 | UniqA:  7 | Loss:  0.02 | AvgQ:  10.8 | ∇LSTM: 2.50 | Eps: 0.05
+Ep  720 | Rew:    27.5 | Surv: ALIVE | Tox:  40.3 | Mass: 0.0732 | UniqA: 10 | Loss:  0.05 | AvgQ:  11.6 | ∇LSTM: 1.05 | Eps: 0.05
+Ep  730 | Rew:    -8.9 | Surv: DEAD  | Tox:  51.5 | Mass: 0.8251 | UniqA:  5 | Loss:  0.05 | AvgQ:  10.9 | ∇LSTM: 0.49 | Eps: 0.05
+Ep  740 | Rew:    -5.2 | Surv: DEAD  | Tox:  51.2 | Mass: 0.6459 | UniqA:  6 | Loss:  0.04 | AvgQ:  11.2 | ∇LSTM: 0.59 | Eps: 0.05
+Ep  750 | Rew:    -7.2 | Surv: DEAD  | Tox:  50.8 | Mass: 0.7641 | UniqA:  7 | Loss:  0.08 | AvgQ:  11.7 | ∇LSTM: 0.54 | Eps: 0.05
+>>> EVALUATION EP  750 | Det. Return:   11.33 ± 22.23
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.649 |     +0.932
+ Toxicity             |     -0.079 |     +0.155
+ Distance             |     +0.062 |     +0.216
+ Hill                 |     +0.029 |     +0.155
+ Mass                 |     +0.324 |     -0.018
+Ep  760 | Rew:    39.7 | Surv: ALIVE | Tox:  39.3 | Mass: 0.0500 | UniqA:  8 | Loss:  0.03 | AvgQ:  11.9 | ∇LSTM: 0.56 | Eps: 0.05
+Ep  770 | Rew:    23.7 | Surv: ALIVE | Tox:  43.6 | Mass: 0.0500 | UniqA:  9 | Loss:  0.03 | AvgQ:  12.3 | ∇LSTM: 0.62 | Eps: 0.05
+Ep  780 | Rew:    -5.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6397 | UniqA:  8 | Loss:  0.06 | AvgQ:  12.5 | ∇LSTM: 1.73 | Eps: 0.05
+Ep  790 | Rew:   -10.4 | Surv: DEAD  | Tox:  50.5 | Mass: 0.8483 | UniqA:  4 | Loss:  0.06 | AvgQ:  12.6 | ∇LSTM: 3.92 | Eps: 0.05
+Ep  800 | Rew:    20.9 | Surv: ALIVE | Tox:  47.5 | Mass: 0.0500 | UniqA:  9 | Loss:  0.08 | AvgQ:  13.2 | ∇LSTM: 2.75 | Eps: 0.05
+>>> EVALUATION EP  800 | Det. Return:   18.45 ± 22.83
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.542 |     +0.849
+ Toxicity             |     +0.174 |     +0.345
+ Distance             |     +0.272 |     +0.280
+ Hill                 |     +0.258 |     +0.345
+ Mass                 |     +0.062 |     -0.220
+Ep  810 | Rew:    21.9 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0500 | UniqA:  7 | Loss:  0.08 | AvgQ:  13.2 | ∇LSTM: 1.00 | Eps: 0.05
+Ep  820 | Rew:    -2.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4205 | UniqA:  6 | Loss:  0.04 | AvgQ:  13.6 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  830 | Rew:    -4.8 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7155 | UniqA:  5 | Loss:  0.05 | AvgQ:  13.7 | ∇LSTM: 0.26 | Eps: 0.05
+Ep  840 | Rew:    -4.7 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6194 | UniqA:  6 | Loss:  0.12 | AvgQ:  13.9 | ∇LSTM: 0.44 | Eps: 0.05
+Ep  850 | Rew:    37.4 | Surv: ALIVE | Tox:  37.9 | Mass: 0.0836 | UniqA:  9 | Loss:  0.08 | AvgQ:  14.1 | ∇LSTM: 0.28 | Eps: 0.05
+>>> EVALUATION EP  850 | Det. Return:   19.31 ± 23.15
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.597 |     +0.880
+ Toxicity             |     +0.256 |     +0.466
+ Distance             |     +0.270 |     +0.218
+ Hill                 |     +0.322 |     +0.466
+ Mass                 |     -0.042 |     -0.356
+Ep  860 | Rew:    -5.5 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6811 | UniqA:  7 | Loss:  0.10 | AvgQ:  14.2 | ∇LSTM: 0.28 | Eps: 0.05
+Ep  870 | Rew:    -5.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5860 | UniqA:  4 | Loss:  0.07 | AvgQ:  14.3 | ∇LSTM: 0.21 | Eps: 0.05
+Ep  880 | Rew:   -10.9 | Surv: DEAD  | Tox:  50.0 | Mass: 0.6051 | UniqA:  6 | Loss:  0.12 | AvgQ:  14.5 | ∇LSTM: 0.14 | Eps: 0.05
+Ep  890 | Rew:    -6.6 | Surv: DEAD  | Tox:  51.0 | Mass: 0.7567 | UniqA:  6 | Loss:  0.09 | AvgQ:  14.6 | ∇LSTM: 0.09 | Eps: 0.05
+Ep  900 | Rew:   -10.8 | Surv: DEAD  | Tox:  50.7 | Mass: 0.8830 | UniqA:  4 | Loss:  0.13 | AvgQ:  14.7 | ∇LSTM: 0.60 | Eps: 0.05
+>>> EVALUATION EP  900 | Det. Return:   19.97 ± 22.43
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.589 |     +0.881
+ Toxicity             |     +0.241 |     +0.450
+ Distance             |     +0.273 |     +0.222
+ Hill                 |     +0.309 |     +0.450
+ Mass                 |     -0.028 |     -0.339
+Ep  910 | Rew:    -6.6 | Surv: DEAD  | Tox:  50.8 | Mass: 0.6610 | UniqA:  6 | Loss:  0.13 | AvgQ:  14.8 | ∇LSTM: 0.20 | Eps: 0.05
+Ep  920 | Rew:    -7.2 | Surv: DEAD  | Tox:  50.6 | Mass: 0.7217 | UniqA:  4 | Loss:  0.12 | AvgQ:  14.9 | ∇LSTM: 0.58 | Eps: 0.05
+Ep  930 | Rew:    16.4 | Surv: DEAD  | Tox:  50.0 | Mass: 0.1380 | UniqA:  5 | Loss:  0.10 | AvgQ:  14.9 | ∇LSTM: 0.16 | Eps: 0.05
+Ep  940 | Rew:   -10.3 | Surv: DEAD  | Tox:  50.1 | Mass: 0.8416 | UniqA:  5 | Loss:  0.13 | AvgQ:  15.0 | ∇LSTM: 0.16 | Eps: 0.05
+Ep  950 | Rew:    17.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.0821 | UniqA:  6 | Loss:  0.10 | AvgQ:  15.1 | ∇LSTM: 0.58 | Eps: 0.05
+>>> EVALUATION EP  950 | Det. Return:   13.37 ± 15.74
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.589 |     +0.881
+ Toxicity             |     +0.241 |     +0.450
+ Distance             |     +0.273 |     +0.222
+ Hill                 |     +0.309 |     +0.450
+ Mass                 |     -0.028 |     -0.339
+Ep  960 | Rew:    -2.3 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5556 | UniqA:  6 | Loss:  0.11 | AvgQ:  15.1 | ∇LSTM: 0.27 | Eps: 0.05
+Ep  970 | Rew:    -9.9 | Surv: DEAD  | Tox:  50.9 | Mass: 0.8694 | UniqA:  4 | Loss:  0.20 | AvgQ:  15.1 | ∇LSTM: 0.43 | Eps: 0.05
+Ep  980 | Rew:    -6.1 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6446 | UniqA:  5 | Loss:  0.10 | AvgQ:  15.2 | ∇LSTM: 0.49 | Eps: 0.05
+Ep  990 | Rew:    34.8 | Surv: ALIVE | Tox:  40.0 | Mass: 0.1006 | UniqA:  6 | Loss:  0.07 | AvgQ:  15.3 | ∇LSTM: 0.54 | Eps: 0.05
+Ep 1000 | Rew:    22.9 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0778 | UniqA:  6 | Loss:  0.18 | AvgQ:  15.4 | ∇LSTM: 0.97 | Eps: 0.05
+>>> EVALUATION EP 1000 | Det. Return:   16.27 ± 16.64
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.611 |     +0.877
+ Toxicity             |     +0.292 |     +0.496
+ Distance             |     +0.263 |     +0.191
+ Hill                 |     +0.353 |     +0.496
+ Mass                 |     -0.078 |     -0.385
+[INFO] Training plot saved to results/Glioblastoma_training_curve_run3.png
+Training Complete. Best Deterministic Return: 40.71216403202461 ± 12.530108314638523
+
+----------------------------------------
+ STABILITY RUN 4 / 5
+----------------------------------------
+Starting Standard Training for Glioblastoma...
+Using Parameters: {'seed': 4, 'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+[INFO] Training seed: 4
+Ep   20 | Rew:    -6.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5838 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.80
+Ep   30 | Rew:    -5.5 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6309 | UniqA:  9 | Loss:  0.05 | AvgQ:  -0.0 | ∇LSTM: 0.01 | Eps: 0.71
+Ep   40 | Rew:   -10.4 | Surv: DEAD  | Tox:  50.3 | Mass: 0.8998 | UniqA: 10 | Loss:  0.06 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.63
+Ep   50 | Rew:    -7.6 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6409 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.57
+>>> EVALUATION EP   50 | Det. Return:    6.29 ± 10.65  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.567 |     +0.848
+ Toxicity             |     +0.240 |     +0.376
+ Distance             |     +0.290 |     +0.297
+ Hill                 |     +0.334 |     +0.376
+ Mass                 |     +0.032 |     -0.240
+Ep   60 | Rew:    -8.5 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4942 | UniqA: 10 | Loss:  0.07 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.51
+Ep   70 | Rew:   -10.6 | Surv: DEAD  | Tox:  50.0 | Mass: 0.8155 | UniqA:  9 | Loss:  0.04 | AvgQ:  -0.1 | ∇LSTM: 0.01 | Eps: 0.45
+Ep   80 | Rew:     1.8 | Surv: DEAD  | Tox:  50.4 | Mass: 0.3944 | UniqA:  9 | Loss:  0.05 | AvgQ:  -0.0 | ∇LSTM: 0.02 | Eps: 0.40
+Ep   90 | Rew:    -7.0 | Surv: DEAD  | Tox:  50.3 | Mass: 0.7228 | UniqA: 10 | Loss:  0.05 | AvgQ:  -0.0 | ∇LSTM: 0.03 | Eps: 0.36
+Ep  100 | Rew:     5.4 | Surv: DEAD  | Tox:  50.2 | Mass: 0.2844 | UniqA: 10 | Loss:  0.04 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.32
+>>> EVALUATION EP  100 | Det. Return:  -14.32 ±  0.73
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +0.999
+ Toxicity             |     +0.329 |     +0.336
+ Distance             |     +0.295 |     +0.271
+ Hill                 |     +0.290 |     +0.332
+ Mass                 |     +0.221 |     +0.292
+Ep  110 | Rew:    15.0 | Surv: DEAD  | Tox:  50.2 | Mass: 0.1960 | UniqA: 10 | Loss:  0.05 | AvgQ:   0.1 | ∇LSTM: 0.02 | Eps: 0.29
+Ep  120 | Rew:    30.7 | Surv: ALIVE | Tox:  44.6 | Mass: 0.0807 | UniqA: 10 | Loss:  0.06 | AvgQ:   0.2 | ∇LSTM: 0.03 | Eps: 0.26
+Ep  130 | Rew:    12.0 | Surv: ALIVE | Tox:  47.5 | Mass: 0.2762 | UniqA: 10 | Loss:  0.08 | AvgQ:   0.3 | ∇LSTM: 0.05 | Eps: 0.23
+Ep  140 | Rew:     7.0 | Surv: ALIVE | Tox:  26.9 | Mass: 0.4070 | UniqA: 10 | Loss:  0.09 | AvgQ:   0.6 | ∇LSTM: 0.07 | Eps: 0.20
+Ep  150 | Rew:    28.8 | Surv: ALIVE | Tox:  45.4 | Mass: 0.0742 | UniqA: 10 | Loss:  0.10 | AvgQ:   0.9 | ∇LSTM: 0.08 | Eps: 0.18
+>>> EVALUATION EP  150 | Det. Return:  -14.17 ±  0.56
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +1.000
+ Toxicity             |     +0.248 |     +0.207
+ Distance             |     +0.296 |     +0.269
+ Hill                 |     -0.040 |     -0.150
+ Mass                 |     +0.223 |     +0.293
+Ep  160 | Rew:     3.1 | Surv: ALIVE | Tox:  39.1 | Mass: 0.4757 | UniqA: 10 | Loss:  0.12 | AvgQ:   1.1 | ∇LSTM: 0.11 | Eps: 0.16
+Ep  170 | Rew:    11.1 | Surv: ALIVE | Tox:  28.9 | Mass: 0.3649 | UniqA: 10 | Loss:  0.11 | AvgQ:   1.4 | ∇LSTM: 0.06 | Eps: 0.14
+Ep  180 | Rew:   -12.8 | Surv: ALIVE | Tox:  16.8 | Mass: 0.9396 | UniqA: 10 | Loss:  0.09 | AvgQ:   1.7 | ∇LSTM: 0.04 | Eps: 0.13
+Ep  190 | Rew:   -13.5 | Surv: ALIVE | Tox:  24.8 | Mass: 0.9548 | UniqA:  9 | Loss:  0.07 | AvgQ:   2.0 | ∇LSTM: 0.06 | Eps: 0.12
+Ep  200 | Rew:    35.4 | Surv: ALIVE | Tox:  48.4 | Mass: 0.0500 | UniqA:  9 | Loss:  0.06 | AvgQ:   2.2 | ∇LSTM: 0.06 | Eps: 0.10
+>>> EVALUATION EP  200 | Det. Return:   35.60 ± 15.58  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.828 |     +0.941
+ Toxicity             |     +0.577 |     +0.621
+ Distance             |     +0.101 |     +0.063
+ Hill                 |     +0.599 |     +0.621
+ Mass                 |     -0.385 |     -0.459
+Ep  210 | Rew:    33.1 | Surv: ALIVE | Tox:  43.2 | Mass: 0.0529 | UniqA: 10 | Loss:  0.06 | AvgQ:   2.4 | ∇LSTM: 0.04 | Eps: 0.09
+Ep  220 | Rew:    42.0 | Surv: ALIVE | Tox:  23.3 | Mass: 0.0649 | UniqA: 10 | Loss:  0.06 | AvgQ:   2.6 | ∇LSTM: 0.07 | Eps: 0.08
+Ep  230 | Rew:    -5.1 | Surv: ALIVE | Tox:  17.1 | Mass: 0.7521 | UniqA: 10 | Loss:  0.05 | AvgQ:   2.8 | ∇LSTM: 0.13 | Eps: 0.07
+Ep  240 | Rew:    22.3 | Surv: ALIVE | Tox:  43.0 | Mass: 0.1770 | UniqA:  9 | Loss:  0.06 | AvgQ:   3.0 | ∇LSTM: 0.05 | Eps: 0.07
+Ep  250 | Rew:    32.1 | Surv: ALIVE | Tox:  38.3 | Mass: 0.1489 | UniqA:  9 | Loss:  0.04 | AvgQ:   3.2 | ∇LSTM: 0.12 | Eps: 0.06
+>>> EVALUATION EP  250 | Det. Return:   39.41 ± 13.38  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.842 |     +0.944
+ Toxicity             |     +0.603 |     +0.635
+ Distance             |     -0.027 |     -0.066
+ Hill                 |     +0.621 |     +0.635
+ Mass                 |     -0.450 |     -0.522
+Ep  260 | Rew:    44.0 | Surv: ALIVE | Tox:  34.0 | Mass: 0.0752 | UniqA:  8 | Loss:  0.04 | AvgQ:   3.3 | ∇LSTM: 0.07 | Eps: 0.05
+Ep  270 | Rew:    31.7 | Surv: ALIVE | Tox:  27.3 | Mass: 0.1606 | UniqA:  8 | Loss:  0.05 | AvgQ:   3.5 | ∇LSTM: 0.19 | Eps: 0.05
+Ep  280 | Rew:    43.9 | Surv: ALIVE | Tox:  28.2 | Mass: 0.0706 | UniqA: 10 | Loss:  0.04 | AvgQ:   3.7 | ∇LSTM: 0.28 | Eps: 0.05
+Ep  290 | Rew:    37.9 | Surv: ALIVE | Tox:  41.7 | Mass: 0.0538 | UniqA:  8 | Loss:  0.03 | AvgQ:   3.8 | ∇LSTM: 0.33 | Eps: 0.05
+Ep  300 | Rew:    30.5 | Surv: ALIVE | Tox:  22.7 | Mass: 0.2087 | UniqA:  8 | Loss:  0.04 | AvgQ:   4.2 | ∇LSTM: 0.24 | Eps: 0.05
+>>> EVALUATION EP  300 | Det. Return:   38.88 ± 10.61
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.885 |     +0.944
+ Toxicity             |     +0.708 |     +0.703
+ Distance             |     -0.338 |     -0.296
+ Hill                 |     +0.702 |     +0.713
+ Mass                 |     -0.607 |     -0.623
+Ep  310 | Rew:    38.1 | Surv: ALIVE | Tox:  39.5 | Mass: 0.1039 | UniqA:  8 | Loss:  0.05 | AvgQ:   4.4 | ∇LSTM: 0.25 | Eps: 0.05
+Ep  320 | Rew:    45.2 | Surv: ALIVE | Tox:  34.1 | Mass: 0.0563 | UniqA:  9 | Loss:  0.04 | AvgQ:   4.7 | ∇LSTM: 0.40 | Eps: 0.05
+Ep  330 | Rew:    31.9 | Surv: ALIVE | Tox:  42.5 | Mass: 0.1140 | UniqA:  8 | Loss:  0.06 | AvgQ:   4.8 | ∇LSTM: 0.28 | Eps: 0.05
+Ep  340 | Rew:    43.9 | Surv: ALIVE | Tox:  39.0 | Mass: 0.0500 | UniqA:  7 | Loss:  0.07 | AvgQ:   5.2 | ∇LSTM: 0.56 | Eps: 0.05
+Ep  350 | Rew:    46.2 | Surv: ALIVE | Tox:  24.1 | Mass: 0.0574 | UniqA:  5 | Loss:  0.07 | AvgQ:   5.5 | ∇LSTM: 1.21 | Eps: 0.05
+>>> EVALUATION EP  350 | Det. Return:   40.22 ± 12.60  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.838 |     +0.924
+ Toxicity             |     +0.638 |     +0.594
+ Distance             |     -0.065 |     -0.067
+ Hill                 |     +0.633 |     +0.594
+ Mass                 |     -0.519 |     -0.484
+Ep  360 | Rew:    48.6 | Surv: ALIVE | Tox:  33.8 | Mass: 0.0500 | UniqA: 10 | Loss:  0.05 | AvgQ:   5.7 | ∇LSTM: 0.46 | Eps: 0.05
+Ep  370 | Rew:    44.9 | Surv: ALIVE | Tox:  33.0 | Mass: 0.0705 | UniqA:  8 | Loss:  0.07 | AvgQ:   6.2 | ∇LSTM: 0.74 | Eps: 0.05
+Ep  380 | Rew:    46.2 | Surv: ALIVE | Tox:  33.8 | Mass: 0.0500 | UniqA:  8 | Loss:  0.04 | AvgQ:   6.6 | ∇LSTM: 0.24 | Eps: 0.05
+Ep  390 | Rew:    27.9 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0530 | UniqA:  8 | Loss:  0.06 | AvgQ:   6.4 | ∇LSTM: 0.72 | Eps: 0.05
+Ep  400 | Rew:    41.3 | Surv: ALIVE | Tox:  33.1 | Mass: 0.1210 | UniqA:  9 | Loss:  0.05 | AvgQ:   7.0 | ∇LSTM: 2.12 | Eps: 0.05
+>>> EVALUATION EP  400 | Det. Return:   43.08 ±  6.41  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.980 |     +0.977
+ Toxicity             |     +0.407 |     +0.345
+ Distance             |     +0.195 |     +0.223
+ Hill                 |     +0.514 |     +0.817
+ Mass                 |     -0.042 |     +0.191
+Ep  410 | Rew:    48.1 | Surv: ALIVE | Tox:  34.0 | Mass: 0.0500 | UniqA: 10 | Loss:  0.06 | AvgQ:   7.1 | ∇LSTM: 1.03 | Eps: 0.05
+Ep  420 | Rew:    41.7 | Surv: ALIVE | Tox:  26.7 | Mass: 0.1281 | UniqA:  8 | Loss:  0.05 | AvgQ:   7.6 | ∇LSTM: 1.08 | Eps: 0.05
+Ep  430 | Rew:    37.9 | Surv: ALIVE | Tox:  39.4 | Mass: 0.0982 | UniqA:  6 | Loss:  0.09 | AvgQ:   8.1 | ∇LSTM: 0.26 | Eps: 0.05
+Ep  440 | Rew:    38.9 | Surv: ALIVE | Tox:  41.7 | Mass: 0.0500 | UniqA:  8 | Loss:  0.08 | AvgQ:   8.4 | ∇LSTM: 0.80 | Eps: 0.05
+Ep  450 | Rew:    45.1 | Surv: ALIVE | Tox:  35.9 | Mass: 0.0500 | UniqA:  8 | Loss:  0.06 | AvgQ:   8.5 | ∇LSTM: 0.95 | Eps: 0.05
+>>> EVALUATION EP  450 | Det. Return:   38.81 ± 13.31
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.832 |     +0.938
+ Toxicity             |     +0.620 |     +0.712
+ Distance             |     -0.257 |     -0.246
+ Hill                 |     +0.601 |     +0.715
+ Mass                 |     -0.526 |     -0.638
+Ep  460 | Rew:    44.1 | Surv: ALIVE | Tox:  29.8 | Mass: 0.1160 | UniqA:  8 | Loss:  0.06 | AvgQ:   8.9 | ∇LSTM: 0.30 | Eps: 0.05
+Ep  470 | Rew:    49.6 | Surv: ALIVE | Tox:  31.0 | Mass: 0.0500 | UniqA:  8 | Loss:  0.05 | AvgQ:   9.5 | ∇LSTM: 0.55 | Eps: 0.05
+Ep  480 | Rew:    40.2 | Surv: ALIVE | Tox:  35.1 | Mass: 0.1086 | UniqA: 10 | Loss:  0.07 | AvgQ:   9.5 | ∇LSTM: 1.19 | Eps: 0.05
+Ep  490 | Rew:    -6.1 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7793 | UniqA:  6 | Loss:  0.07 | AvgQ:  10.0 | ∇LSTM: 0.30 | Eps: 0.05
+Ep  500 | Rew:    -4.3 | Surv: DEAD  | Tox:  50.2 | Mass: 0.6396 | UniqA:  7 | Loss:  0.10 | AvgQ:  10.0 | ∇LSTM: 0.74 | Eps: 0.05
+>>> EVALUATION EP  500 | Det. Return:   35.46 ± 17.74
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.750 |     +0.928
+ Toxicity             |     +0.394 |     +0.477
+ Distance             |     +0.195 |     +0.186
+ Hill                 |     +0.401 |     +0.477
+ Mass                 |     -0.256 |     -0.315
+Ep  510 | Rew:    -8.7 | Surv: DEAD  | Tox:  50.3 | Mass: 0.7391 | UniqA:  6 | Loss:  0.10 | AvgQ:  10.7 | ∇LSTM: 0.57 | Eps: 0.05
+Ep  520 | Rew:    48.1 | Surv: ALIVE | Tox:  32.1 | Mass: 0.0500 | UniqA:  8 | Loss:  0.07 | AvgQ:  10.8 | ∇LSTM: 0.76 | Eps: 0.05
+Ep  530 | Rew:    44.9 | Surv: ALIVE | Tox:  35.5 | Mass: 0.0660 | UniqA:  8 | Loss:  0.07 | AvgQ:  11.2 | ∇LSTM: 0.37 | Eps: 0.05
+Ep  540 | Rew:    39.7 | Surv: ALIVE | Tox:  40.1 | Mass: 0.0500 | UniqA:  7 | Loss:  0.06 | AvgQ:  11.4 | ∇LSTM: 1.10 | Eps: 0.05
+Ep  550 | Rew:    44.2 | Surv: ALIVE | Tox:  35.4 | Mass: 0.0701 | UniqA:  7 | Loss:  0.06 | AvgQ:  11.7 | ∇LSTM: 0.11 | Eps: 0.05
+>>> EVALUATION EP  550 | Det. Return:   37.28 ± 16.45
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.821 |     +0.912
+ Toxicity             |     +0.683 |     +0.719
+ Distance             |     -0.320 |     -0.282
+ Hill                 |     +0.661 |     +0.719
+ Mass                 |     -0.583 |     -0.645
+Ep  560 | Rew:    23.0 | Surv: ALIVE | Tox:  43.8 | Mass: 0.0937 | UniqA:  8 | Loss:  0.05 | AvgQ:  11.7 | ∇LSTM: 1.77 | Eps: 0.05
+Ep  570 | Rew:    46.9 | Surv: ALIVE | Tox:  36.5 | Mass: 0.0500 | UniqA: 10 | Loss:  0.04 | AvgQ:  12.0 | ∇LSTM: 1.27 | Eps: 0.05
+Ep  580 | Rew:    47.8 | Surv: ALIVE | Tox:  32.8 | Mass: 0.0500 | UniqA:  8 | Loss:  0.06 | AvgQ:  12.4 | ∇LSTM: 1.01 | Eps: 0.05
+Ep  590 | Rew:    27.6 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0622 | UniqA:  8 | Loss:  0.04 | AvgQ:  12.7 | ∇LSTM: 1.89 | Eps: 0.05
+Ep  600 | Rew:    40.4 | Surv: ALIVE | Tox:  39.0 | Mass: 0.0505 | UniqA:  9 | Loss:  0.05 | AvgQ:  12.8 | ∇LSTM: 0.62 | Eps: 0.05
+>>> EVALUATION EP  600 | Det. Return:   40.11 ± 11.91
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.861 |     +0.925
+ Toxicity             |     +0.716 |     +0.759
+ Distance             |     -0.455 |     -0.458
+ Hill                 |     +0.677 |     +0.787
+ Mass                 |     -0.636 |     -0.718
+Ep  610 | Rew:    -7.1 | Surv: DEAD  | Tox:  50.0 | Mass: 0.7375 | UniqA:  5 | Loss:  0.08 | AvgQ:  13.3 | ∇LSTM: 1.29 | Eps: 0.05
+Ep  620 | Rew:    -1.7 | Surv: DEAD  | Tox:  50.5 | Mass: 0.6281 | UniqA:  7 | Loss:  0.06 | AvgQ:  13.5 | ∇LSTM: 0.49 | Eps: 0.05
+Ep  630 | Rew:    41.4 | Surv: ALIVE | Tox:  33.9 | Mass: 0.1240 | UniqA:  8 | Loss:  0.05 | AvgQ:  13.6 | ∇LSTM: 0.94 | Eps: 0.05
+Ep  640 | Rew:    -6.6 | Surv: DEAD  | Tox:  50.4 | Mass: 0.7889 | UniqA:  7 | Loss:  0.04 | AvgQ:  13.7 | ∇LSTM: 0.27 | Eps: 0.05
+Ep  650 | Rew:    42.4 | Surv: ALIVE | Tox:  40.5 | Mass: 0.0500 | UniqA:  9 | Loss:  0.07 | AvgQ:  14.0 | ∇LSTM: 0.42 | Eps: 0.05
+>>> EVALUATION EP  650 | Det. Return:   39.01 ± 13.20
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.858 |     +0.925
+ Toxicity             |     +0.709 |     +0.753
+ Distance             |     -0.432 |     -0.418
+ Hill                 |     +0.672 |     +0.776
+ Mass                 |     -0.627 |     -0.704
+Ep  660 | Rew:    43.3 | Surv: ALIVE | Tox:  35.1 | Mass: 0.1074 | UniqA:  8 | Loss:  0.05 | AvgQ:  14.5 | ∇LSTM: 0.92 | Eps: 0.05
+Ep  670 | Rew:    37.4 | Surv: ALIVE | Tox:  41.0 | Mass: 0.0500 | UniqA: 10 | Loss:  0.07 | AvgQ:  14.8 | ∇LSTM: 0.18 | Eps: 0.05
+Ep  680 | Rew:    32.8 | Surv: ALIVE | Tox:  42.9 | Mass: 0.0500 | UniqA:  9 | Loss:  0.07 | AvgQ:  14.7 | ∇LSTM: 1.47 | Eps: 0.05
+Ep  690 | Rew:    43.8 | Surv: ALIVE | Tox:  37.7 | Mass: 0.0500 | UniqA:  9 | Loss:  0.07 | AvgQ:  15.2 | ∇LSTM: 0.42 | Eps: 0.05
+Ep  700 | Rew:    47.5 | Surv: ALIVE | Tox:  32.5 | Mass: 0.0638 | UniqA:  7 | Loss:  0.08 | AvgQ:  15.3 | ∇LSTM: 0.72 | Eps: 0.05
+>>> EVALUATION EP  700 | Det. Return:   36.23 ± 17.78
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.713 |     +0.888
+ Toxicity             |     +0.601 |     +0.649
+ Distance             |     -0.024 |     -0.096
+ Hill                 |     +0.621 |     +0.649
+ Mass                 |     -0.421 |     -0.557
+Ep  710 | Rew:    -7.4 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6249 | UniqA:  6 | Loss:  0.06 | AvgQ:  15.6 | ∇LSTM: 0.12 | Eps: 0.05
+Ep  720 | Rew:    48.3 | Surv: ALIVE | Tox:  35.4 | Mass: 0.0500 | UniqA:  8 | Loss:  0.04 | AvgQ:  15.6 | ∇LSTM: 0.51 | Eps: 0.05
+Ep  730 | Rew:   -10.3 | Surv: DEAD  | Tox:  50.7 | Mass: 0.8496 | UniqA:  6 | Loss:  0.08 | AvgQ:  15.8 | ∇LSTM: 0.90 | Eps: 0.05
+Ep  740 | Rew:    -2.0 | Surv: DEAD  | Tox:  50.4 | Mass: 0.3889 | UniqA:  6 | Loss:  0.06 | AvgQ:  15.8 | ∇LSTM: 0.86 | Eps: 0.05
+Ep  750 | Rew:   -12.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7756 | UniqA:  6 | Loss:  0.06 | AvgQ:  16.0 | ∇LSTM: 0.41 | Eps: 0.05
+>>> EVALUATION EP  750 | Det. Return:   12.83 ± 25.88
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.578 |     +0.908
+ Toxicity             |     -0.121 |     +0.098
+ Distance             |     +0.014 |     +0.088
+ Hill                 |     -0.008 |     +0.098
+ Mass                 |     +0.357 |     +0.023
+Ep  760 | Rew:    23.8 | Surv: ALIVE | Tox:  46.7 | Mass: 0.0500 | UniqA:  8 | Loss:  0.06 | AvgQ:  16.2 | ∇LSTM: 0.41 | Eps: 0.05
+Ep  770 | Rew:    -4.8 | Surv: DEAD  | Tox:  51.1 | Mass: 0.7063 | UniqA:  5 | Loss:  0.04 | AvgQ:  16.1 | ∇LSTM: 0.66 | Eps: 0.05
+Ep  780 | Rew:    -8.0 | Surv: DEAD  | Tox:  50.0 | Mass: 0.8279 | UniqA:  7 | Loss:  0.05 | AvgQ:  16.3 | ∇LSTM: 0.59 | Eps: 0.05
+Ep  790 | Rew:   -12.4 | Surv: DEAD  | Tox:  50.8 | Mass: 0.6547 | UniqA:  5 | Loss:  0.08 | AvgQ:  16.2 | ∇LSTM: 0.53 | Eps: 0.05
+Ep  800 | Rew:    -8.4 | Surv: DEAD  | Tox:  50.2 | Mass: 0.8584 | UniqA:  5 | Loss:  0.07 | AvgQ:  16.4 | ∇LSTM: 0.09 | Eps: 0.05
+>>> EVALUATION EP  800 | Det. Return:   31.65 ± 20.86
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.490 |     +0.817
+ Toxicity             |     +0.126 |     +0.258
+ Distance             |     +0.255 |     +0.290
+ Hill                 |     +0.223 |     +0.258
+ Mass                 |     +0.131 |     -0.138
+Ep  810 | Rew:    15.1 | Surv: DEAD  | Tox:  50.1 | Mass: 0.2163 | UniqA:  8 | Loss:  0.02 | AvgQ:  16.4 | ∇LSTM: 1.09 | Eps: 0.05
+Ep  820 | Rew:    33.6 | Surv: ALIVE | Tox:  45.3 | Mass: 0.0500 | UniqA:  9 | Loss:  0.05 | AvgQ:  16.8 | ∇LSTM: 0.63 | Eps: 0.05
+Ep  830 | Rew:     4.8 | Surv: DEAD  | Tox:  50.2 | Mass: 0.4282 | UniqA:  9 | Loss:  0.09 | AvgQ:  16.7 | ∇LSTM: 1.69 | Eps: 0.05
+Ep  840 | Rew:    40.3 | Surv: ALIVE | Tox:  40.2 | Mass: 0.0500 | UniqA:  9 | Loss:  0.07 | AvgQ:  17.3 | ∇LSTM: 2.41 | Eps: 0.05
+Ep  850 | Rew:    43.8 | Surv: ALIVE | Tox:  35.4 | Mass: 0.1016 | UniqA:  8 | Loss:  0.10 | AvgQ:  16.9 | ∇LSTM: 1.51 | Eps: 0.05
+>>> EVALUATION EP  850 | Det. Return:   39.81 ± 10.87
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.912 |     +0.962
+ Toxicity             |     +0.785 |     +0.798
+ Distance             |     -0.553 |     -0.660
+ Hill                 |     +0.719 |     +0.801
+ Mass                 |     -0.700 |     -0.778
+Ep  860 | Rew:    47.9 | Surv: ALIVE | Tox:  31.7 | Mass: 0.0500 | UniqA:  7 | Loss:  0.12 | AvgQ:  17.1 | ∇LSTM: 1.71 | Eps: 0.05
+Ep  870 | Rew:    34.8 | Surv: ALIVE | Tox:  42.5 | Mass: 0.0500 | UniqA: 10 | Loss:  0.10 | AvgQ:  16.8 | ∇LSTM: 2.42 | Eps: 0.05
+Ep  880 | Rew:    35.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.0500 | UniqA:  9 | Loss:  0.02 | AvgQ:  16.5 | ∇LSTM: 1.26 | Eps: 0.05
+Ep  890 | Rew:    44.4 | Surv: ALIVE | Tox:  28.7 | Mass: 0.0894 | UniqA:  9 | Loss:  0.02 | AvgQ:  17.0 | ∇LSTM: 0.91 | Eps: 0.05
+Ep  900 | Rew:    27.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0863 | UniqA:  7 | Loss:  0.06 | AvgQ:  17.2 | ∇LSTM: 1.78 | Eps: 0.05
+>>> EVALUATION EP  900 | Det. Return:   40.41 ±  8.46
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.934 |     +0.980
+ Toxicity             |     +0.419 |     +0.198
+ Distance             |     +0.095 |     +0.076
+ Hill                 |     +0.463 |     +0.553
+ Mass                 |     -0.129 |     +0.037
+Ep  910 | Rew:    41.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0500 | UniqA:  8 | Loss:  0.09 | AvgQ:  17.1 | ∇LSTM: 0.55 | Eps: 0.05
+Ep  920 | Rew:    35.9 | Surv: DEAD  | Tox:  50.7 | Mass: 0.0621 | UniqA: 10 | Loss:  0.07 | AvgQ:  16.7 | ∇LSTM: 0.85 | Eps: 0.05
+Ep  930 | Rew:    33.8 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0583 | UniqA:  9 | Loss:  0.10 | AvgQ:  17.0 | ∇LSTM: 1.19 | Eps: 0.05
+Ep  940 | Rew:    41.5 | Surv: ALIVE | Tox:  43.7 | Mass: 0.0719 | UniqA: 10 | Loss:  0.08 | AvgQ:  17.1 | ∇LSTM: 2.20 | Eps: 0.05
+Ep  950 | Rew:    31.5 | Surv: ALIVE | Tox:  22.9 | Mass: 0.2077 | UniqA:  8 | Loss:  0.06 | AvgQ:  17.2 | ∇LSTM: 3.28 | Eps: 0.05
+>>> EVALUATION EP  950 | Det. Return:   38.35 ±  6.02
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.932 |     +0.988
+ Toxicity             |     +0.495 |     +0.321
+ Distance             |     -0.095 |     -0.119
+ Hill                 |     +0.413 |     +0.293
+ Mass                 |     -0.265 |     -0.152
+Ep  960 | Rew:    37.1 | Surv: ALIVE | Tox:  48.0 | Mass: 0.1025 | UniqA:  9 | Loss:  0.13 | AvgQ:  17.1 | ∇LSTM: 3.47 | Eps: 0.05
+Ep  970 | Rew:    41.0 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0500 | UniqA:  9 | Loss:  0.13 | AvgQ:  18.4 | ∇LSTM: 1.27 | Eps: 0.05
+Ep  980 | Rew:    34.6 | Surv: DEAD  | Tox:  50.3 | Mass: 0.0928 | UniqA:  7 | Loss:  0.06 | AvgQ:  17.2 | ∇LSTM: 1.72 | Eps: 0.05
+Ep  990 | Rew:    22.5 | Surv: ALIVE | Tox:  24.6 | Mass: 0.3249 | UniqA: 10 | Loss:  0.04 | AvgQ:  17.5 | ∇LSTM: 2.74 | Eps: 0.05
+Ep 1000 | Rew:    34.2 | Surv: ALIVE | Tox:  25.9 | Mass: 0.1850 | UniqA:  7 | Loss:  0.06 | AvgQ:  18.2 | ∇LSTM: 1.55 | Eps: 0.05
+>>> EVALUATION EP 1000 | Det. Return:   28.57 ± 10.40
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +0.999
+ Toxicity             |     +0.569 |     +0.549
+ Distance             |     -0.245 |     -0.273
+ Hill                 |     +0.446 |     +0.292
+ Mass                 |     -0.358 |     -0.321
+[INFO] Training plot saved to results/Glioblastoma_training_curve_run4.png
+Training Complete. Best Deterministic Return: 43.07790901959869 ± 6.412173349261956
+
+----------------------------------------
+ STABILITY RUN 5 / 5
+----------------------------------------
+Starting Standard Training for Glioblastoma...
+Using Parameters: {'seed': 5, 'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+[INFO] Training seed: 5
+Ep   20 | Rew:    -6.6 | Surv: DEAD  | Tox:  50.5 | Mass: 0.7154 | UniqA: 10 | Loss:  0.06 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.80
+Ep   30 | Rew:    -5.4 | Surv: DEAD  | Tox:  50.0 | Mass: 0.4547 | UniqA: 10 | Loss:  0.04 | AvgQ:   0.0 | ∇LSTM: 0.02 | Eps: 0.71
+Ep   40 | Rew:     8.8 | Surv: DEAD  | Tox:  50.3 | Mass: 0.1566 | UniqA: 10 | Loss:  0.04 | AvgQ:   0.1 | ∇LSTM: 0.02 | Eps: 0.63
+Ep   50 | Rew:   -10.2 | Surv: DEAD  | Tox:  50.4 | Mass: 0.7823 | UniqA: 10 | Loss:  0.04 | AvgQ:   0.1 | ∇LSTM: 0.02 | Eps: 0.57
+>>> EVALUATION EP   50 | Det. Return:   -4.73 ± 11.27  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.999 |     +0.998
+ Toxicity             |     +0.487 |     +0.531
+ Distance             |     +0.209 |     +0.157
+ Hill                 |     +0.460 |     +0.531
+ Mass                 |     -0.185 |     -0.166
+Ep   60 | Rew:    -4.9 | Surv: DEAD  | Tox:  50.4 | Mass: 0.5590 | UniqA: 10 | Loss:  0.03 | AvgQ:   0.1 | ∇LSTM: 0.01 | Eps: 0.51
+Ep   70 | Rew:    -9.8 | Surv: DEAD  | Tox:  50.6 | Mass: 0.7927 | UniqA: 10 | Loss:  0.05 | AvgQ:   0.2 | ∇LSTM: 0.04 | Eps: 0.45
+Ep   80 | Rew:    25.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0561 | UniqA: 10 | Loss:  0.04 | AvgQ:   0.4 | ∇LSTM: 0.04 | Eps: 0.40
+Ep   90 | Rew:    -2.6 | Surv: DEAD  | Tox:  50.2 | Mass: 0.5302 | UniqA: 10 | Loss:  0.04 | AvgQ:   0.5 | ∇LSTM: 0.03 | Eps: 0.36
+Ep  100 | Rew:    21.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.1061 | UniqA: 10 | Loss:  0.05 | AvgQ:   0.8 | ∇LSTM: 0.03 | Eps: 0.32
+>>> EVALUATION EP  100 | Det. Return:  -14.20 ±  0.56
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +1.000
+ Toxicity             |     +0.279 |     +0.226
+ Distance             |     +0.296 |     +0.271
+ Hill                 |     +0.084 |     -0.025
+ Mass                 |     +0.223 |     +0.295
+Ep  110 | Rew:    34.7 | Surv: ALIVE | Tox:  41.2 | Mass: 0.0500 | UniqA: 10 | Loss:  0.05 | AvgQ:   1.1 | ∇LSTM: 0.04 | Eps: 0.29
+Ep  120 | Rew:    25.3 | Surv: ALIVE | Tox:  40.2 | Mass: 0.1561 | UniqA: 10 | Loss:  0.05 | AvgQ:   1.3 | ∇LSTM: 0.06 | Eps: 0.26
+Ep  130 | Rew:    28.4 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0500 | UniqA: 10 | Loss:  0.04 | AvgQ:   1.6 | ∇LSTM: 0.05 | Eps: 0.23
+Ep  140 | Rew:     4.3 | Surv: ALIVE | Tox:  29.6 | Mass: 0.4806 | UniqA: 10 | Loss:  0.06 | AvgQ:   1.9 | ∇LSTM: 0.07 | Eps: 0.20
+Ep  150 | Rew:    -7.9 | Surv: ALIVE | Tox:  27.8 | Mass: 0.7473 | UniqA: 10 | Loss:  0.05 | AvgQ:   2.1 | ∇LSTM: 0.03 | Eps: 0.18
+>>> EVALUATION EP  150 | Det. Return:  -14.32 ±  0.57
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +1.000 |     +0.999
+ Toxicity             |     +0.322 |     +0.348
+ Distance             |     +0.296 |     +0.273
+ Hill                 |     +0.289 |     +0.245
+ Mass                 |     +0.222 |     +0.293
+Ep  160 | Rew:    30.8 | Surv: ALIVE | Tox:  33.3 | Mass: 0.1032 | UniqA: 10 | Loss:  0.05 | AvgQ:   2.4 | ∇LSTM: 0.18 | Eps: 0.16
+Ep  170 | Rew:    28.9 | Surv: ALIVE | Tox:  29.8 | Mass: 0.1767 | UniqA: 10 | Loss:  0.06 | AvgQ:   2.6 | ∇LSTM: 0.10 | Eps: 0.14
+Ep  180 | Rew:    19.8 | Surv: ALIVE | Tox:  24.7 | Mass: 0.2554 | UniqA:  9 | Loss:  0.05 | AvgQ:   2.8 | ∇LSTM: 0.18 | Eps: 0.13
+Ep  190 | Rew:    11.4 | Surv: ALIVE | Tox:  34.3 | Mass: 0.3631 | UniqA: 10 | Loss:  0.05 | AvgQ:   3.0 | ∇LSTM: 0.24 | Eps: 0.12
+Ep  200 | Rew:    38.5 | Surv: ALIVE | Tox:  32.5 | Mass: 0.0682 | UniqA: 10 | Loss:  0.05 | AvgQ:   3.2 | ∇LSTM: 0.27 | Eps: 0.10
+>>> EVALUATION EP  200 | Det. Return:   34.06 ±  8.32  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.989 |     +0.989
+ Toxicity             |     +0.731 |     +0.772
+ Distance             |     -0.362 |     -0.466
+ Hill                 |     +0.731 |     +0.845
+ Mass                 |     -0.544 |     -0.568
+Ep  210 | Rew:    20.6 | Surv: ALIVE | Tox:  35.7 | Mass: 0.2446 | UniqA: 10 | Loss:  0.06 | AvgQ:   3.4 | ∇LSTM: 0.60 | Eps: 0.09
+Ep  220 | Rew:    37.4 | Surv: ALIVE | Tox:  30.8 | Mass: 0.0980 | UniqA:  9 | Loss:  0.05 | AvgQ:   3.6 | ∇LSTM: 0.80 | Eps: 0.08
+Ep  230 | Rew:    18.6 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0500 | UniqA:  9 | Loss:  0.07 | AvgQ:   3.9 | ∇LSTM: 0.39 | Eps: 0.07
+Ep  240 | Rew:    27.8 | Surv: ALIVE | Tox:  43.9 | Mass: 0.0635 | UniqA:  8 | Loss:  0.06 | AvgQ:   4.1 | ∇LSTM: 1.44 | Eps: 0.07
+Ep  250 | Rew:    -0.8 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4929 | UniqA:  6 | Loss:  0.05 | AvgQ:   4.5 | ∇LSTM: 0.56 | Eps: 0.06
+>>> EVALUATION EP  250 | Det. Return:   37.69 ± 11.89  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.888 |     +0.945
+ Toxicity             |     +0.725 |     +0.756
+ Distance             |     -0.466 |     -0.403
+ Hill                 |     +0.681 |     +0.779
+ Mass                 |     -0.670 |     -0.695
+Ep  260 | Rew:    42.8 | Surv: ALIVE | Tox:  31.7 | Mass: 0.1000 | UniqA:  8 | Loss:  0.07 | AvgQ:   4.6 | ∇LSTM: 0.32 | Eps: 0.05
+Ep  270 | Rew:    43.7 | Surv: ALIVE | Tox:  36.5 | Mass: 0.0500 | UniqA:  9 | Loss:  0.06 | AvgQ:   4.9 | ∇LSTM: 0.77 | Eps: 0.05
+Ep  280 | Rew:    44.3 | Surv: ALIVE | Tox:  28.4 | Mass: 0.0798 | UniqA: 10 | Loss:  0.08 | AvgQ:   5.2 | ∇LSTM: 1.30 | Eps: 0.05
+Ep  290 | Rew:    25.5 | Surv: ALIVE | Tox:  48.1 | Mass: 0.1304 | UniqA:  9 | Loss:  0.06 | AvgQ:   5.5 | ∇LSTM: 1.07 | Eps: 0.05
+Ep  300 | Rew:    30.1 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0532 | UniqA:  9 | Loss:  0.07 | AvgQ:   5.8 | ∇LSTM: 0.44 | Eps: 0.05
+>>> EVALUATION EP  300 | Det. Return:   40.21 ± 11.34  <-- NEW BEST MODEL SAVED
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.890 |     +0.932
+ Toxicity             |     +0.733 |     +0.711
+ Distance             |     -0.408 |     -0.326
+ Hill                 |     +0.690 |     +0.740
+ Mass                 |     -0.661 |     -0.636
+Ep  310 | Rew:     3.8 | Surv: DEAD  | Tox:  50.0 | Mass: 0.4047 | UniqA:  5 | Loss:  0.08 | AvgQ:   6.0 | ∇LSTM: 0.31 | Eps: 0.05
+Ep  320 | Rew:    41.8 | Surv: ALIVE | Tox:  23.7 | Mass: 0.1328 | UniqA:  9 | Loss:  0.05 | AvgQ:   6.3 | ∇LSTM: 1.09 | Eps: 0.05
+Ep  330 | Rew:    26.1 | Surv: ALIVE | Tox:  44.3 | Mass: 0.0500 | UniqA:  9 | Loss:  0.06 | AvgQ:   6.6 | ∇LSTM: 0.82 | Eps: 0.05
+Ep  340 | Rew:    41.4 | Surv: ALIVE | Tox:  38.6 | Mass: 0.0500 | UniqA:  8 | Loss:  0.08 | AvgQ:   6.9 | ∇LSTM: 2.15 | Eps: 0.05
+Ep  350 | Rew:    45.2 | Surv: ALIVE | Tox:  37.5 | Mass: 0.0520 | UniqA:  8 | Loss:  0.05 | AvgQ:   7.3 | ∇LSTM: 2.16 | Eps: 0.05
+>>> EVALUATION EP  350 | Det. Return:   33.18 ± 20.69
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.599 |     +0.869
+ Toxicity             |     +0.292 |     +0.466
+ Distance             |     +0.270 |     +0.220
+ Hill                 |     +0.357 |     +0.466
+ Mass                 |     -0.069 |     -0.344
+Ep  360 | Rew:    31.6 | Surv: ALIVE | Tox:  46.6 | Mass: 0.0500 | UniqA:  9 | Loss:  0.10 | AvgQ:   7.6 | ∇LSTM: 0.54 | Eps: 0.05
+Ep  370 | Rew:    49.2 | Surv: ALIVE | Tox:  27.3 | Mass: 0.0500 | UniqA:  8 | Loss:  0.06 | AvgQ:   7.8 | ∇LSTM: 2.00 | Eps: 0.05
+Ep  380 | Rew:    45.8 | Surv: ALIVE | Tox:  37.1 | Mass: 0.0500 | UniqA:  8 | Loss:  0.06 | AvgQ:   8.4 | ∇LSTM: 0.24 | Eps: 0.05
+Ep  390 | Rew:    31.7 | Surv: ALIVE | Tox:  43.4 | Mass: 0.0500 | UniqA:  8 | Loss:  0.08 | AvgQ:   8.6 | ∇LSTM: 0.90 | Eps: 0.05
+Ep  400 | Rew:    21.5 | Surv: DEAD  | Tox:  50.0 | Mass: 0.1188 | UniqA:  7 | Loss:  0.07 | AvgQ:   8.5 | ∇LSTM: 2.92 | Eps: 0.05
+>>> EVALUATION EP  400 | Det. Return:   37.75 ± 14.84
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.770 |     +0.910
+ Toxicity             |     +0.551 |     +0.647
+ Distance             |     -0.052 |     -0.064
+ Hill                 |     +0.555 |     +0.647
+ Mass                 |     -0.425 |     -0.543
+Ep  410 | Rew:    25.7 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0793 | UniqA:  8 | Loss:  0.03 | AvgQ:   8.9 | ∇LSTM: 0.99 | Eps: 0.05
+Ep  420 | Rew:     4.6 | Surv: DEAD  | Tox:  50.0 | Mass: 0.4108 | UniqA:  9 | Loss:  0.06 | AvgQ:   9.2 | ∇LSTM: 1.88 | Eps: 0.05
+Ep  430 | Rew:    40.1 | Surv: ALIVE | Tox:  37.8 | Mass: 0.0554 | UniqA:  8 | Loss:  0.06 | AvgQ:   9.5 | ∇LSTM: 2.09 | Eps: 0.05
+Ep  440 | Rew:    37.0 | Surv: ALIVE | Tox:  39.7 | Mass: 0.0500 | UniqA: 10 | Loss:  0.07 | AvgQ:   9.7 | ∇LSTM: 0.89 | Eps: 0.05
+Ep  450 | Rew:     5.0 | Surv: DEAD  | Tox:  50.0 | Mass: 0.3639 | UniqA:  8 | Loss:  0.08 | AvgQ:   9.8 | ∇LSTM: 1.22 | Eps: 0.05
+>>> EVALUATION EP  450 | Det. Return:   26.03 ± 23.83
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.616 |     +0.912
+ Toxicity             |     -0.017 |     +0.187
+ Distance             |     +0.112 |     +0.240
+ Hill                 |     +0.087 |     +0.187
+ Mass                 |     +0.274 |     -0.042
+Ep  460 | Rew:    40.4 | Surv: ALIVE | Tox:  38.6 | Mass: 0.0500 | UniqA:  9 | Loss:  0.07 | AvgQ:  10.1 | ∇LSTM: 0.47 | Eps: 0.05
+Ep  470 | Rew:    -9.2 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7961 | UniqA:  7 | Loss:  0.04 | AvgQ:  10.5 | ∇LSTM: 0.40 | Eps: 0.05
+Ep  480 | Rew:    35.2 | Surv: ALIVE | Tox:  39.1 | Mass: 0.1101 | UniqA: 10 | Loss:  0.08 | AvgQ:  10.5 | ∇LSTM: 3.33 | Eps: 0.05
+Ep  490 | Rew:    33.5 | Surv: ALIVE | Tox:  46.1 | Mass: 0.0500 | UniqA:  9 | Loss:  0.11 | AvgQ:  11.0 | ∇LSTM: 1.47 | Eps: 0.05
+Ep  500 | Rew:    37.1 | Surv: ALIVE | Tox:  43.8 | Mass: 0.0500 | UniqA:  8 | Loss:  0.11 | AvgQ:  11.1 | ∇LSTM: 1.28 | Eps: 0.05
+>>> EVALUATION EP  500 | Det. Return:   23.71 ± 25.47
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.569 |     +0.886
+ Toxicity             |     +0.119 |     +0.341
+ Distance             |     +0.219 |     +0.296
+ Hill                 |     +0.199 |     +0.341
+ Mass                 |     +0.103 |     -0.201
+Ep  510 | Rew:    13.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.2300 | UniqA:  7 | Loss:  0.08 | AvgQ:  11.3 | ∇LSTM: 0.79 | Eps: 0.05
+Ep  520 | Rew:    -7.7 | Surv: DEAD  | Tox:  50.3 | Mass: 0.7728 | UniqA:  8 | Loss:  0.03 | AvgQ:  11.6 | ∇LSTM: 1.57 | Eps: 0.05
+Ep  530 | Rew:    -9.1 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6530 | UniqA:  8 | Loss:  0.10 | AvgQ:  11.9 | ∇LSTM: 1.88 | Eps: 0.05
+Ep  540 | Rew:    -2.3 | Surv: DEAD  | Tox:  50.0 | Mass: 0.5449 | UniqA:  4 | Loss:  0.07 | AvgQ:  12.2 | ∇LSTM: 0.97 | Eps: 0.05
+Ep  550 | Rew:    -8.7 | Surv: DEAD  | Tox:  50.2 | Mass: 0.7995 | UniqA:  5 | Loss:  0.09 | AvgQ:  12.3 | ∇LSTM: 1.01 | Eps: 0.05
+>>> EVALUATION EP  550 | Det. Return:   17.38 ± 25.31
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.493 |     +0.832
+ Toxicity             |     -0.107 |     +0.058
+ Distance             |     +0.041 |     +0.103
+ Hill                 |     +0.015 |     +0.058
+ Mass                 |     +0.361 |     +0.072
+Ep  560 | Rew:    43.1 | Surv: ALIVE | Tox:  37.5 | Mass: 0.0500 | UniqA:  8 | Loss:  0.09 | AvgQ:  12.5 | ∇LSTM: 2.06 | Eps: 0.05
+Ep  570 | Rew:    32.5 | Surv: DEAD  | Tox:  50.6 | Mass: 0.0500 | UniqA:  8 | Loss:  0.08 | AvgQ:  12.5 | ∇LSTM: 0.70 | Eps: 0.05
+Ep  580 | Rew:    29.5 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0515 | UniqA:  8 | Loss:  0.08 | AvgQ:  12.5 | ∇LSTM: 1.03 | Eps: 0.05
+Ep  590 | Rew:    12.7 | Surv: DEAD  | Tox:  50.0 | Mass: 0.2506 | UniqA:  7 | Loss:  0.06 | AvgQ:  13.0 | ∇LSTM: 0.75 | Eps: 0.05
+Ep  600 | Rew:    39.0 | Surv: ALIVE | Tox:  44.2 | Mass: 0.0500 | UniqA:  9 | Loss:  0.04 | AvgQ:  12.8 | ∇LSTM: 1.69 | Eps: 0.05
+>>> EVALUATION EP  600 | Det. Return:   16.47 ± 21.10
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.454 |     +0.837
+ Toxicity             |     -0.064 |     +0.118
+ Distance             |     +0.074 |     +0.175
+ Hill                 |     +0.044 |     +0.118
+ Mass                 |     +0.317 |     +0.031
+Ep  610 | Rew:    33.9 | Surv: ALIVE | Tox:  39.9 | Mass: 0.0923 | UniqA:  8 | Loss:  0.05 | AvgQ:  13.0 | ∇LSTM: 1.63 | Eps: 0.05
+Ep  620 | Rew:    36.3 | Surv: ALIVE | Tox:  49.0 | Mass: 0.0500 | UniqA:  9 | Loss:  0.05 | AvgQ:  13.2 | ∇LSTM: 1.87 | Eps: 0.05
+Ep  630 | Rew:    33.4 | Surv: ALIVE | Tox:  44.1 | Mass: 0.0679 | UniqA:  6 | Loss:  0.08 | AvgQ:  13.1 | ∇LSTM: 2.24 | Eps: 0.05
+Ep  640 | Rew:    -2.7 | Surv: DEAD  | Tox:  50.7 | Mass: 0.6800 | UniqA:  5 | Loss:  0.10 | AvgQ:  13.3 | ∇LSTM: 0.74 | Eps: 0.05
+Ep  650 | Rew:    26.3 | Surv: DEAD  | Tox:  50.3 | Mass: 0.1141 | UniqA:  9 | Loss:  0.08 | AvgQ:  13.4 | ∇LSTM: 2.85 | Eps: 0.05
+>>> EVALUATION EP  650 | Det. Return:   27.17 ± 12.54
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.587 |     +0.878
+ Toxicity             |     +0.236 |     +0.446
+ Distance             |     +0.261 |     +0.277
+ Hill                 |     +0.293 |     +0.446
+ Mass                 |     -0.034 |     -0.314
+Ep  660 | Rew:    -2.5 | Surv: DEAD  | Tox:  50.3 | Mass: 0.6224 | UniqA:  6 | Loss:  0.05 | AvgQ:  13.6 | ∇LSTM: 1.66 | Eps: 0.05
+Ep  670 | Rew:    43.3 | Surv: ALIVE | Tox:  30.8 | Mass: 0.1184 | UniqA:  7 | Loss:  0.13 | AvgQ:  14.0 | ∇LSTM: 2.16 | Eps: 0.05
+Ep  680 | Rew:    42.4 | Surv: ALIVE | Tox:  33.0 | Mass: 0.1143 | UniqA:  7 | Loss:  0.04 | AvgQ:  13.6 | ∇LSTM: 1.11 | Eps: 0.05
+Ep  690 | Rew:    29.0 | Surv: DEAD  | Tox:  50.3 | Mass: 0.0500 | UniqA:  7 | Loss:  0.10 | AvgQ:  13.9 | ∇LSTM: 0.92 | Eps: 0.05
+Ep  700 | Rew:    25.3 | Surv: DEAD  | Tox:  50.5 | Mass: 0.1139 | UniqA: 10 | Loss:  0.08 | AvgQ:  13.9 | ∇LSTM: 1.13 | Eps: 0.05
+>>> EVALUATION EP  700 | Det. Return:   30.57 ±  8.01
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.844 |     +0.936
+ Toxicity             |     +0.651 |     +0.740
+ Distance             |     -0.363 |     -0.379
+ Hill                 |     +0.624 |     +0.748
+ Mass                 |     -0.567 |     -0.688
+Ep  710 | Rew:    -2.6 | Surv: DEAD  | Tox:  50.1 | Mass: 0.5245 | UniqA:  4 | Loss:  0.09 | AvgQ:  14.4 | ∇LSTM: 0.85 | Eps: 0.05
+Ep  720 | Rew:    -2.7 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6642 | UniqA:  5 | Loss:  0.12 | AvgQ:  14.2 | ∇LSTM: 0.92 | Eps: 0.05
+Ep  730 | Rew:    -4.4 | Surv: DEAD  | Tox:  50.0 | Mass: 0.7036 | UniqA:  4 | Loss:  0.09 | AvgQ:  14.2 | ∇LSTM: 1.25 | Eps: 0.05
+Ep  740 | Rew:    -4.8 | Surv: DEAD  | Tox:  50.6 | Mass: 0.6922 | UniqA:  4 | Loss:  0.11 | AvgQ:  14.9 | ∇LSTM: 1.73 | Eps: 0.05
+Ep  750 | Rew:    25.8 | Surv: DEAD  | Tox:  50.2 | Mass: 0.0500 | UniqA:  7 | Loss:  0.12 | AvgQ:  15.0 | ∇LSTM: 2.04 | Eps: 0.05
+>>> EVALUATION EP  750 | Det. Return:   31.12 ±  9.42
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.761 |     +0.895
+ Toxicity             |     +0.590 |     +0.645
+ Distance             |     -0.097 |     -0.081
+ Hill                 |     +0.590 |     +0.645
+ Mass                 |     -0.466 |     -0.545
+Ep  760 | Rew:    26.8 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0565 | UniqA:  8 | Loss:  0.10 | AvgQ:  14.7 | ∇LSTM: 3.54 | Eps: 0.05
+Ep  770 | Rew:    26.8 | Surv: DEAD  | Tox:  50.5 | Mass: 0.0819 | UniqA:  6 | Loss:  0.08 | AvgQ:  14.5 | ∇LSTM: 0.57 | Eps: 0.05
+Ep  780 | Rew:    23.3 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0500 | UniqA:  7 | Loss:  0.14 | AvgQ:  14.9 | ∇LSTM: 6.12 | Eps: 0.05
+Ep  790 | Rew:    41.1 | Surv: ALIVE | Tox:  33.4 | Mass: 0.1326 | UniqA:  7 | Loss:  0.07 | AvgQ:  15.1 | ∇LSTM: 1.42 | Eps: 0.05
+Ep  800 | Rew:    31.2 | Surv: DEAD  | Tox:  50.3 | Mass: 0.0500 | UniqA:  8 | Loss:  0.11 | AvgQ:  15.0 | ∇LSTM: 4.12 | Eps: 0.05
+>>> EVALUATION EP  800 | Det. Return:   35.58 ± 13.15
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.708 |     +0.882
+ Toxicity             |     +0.569 |     +0.578
+ Distance             |     +0.077 |     +0.060
+ Hill                 |     +0.583 |     +0.578
+ Mass                 |     -0.422 |     -0.486
+Ep  810 | Rew:    -7.8 | Surv: DEAD  | Tox:  50.7 | Mass: 0.8043 | UniqA:  3 | Loss:  0.15 | AvgQ:  14.4 | ∇LSTM: 3.87 | Eps: 0.05
+Ep  820 | Rew:    33.0 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0547 | UniqA:  5 | Loss:  0.10 | AvgQ:  14.6 | ∇LSTM: 2.64 | Eps: 0.05
+Ep  830 | Rew:    42.4 | Surv: ALIVE | Tox:  40.4 | Mass: 0.0500 | UniqA:  9 | Loss:  0.08 | AvgQ:  15.2 | ∇LSTM: 0.80 | Eps: 0.05
+Ep  840 | Rew:    -0.5 | Surv: DEAD  | Tox:  50.3 | Mass: 0.5430 | UniqA:  5 | Loss:  0.07 | AvgQ:  15.2 | ∇LSTM: 2.78 | Eps: 0.05
+Ep  850 | Rew:    -8.5 | Surv: DEAD  | Tox:  50.4 | Mass: 0.8317 | UniqA:  5 | Loss:  0.14 | AvgQ:  15.7 | ∇LSTM: 3.69 | Eps: 0.05
+>>> EVALUATION EP  850 | Det. Return:   32.53 ± 18.78
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.595 |     +0.873
+ Toxicity             |     +0.312 |     +0.493
+ Distance             |     +0.267 |     +0.219
+ Hill                 |     +0.366 |     +0.493
+ Mass                 |     -0.103 |     -0.362
+Ep  860 | Rew:    27.3 | Surv: DEAD  | Tox:  50.0 | Mass: 0.0586 | UniqA:  7 | Loss:  0.10 | AvgQ:  15.3 | ∇LSTM: 1.32 | Eps: 0.05
+Ep  870 | Rew:     2.0 | Surv: DEAD  | Tox:  50.2 | Mass: 0.4087 | UniqA:  4 | Loss:  0.23 | AvgQ:  15.7 | ∇LSTM: 6.14 | Eps: 0.05
+Ep  880 | Rew:    24.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.0500 | UniqA:  7 | Loss:  0.07 | AvgQ:  15.0 | ∇LSTM: 1.22 | Eps: 0.05
+Ep  890 | Rew:    23.1 | Surv: DEAD  | Tox:  50.1 | Mass: 0.1117 | UniqA:  9 | Loss:  0.09 | AvgQ:  14.4 | ∇LSTM: 3.72 | Eps: 0.05
+Ep  900 | Rew:   -11.2 | Surv: DEAD  | Tox:  50.1 | Mass: 0.7464 | UniqA:  6 | Loss:  0.09 | AvgQ:  15.4 | ∇LSTM: 6.50 | Eps: 0.05
+>>> EVALUATION EP  900 | Det. Return:   32.81 ± 18.47
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.682 |     +0.881
+ Toxicity             |     +0.556 |     +0.602
+ Distance             |     +0.068 |     -0.005
+ Hill                 |     +0.582 |     +0.602
+ Mass                 |     -0.377 |     -0.510
+Ep  910 | Rew:     8.1 | Surv: DEAD  | Tox:  50.0 | Mass: 0.2703 | UniqA:  4 | Loss:  0.13 | AvgQ:  15.0 | ∇LSTM: 5.15 | Eps: 0.05
+Ep  920 | Rew:    48.5 | Surv: ALIVE | Tox:  32.8 | Mass: 0.0500 | UniqA:  9 | Loss:  0.12 | AvgQ:  17.1 | ∇LSTM: 7.86 | Eps: 0.05
+Ep  930 | Rew:    48.2 | Surv: ALIVE | Tox:  33.3 | Mass: 0.0500 | UniqA:  8 | Loss:  0.07 | AvgQ:  14.5 | ∇LSTM: 10.05 | Eps: 0.05
+Ep  940 | Rew:    38.3 | Surv: ALIVE | Tox:  39.4 | Mass: 0.0620 | UniqA:  7 | Loss:  0.10 | AvgQ:  15.8 | ∇LSTM: 11.14 | Eps: 0.05
+Ep  950 | Rew:    -9.8 | Surv: DEAD  | Tox:  50.3 | Mass: 0.8860 | UniqA:  5 | Loss:  0.08 | AvgQ:  14.5 | ∇LSTM: 7.94 | Eps: 0.05
+>>> EVALUATION EP  950 | Det. Return:   31.95 ± 18.79
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.624 |     +0.884
+ Toxicity             |     +0.360 |     +0.534
+ Distance             |     +0.226 |     +0.143
+ Hill                 |     +0.405 |     +0.534
+ Mass                 |     -0.161 |     -0.430
+Ep  960 | Rew:    -0.8 | Surv: DEAD  | Tox:  50.1 | Mass: 0.4718 | UniqA:  5 | Loss:  0.11 | AvgQ:  16.4 | ∇LSTM: 12.10 | Eps: 0.05
+Ep  970 | Rew:    48.7 | Surv: ALIVE | Tox:  29.4 | Mass: 0.0500 | UniqA:  8 | Loss:  0.15 | AvgQ:  16.8 | ∇LSTM: 5.43 | Eps: 0.05
+Ep  980 | Rew:    17.2 | Surv: DEAD  | Tox:  50.3 | Mass: 0.1546 | UniqA:  7 | Loss:  0.18 | AvgQ:  17.2 | ∇LSTM: 9.11 | Eps: 0.05
+Ep  990 | Rew:    43.5 | Surv: ALIVE | Tox:  38.1 | Mass: 0.0500 | UniqA: 10 | Loss:  0.16 | AvgQ:  16.9 | ∇LSTM: 16.77 | Eps: 0.05
+Ep 1000 | Rew:    -6.9 | Surv: DEAD  | Tox:  50.1 | Mass: 0.6666 | UniqA:  8 | Loss:  0.10 | AvgQ:  16.8 | ∇LSTM: 11.15 | Eps: 0.05
+>>> EVALUATION EP 1000 | Det. Return:   29.58 ± 20.46
+
+ [CORRELATION MATRIX: NET REWARD VS STATES]
+ Feature              | Pearson    | Spearman  
+----------------------------------------------
+ Distance_Reduction   |     +0.670 |     +0.879
+ Toxicity             |     +0.506 |     +0.530
+ Distance             |     +0.191 |     +0.176
+ Hill                 |     +0.529 |     +0.530
+ Mass                 |     -0.346 |     -0.411
+[INFO] Training plot saved to results/Glioblastoma_training_curve_run5.png
+Training Complete. Best Deterministic Return: 40.20535512780925 ± 11.340353875857891
+
+================================================================================
+ STABILITY CHECK COMPLETE FOR Glioblastoma
+================================================================================
+ Run 1: 42.12
+ Run 2: 2.41
+ Run 3: 40.71
+ Run 4: 43.08
+ Run 5: 40.21
+----------------------------------------
+ Mean Return: 33.70 ± 15.68
+ Selected run 4: copied models/Glioblastoma_drqn_best_run4.pt -> models/Glioblastoma_drqn_best.pt
+ Saved per-run best returns to results/Glioblastoma_stability_runs.csv
+================================================================================
+

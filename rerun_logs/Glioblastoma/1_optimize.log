@@ -1,0 +1,273 @@
+Running on CPU
+Running Optuna Hyperparameter Optimization for Glioblastoma...
+[I 2026-11-30 14:01:41,972] A new study created in memory with name: no-name-2226379c-aba8-4f6e-8112-5086305b698f
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:  -13.82 ±  1.69  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.21 ±  0.56
+>>> EVALUATION EP  150 | Det. Return:  -14.29 ±  0.58
+>>> EVALUATION EP  200 | Det. Return:   36.97 ± 16.88  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:   32.99 ± 18.98
+>>> EVALUATION EP  300 | Det. Return:   35.18 ± 17.27
+>>> EVALUATION EP  350 | Det. Return:   29.55 ± 20.81
+>>> EVALUATION EP  400 | Det. Return:   34.90 ± 16.71
+>>> EVALUATION EP  450 | Det. Return:   38.88 ± 13.08  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  500 | Det. Return:   29.45 ± 13.32
+>>> EVALUATION EP  550 | Det. Return:   20.50 ± 11.50
+>>> EVALUATION EP  600 | Det. Return:   31.10 ± 12.46
+>>> EVALUATION EP  650 | Det. Return:   31.91 ± 17.22
+>>> EVALUATION EP  700 | Det. Return:   13.15 ± 12.94
+>>> EVALUATION EP  750 | Det. Return:   37.41 ± 13.94
+>>> EVALUATION EP  800 | Det. Return:   42.85 ±  8.46  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  850 | Det. Return:   42.15 ± 11.08
+>>> EVALUATION EP  900 | Det. Return:   42.79 ± 10.26
+>>> EVALUATION EP  950 | Det. Return:   41.32 ± 11.81
+>>> EVALUATION EP 1000 | Det. Return:   41.63 ± 12.01
+[I 2026-11-30 14:09:27,864] Trial 0 finished with value: 34.39229772133759 and parameters: {'lr': 0.00012520653814999459, 'gamma': 0.993588597961076, 'batch_size': 16, 'epsilon_decay': 0.9921048352437332}. Best is trial 0 with value: 34.39229772133759.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -8.13 ±  3.92  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.31 ±  0.55
+>>> EVALUATION EP  150 | Det. Return:  -14.21 ±  0.55
+>>> EVALUATION EP  200 | Det. Return:   36.66 ± 12.99  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:    5.49 ± 15.27
+>>> EVALUATION EP  300 | Det. Return:   28.99 ± 12.99
+>>> EVALUATION EP  350 | Det. Return:   39.23 ±  7.01  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  400 | Det. Return:   41.01 ±  4.56  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  450 | Det. Return:   42.60 ±  7.83  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  500 | Det. Return:   42.25 ±  9.48
+>>> EVALUATION EP  550 | Det. Return:   41.49 ± 10.79
+>>> EVALUATION EP  600 | Det. Return:   42.05 ±  8.91
+>>> EVALUATION EP  650 | Det. Return:   42.96 ±  6.08  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  700 | Det. Return:   43.34 ±  5.92  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  750 | Det. Return:   41.96 ± 10.65
+>>> EVALUATION EP  800 | Det. Return:   43.10 ±  8.19
+>>> EVALUATION EP  850 | Det. Return:   42.78 ±  8.68
+>>> EVALUATION EP  900 | Det. Return:   42.55 ±  6.13
+>>> EVALUATION EP  950 | Det. Return:   33.25 ±  5.10
+>>> EVALUATION EP 1000 | Det. Return:   28.11 ±  9.80
+[I 2026-11-30 14:18:00,040] Trial 1 finished with value: 37.41565473499175 and parameters: {'lr': 7.50195444362012e-05, 'gamma': 0.9969436870148595, 'batch_size': 16, 'epsilon_decay': 0.9908178441172819}. Best is trial 1 with value: 37.41565473499175.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -7.34 ±  4.26  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.32 ±  0.55
+>>> EVALUATION EP  150 | Det. Return:   15.17 ± 18.90  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   -5.13 ± 10.17
+>>> EVALUATION EP  250 | Det. Return:    4.68 ± 13.35
+>>> EVALUATION EP  300 | Det. Return:   29.15 ± 21.57  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  350 | Det. Return:   10.38 ± 16.36
+>>> EVALUATION EP  400 | Det. Return:    9.13 ± 15.40
+>>> EVALUATION EP  450 | Det. Return:   18.58 ± 16.61
+>>> EVALUATION EP  500 | Det. Return:   13.38 ± 13.86
+>>> EVALUATION EP  550 | Det. Return:   11.21 ± 13.85
+>>> EVALUATION EP  600 | Det. Return:   25.20 ± 12.66
+>>> EVALUATION EP  650 | Det. Return:   34.42 ± 16.96  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  700 | Det. Return:   38.57 ± 15.67  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  750 | Det. Return:   37.81 ± 13.20
+>>> EVALUATION EP  800 | Det. Return:   42.43 ±  8.41  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  850 | Det. Return:   37.87 ± 12.27
+>>> EVALUATION EP  900 | Det. Return:   33.88 ±  7.41
+>>> EVALUATION EP  950 | Det. Return:   30.60 ± 12.75
+>>> EVALUATION EP 1000 | Det. Return:   42.75 ±  5.72  <-- NEW BEST MODEL SAVED
+[I 2026-11-30 14:27:02,017] Trial 2 finished with value: 37.03002164777436 and parameters: {'lr': 0.00013680095279726916, 'gamma': 0.9975863361275605, 'batch_size': 32, 'epsilon_decay': 0.9941588183010273}. Best is trial 1 with value: 37.41565473499175.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   10.89 ±  8.04  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -2.87 ±  5.26
+>>> EVALUATION EP  150 | Det. Return:   -3.86 ±  6.69
+>>> EVALUATION EP  200 | Det. Return:   -8.30 ±  4.22
+>>> EVALUATION EP  250 | Det. Return:    9.76 ±  9.05
+>>> EVALUATION EP  300 | Det. Return:   22.92 ± 13.03  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  350 | Det. Return:   17.61 ± 12.30
+>>> EVALUATION EP  400 | Det. Return:   41.47 ±  6.59  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  450 | Det. Return:   33.95 ± 20.32
+>>> EVALUATION EP  500 | Det. Return:   19.31 ± 14.06
+>>> EVALUATION EP  550 | Det. Return:   27.21 ±  7.56
+>>> EVALUATION EP  600 | Det. Return:   42.51 ±  4.61  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  650 | Det. Return:   35.05 ±  8.56
+>>> EVALUATION EP  700 | Det. Return:   42.80 ±  4.56  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  750 | Det. Return:   42.72 ±  4.68
+>>> EVALUATION EP  800 | Det. Return:   39.00 ±  5.93
+>>> EVALUATION EP  850 | Det. Return:   33.39 ±  8.69
+>>> EVALUATION EP  900 | Det. Return:   -3.93 ± 12.45
+>>> EVALUATION EP  950 | Det. Return:   -8.69 ±  8.84
+>>> EVALUATION EP 1000 | Det. Return:   -7.59 ± 10.66
+[I 2026-11-30 14:34:38,859] Trial 3 finished with value: 38.23668039667556 and parameters: {'lr': 0.00036000911929116066, 'gamma': 0.9965302308166896, 'batch_size': 16, 'epsilon_decay': 0.993585820939151}. Best is trial 3 with value: 38.23668039667556.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -9.15 ±  3.19  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -7.52 ±  3.92  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:    4.33 ±  6.79  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:  -14.32 ±  0.56
+>>> EVALUATION EP  250 | Det. Return:  -14.24 ±  0.54
+>>> EVALUATION EP  300 | Det. Return:  -14.24 ±  0.55
+>>> EVALUATION EP  350 | Det. Return:  -14.58 ±  0.60
+>>> EVALUATION EP  400 | Det. Return:   12.80 ± 16.55  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  450 | Det. Return:    5.91 ± 16.13
+>>> EVALUATION EP  500 | Det. Return:    5.74 ± 11.62
+>>> EVALUATION EP  550 | Det. Return:   -4.36 ±  9.08
+>>> EVALUATION EP  600 | Det. Return:    6.54 ± 12.13
+>>> EVALUATION EP  650 | Det. Return:   16.66 ± 14.84  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  700 | Det. Return:    8.96 ± 12.53
+>>> EVALUATION EP  750 | Det. Return:   15.00 ± 15.05
+>>> EVALUATION EP  800 | Det. Return:   18.11 ± 16.48  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  850 | Det. Return:   16.52 ± 16.17
+>>> EVALUATION EP  900 | Det. Return:   10.50 ± 15.83
+>>> EVALUATION EP  950 | Det. Return:   12.23 ± 15.17
+>>> EVALUATION EP 1000 | Det. Return:    7.02 ± 16.27
+[I 2026-11-30 14:45:03,403] Trial 4 finished with value: 1.6237241086985321 and parameters: {'lr': 1.7240460099242286e-05, 'gamma': 0.9921584994052229, 'batch_size': 32, 'epsilon_decay': 0.9895612813398957}. Best is trial 3 with value: 38.23668039667556.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -9.13 ±  3.15  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.18 ±  1.87
+>>> EVALUATION EP  150 | Det. Return:  -14.20 ±  0.55
+[OPTUNA] Trial pruned at episode 150 due to poor performance.
+[I 2026-11-30 14:46:04,526] Trial 5 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -3.92 ±  6.73  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -8.50 ±  3.27
+>>> EVALUATION EP  150 | Det. Return:   -5.06 ±  6.93
+[OPTUNA] Trial pruned at episode 150 due to poor performance.
+[I 2026-11-30 14:46:41,843] Trial 6 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:  -14.23 ±  0.54  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   19.97 ± 10.31  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:   24.63 ± 20.93  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   25.90 ± 22.48  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:    6.62 ± 15.05
+>>> EVALUATION EP  300 | Det. Return:   25.88 ± 12.30
+[OPTUNA] Trial pruned at episode 300 due to poor performance.
+[I 2026-11-30 14:49:08,352] Trial 7 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP  100 | Det. Return:   -7.02 ±  4.27  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:   10.09 ±  8.99  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:  -12.94 ±  2.74
+>>> EVALUATION EP  250 | Det. Return:    9.05 ±  8.81
+>>> EVALUATION EP  300 | Det. Return:   -7.85 ±  3.53
+[OPTUNA] Trial pruned at episode 300 due to poor performance.
+[I 2026-11-30 14:51:49,872] Trial 8 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -9.03 ±  3.45  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -6.25 ±  4.73  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:    0.34 ±  7.04  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:  -14.24 ±  0.55
+>>> EVALUATION EP  250 | Det. Return:  -14.29 ±  0.53
+[OPTUNA] Trial pruned at episode 250 due to poor performance.
+[I 2026-11-30 14:53:23,254] Trial 9 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP  100 | Det. Return:    1.14 ± 14.31  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:    7.52 ± 11.92  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   -1.92 ±  7.22
+>>> EVALUATION EP  250 | Det. Return:   10.55 ±  9.92  <-- NEW BEST MODEL SAVED
+[I 2026-11-30 14:55:53,596] Trial 10 pruned. 
+>>> EVALUATION EP  300 | Det. Return:   20.45 ±  9.91  <-- NEW BEST MODEL SAVED
+[OPTUNA] Trial pruned at episode 300 due to poor performance.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -3.16 ±  7.51  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -5.64 ±  5.18
+>>> EVALUATION EP  150 | Det. Return:   -1.02 ±  6.41  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:    0.65 ±  5.23  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:    0.25 ±  5.16
+[OPTUNA] Trial pruned at episode 250 due to poor performance.
+[I 2026-11-30 14:57:05,736] Trial 11 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -3.93 ±  4.27  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -6.01 ±  3.69
+>>> EVALUATION EP  150 | Det. Return:   -7.25 ±  3.62
+[OPTUNA] Trial pruned at episode 150 due to poor performance.
+[I 2026-11-30 14:57:44,295] Trial 12 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -9.38 ±  3.41  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.24 ±  0.55
+>>> EVALUATION EP  150 | Det. Return:   17.92 ± 20.54  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:    9.66 ± 13.26
+>>> EVALUATION EP  250 | Det. Return:   11.12 ± 16.15
+>>> EVALUATION EP  300 | Det. Return:    6.51 ± 13.67
+[OPTUNA] Trial pruned at episode 300 due to poor performance.
+[I 2026-11-30 14:59:30,186] Trial 13 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   13.24 ±  9.74  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.58 ±  0.60
+>>> EVALUATION EP  150 | Det. Return:  -14.19 ±  0.55
+>>> EVALUATION EP  200 | Det. Return:   30.32 ± 18.02  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:   42.81 ±  4.17  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  300 | Det. Return:   38.87 ±  6.62
+>>> EVALUATION EP  350 | Det. Return:   41.50 ±  7.99
+>>> EVALUATION EP  400 | Det. Return:   37.03 ± 15.81
+>>> EVALUATION EP  450 | Det. Return:   35.26 ± 16.61
+>>> EVALUATION EP  500 | Det. Return:   34.93 ± 16.98
+>>> EVALUATION EP  550 | Det. Return:   30.97 ± 20.06
+>>> EVALUATION EP  600 | Det. Return:   31.48 ± 20.04
+>>> EVALUATION EP  650 | Det. Return:   37.19 ± 14.76
+>>> EVALUATION EP  700 | Det. Return:   38.46 ± 13.14
+>>> EVALUATION EP  750 | Det. Return:   25.58 ± 11.24
+>>> EVALUATION EP  800 | Det. Return:   25.76 ± 11.47
+>>> EVALUATION EP  850 | Det. Return:   34.59 ± 17.20
+>>> EVALUATION EP  900 | Det. Return:   23.27 ± 14.72
+>>> EVALUATION EP  950 | Det. Return:   19.45 ± 19.86
+>>> EVALUATION EP 1000 | Det. Return:   32.07 ± 17.11
+[I 2026-11-30 15:07:01,489] Trial 14 finished with value: 38.63625095695187 and parameters: {'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}. Best is trial 14 with value: 38.63625095695187.
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -8.03 ±  3.85  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -5.67 ±  4.56  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:   -2.42 ±  6.71  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   19.25 ±  9.12  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:   14.69 ± 10.19
+>>> EVALUATION EP  300 | Det. Return:   18.79 ±  9.89
+[OPTUNA] Trial pruned at episode 300 due to poor performance.
+[I 2026-11-30 15:08:36,941] Trial 15 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP  100 | Det. Return:   -9.14 ±  3.16  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:   -7.32 ±  4.07  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   12.88 ±  6.99  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:  -14.35 ±  0.55
+>>> EVALUATION EP  300 | Det. Return:  -14.30 ±  0.55
+[OPTUNA] Trial pruned at episode 300 due to poor performance.
+[I 2026-11-30 15:11:21,385] Trial 16 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:   -7.83 ±  4.02  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:   -8.19 ±  4.56
+>>> EVALUATION EP  150 | Det. Return:    7.53 ± 11.23  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   -7.80 ±  4.54
+[OPTUNA] Trial pruned at episode 200 due to poor performance.
+[I 2026-11-30 15:12:14,524] Trial 17 pruned. 
+[INFO] Training seed: 0
+>>> EVALUATION EP   50 | Det. Return:  -14.30 ±  0.55  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  100 | Det. Return:  -14.18 ±  0.56  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:   -5.14 ±  5.38  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   14.33 ± 18.50  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  250 | Det. Return:   35.42 ± 16.07  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  300 | Det. Return:   41.64 ±  8.01  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  350 | Det. Return:   42.24 ±  8.07  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  400 | Det. Return:   42.12 ± 10.41
+>>> EVALUATION EP  450 | Det. Return:   40.63 ± 11.67
+>>> EVALUATION EP  500 | Det. Return:   38.25 ± 13.91
+>>> EVALUATION EP  550 | Det. Return:   39.12 ± 12.64
+>>> EVALUATION EP  600 | Det. Return:   38.29 ± 13.56
+>>> EVALUATION EP  650 | Det. Return:   39.20 ± 13.02
+>>> EVALUATION EP  700 | Det. Return:   38.05 ± 14.22
+>>> EVALUATION EP  750 | Det. Return:   28.87 ±  8.42
+>>> EVALUATION EP  800 | Det. Return:   30.00 ±  8.49
+>>> EVALUATION EP  850 | Det. Return:   39.45 ± 12.86
+>>> EVALUATION EP  900 | Det. Return:   30.52 ±  8.49
+>>> EVALUATION EP  950 | Det. Return:   -3.20 ± 10.17
+>>> EVALUATION EP 1000 | Det. Return:   34.00 ± 15.52
+[I 2026-11-30 15:20:15,453] Trial 18 finished with value: 34.17737952011818 and parameters: {'lr': 8.841915676817523e-05, 'gamma': 0.9886917504907983, 'batch_size': 16, 'epsilon_decay': 0.9850443398215747}. Best is trial 14 with value: 38.63625095695187.
+[INFO] Training seed: 0
+>>> EVALUATION EP  100 | Det. Return:   -7.82 ±  3.91  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  150 | Det. Return:   35.91 ± 17.05  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  200 | Det. Return:   34.70 ± 16.29
+>>> EVALUATION EP  250 | Det. Return:   14.72 ± 11.68
+>>> EVALUATION EP  300 | Det. Return:   21.95 ± 16.42
+>>> EVALUATION EP  350 | Det. Return:   37.52 ±  9.38  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  400 | Det. Return:   39.43 ±  6.93  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  450 | Det. Return:   34.57 ± 14.07
+>>> EVALUATION EP  500 | Det. Return:   40.38 ±  8.46  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  550 | Det. Return:   34.11 ± 12.91
+>>> EVALUATION EP  600 | Det. Return:   42.20 ±  6.00  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  650 | Det. Return:   27.92 ± 10.33
+>>> EVALUATION EP  700 | Det. Return:   43.66 ±  5.66  <-- NEW BEST MODEL SAVED
+>>> EVALUATION EP  750 | Det. Return:   41.87 ±  6.06
+>>> EVALUATION EP  800 | Det. Return:   42.41 ±  9.86
+>>> EVALUATION EP  850 | Det. Return:   43.17 ±  9.50
+>>> EVALUATION EP  900 | Det. Return:   42.13 ± 10.69
+>>> EVALUATION EP  950 | Det. Return:   43.19 ±  6.82
+>>> EVALUATION EP 1000 | Det. Return:   42.50 ± 10.04
+
+Optimization Complete! Best Parameters: {'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+[I 2026-11-30 15:32:44,133] Trial 19 finished with value: 38.00228891599267 and parameters: {'lr': 0.0005349575856744733, 'gamma': 0.9933231453360876, 'batch_size': 64, 'epsilon_decay': 0.9890721307655519}. Best is trial 14 with value: 38.63625095695187.
+Saved optimal parameters to config/Glioblastoma_best_params.json

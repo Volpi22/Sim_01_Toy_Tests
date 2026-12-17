@@ -1,0 +1,42 @@
+
+--------------------------------------------------------------------------------
+ [SOC GRID SEARCH] Finding Optimal Standard-of-Care Dose
+ (scenario: Medium Growth (Typical), tuning seeds 1000-1014, abort at 90% of T_max)
+--------------------------------------------------------------------------------
+  -> Action 1 ( 25%): FAILED   (73% Survival)
+  -> Action 2 ( 50%): FAILED   (13% Survival)
+  -> Action 3 ( 75%): FAILED   (0% Survival)
+  -> Action 4 ( 85%): FAILED   (0% Survival)
+  -> Action 5 ( 90%): FAILED   (0% Survival)
+  -> Action 6 ( 95%): FAILED   (0% Survival)
+  -> Action 7 (100%): FAILED   (0% Survival)
+  -> Action 8 (105%): FAILED   (0% Survival)
+  -> Action 9 (110%): FAILED   (0% Survival)
+  [WARNING] No tier keeps all tuning patients safe; using fallback rule 'lowest'.
+--------------------------------------------------------------------------------
+ Selected Optimal SOC Action: 1 (25%) [fallback: lowest]
+--------------------------------------------------------------------------------
+
+
+================================================================================
+ EVALUATING CLINICAL BASELINE: Standard of Care
+================================================================================
+Low Growth (Late-Stage)      | Acc:  50.0% | MHR:  85.8% | MAT:  51.0
+Medium Growth (Typical)      | Acc:  50.0% | MHR:  79.1% | MAT:  51.0
+High Growth (Early-Stage)    | Acc:  50.0% | MHR:  27.8% | MAT:  51.0
+Resistance (Dead-End)        | Acc:  50.0% | MHR:   0.0% | MAT:  51.0
+Toxicity (Slippery Road)     | Acc:  33.0% | MHR:  82.3% | MAT:  39.8
+
+================================================================================
+ EVALUATING CLINICAL BASELINE: Adaptive Therapy
+================================================================================
+Low Growth (Late-Stage)      | Acc:   5.0% | MHR:  78.8% | MAT:  62.3
+Medium Growth (Typical)      | Acc:   5.0% | MHR:  78.4% | MAT:  62.3
+High Growth (Early-Stage)    | Acc:   5.0% | MHR:  42.7% | MAT:  62.3
+Resistance (Dead-End)        | Acc:   5.0% | MHR:   0.0% | MAT:  62.3
+Toxicity (Slippery Road)     | Acc:   0.0% | MHR:  89.3% | MAT:  51.4
+
+================================================================================
+ ALL BASELINES COMPLETE. Saved to results/Renal_Cell_Carcinoma_clinical_baselines_summary.csv
+================================================================================
+

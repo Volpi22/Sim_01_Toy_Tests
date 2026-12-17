@@ -1,0 +1,3 @@
+Memory,Scenario,Accuracy (%),MHR (%),MAT,MER
+Intact LSTM (Loaded),Medium Growth (Typical),89.0,79.22307408809662,35.82260148740222,36.627959648377946
+Ablated LSTM (Simulated),Medium Growth (Typical),59.0,66.1695327758789,45.08437151105253,25.868853663148847

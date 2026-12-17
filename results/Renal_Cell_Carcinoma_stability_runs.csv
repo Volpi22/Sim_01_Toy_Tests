@@ -1,0 +1,6 @@
+Run,Best Deterministic Return,Best Return Std,Checkpoint,Selected,Seed
+1,41.87842770056789,4.273963717194447,models/Renal_Cell_Carcinoma_drqn_best_run1.pt,False,1
+2,42.516565094746724,7.699149659913502,models/Renal_Cell_Carcinoma_drqn_best_run2.pt,True,2
+3,41.5136560078811,8.145357917406987,models/Renal_Cell_Carcinoma_drqn_best_run3.pt,False,3
+4,39.325209761022826,14.09697114722223,models/Renal_Cell_Carcinoma_drqn_best_run4.pt,False,4
+5,41.62665904338145,9.621740773976997,models/Renal_Cell_Carcinoma_drqn_best_run5.pt,False,5

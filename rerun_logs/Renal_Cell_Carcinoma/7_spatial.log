@@ -1,0 +1,130 @@
+[INFO] Loaded optimized parameters: {'lr': 0.000167568138614885, 'gamma': 0.9917217459406203, 'batch_size': 16, 'epsilon_decay': 0.9898073514917928}
+
+================================================================================
+ TRAINING STAGE 1 (1 Zones Active) | Cancer: Renal_Cell_Carcinoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 101
+    Run 1 Best Deterministic Return: 15.77
+ -> Starting Run 2/5...
+    Training seed: 102
+    Run 2 Best Deterministic Return: 16.80
+ -> Starting Run 3/5...
+    Training seed: 103
+    Run 3 Best Deterministic Return: 41.82
+ -> Starting Run 4/5...
+    Training seed: 104
+    Run 4 Best Deterministic Return: 35.64
+ -> Starting Run 5/5...
+    Training seed: 105
+    Run 5 Best Deterministic Return: 14.86
+
+[SUCCESS] Champion Model for Stage 1 Saved! (Return: 41.82)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 1 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc: 100.0% | MHR:  79.4% | MAT:  24.2
+  [Medium Growth (Typical)] Acc:  90.0% | MHR:  80.5% | MAT:  35.2
+  [High Growth (Early-Stage)] Acc:  65.0% | MHR:  31.5% | MAT:  43.4
+  [Resistance (Dead-End)] Acc:  14.0% | MHR:   0.0% | MAT:  49.7
+  [Toxicity (Slippery Road)] Acc:  67.0% | MHR:  59.9% | MAT:  32.6
+  -> Saved Stage 1 evaluation to results/spatial_expansion/Renal_Cell_Carcinoma_stage_1_eval.csv
+
+================================================================================
+ TRAINING STAGE 2 (6 Zones Active) | Cancer: Renal_Cell_Carcinoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 201
+    Run 1 Best Deterministic Return: 43.37
+ -> Starting Run 2/5...
+    Training seed: 202
+    Run 2 Best Deterministic Return: 39.48
+ -> Starting Run 3/5...
+    Training seed: 203
+    Run 3 Best Deterministic Return: 15.65
+ -> Starting Run 4/5...
+    Training seed: 204
+    Run 4 Best Deterministic Return: 26.44
+ -> Starting Run 5/5...
+    Training seed: 205
+    Run 5 Best Deterministic Return: 21.10
+
+[SUCCESS] Champion Model for Stage 2 Saved! (Return: 43.37)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 2 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  94.0% | MHR:  91.2% | MAT:  31.9
+  [Medium Growth (Typical)] Acc:  91.0% | MHR:  85.0% | MAT:  34.8
+  [High Growth (Early-Stage)] Acc:  85.0% | MHR:  42.5% | MAT:  36.3
+  [Resistance (Dead-End)] Acc:  86.0% | MHR:   0.0% | MAT:  36.2
+  [Toxicity (Slippery Road)] Acc:  65.0% | MHR:  61.5% | MAT:  32.2
+  -> Saved Stage 2 evaluation to results/spatial_expansion/Renal_Cell_Carcinoma_stage_2_eval.csv
+
+================================================================================
+ TRAINING STAGE 3 (10 Zones Active) | Cancer: Renal_Cell_Carcinoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 301
+    Run 1 Best Deterministic Return: 38.59
+ -> Starting Run 2/5...
+    Training seed: 302
+    Run 2 Best Deterministic Return: 14.98
+ -> Starting Run 3/5...
+    Training seed: 303
+    Run 3 Best Deterministic Return: 40.47
+ -> Starting Run 4/5...
+    Training seed: 304
+    Run 4 Best Deterministic Return: 40.01
+ -> Starting Run 5/5...
+    Training seed: 305
+    Run 5 Best Deterministic Return: 43.48
+
+[SUCCESS] Champion Model for Stage 3 Saved! (Return: 43.48)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 3 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  96.0% | MHR:  92.0% | MAT:  31.8
+  [Medium Growth (Typical)] Acc:  92.0% | MHR:  85.4% | MAT:  33.6
+  [High Growth (Early-Stage)] Acc:  88.0% | MHR:  44.6% | MAT:  35.7
+  [Resistance (Dead-End)] Acc:  84.0% | MHR:   0.0% | MAT:  37.0
+  [Toxicity (Slippery Road)] Acc:  71.0% | MHR:  65.0% | MAT:  31.5
+  -> Saved Stage 3 evaluation to results/spatial_expansion/Renal_Cell_Carcinoma_stage_3_eval.csv
+
+================================================================================
+ TRAINING STAGE 4 (14 Zones Active) | Cancer: Renal_Cell_Carcinoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 401
+    Run 1 Best Deterministic Return: 39.42
+ -> Starting Run 2/5...
+    Training seed: 402
+    Run 2 Best Deterministic Return: 20.26
+ -> Starting Run 3/5...
+    Training seed: 403
+    Run 3 Best Deterministic Return: 42.81
+ -> Starting Run 4/5...
+    Training seed: 404
+    Run 4 Best Deterministic Return: 42.46
+ -> Starting Run 5/5...
+    Training seed: 405
+    Run 5 Best Deterministic Return: 37.50
+
+[SUCCESS] Champion Model for Stage 4 Saved! (Return: 42.81)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 4 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  86.0% | MHR:  88.5% | MAT:  36.0
+  [Medium Growth (Typical)] Acc:  86.0% | MHR:  81.1% | MAT:  37.1
+  [High Growth (Early-Stage)] Acc:  82.0% | MHR:  44.6% | MAT:  37.4
+  [Resistance (Dead-End)] Acc:  76.0% | MHR:   0.0% | MAT:  40.5
+  [Toxicity (Slippery Road)] Acc:  57.0% | MHR:  54.9% | MAT:  33.5
+  -> Saved Stage 4 evaluation to results/spatial_expansion/Renal_Cell_Carcinoma_stage_4_eval.csv
+
+================================================================================
+ ALL SPATIAL EXPANSION STAGES COMPLETE FOR Renal_Cell_Carcinoma.
+================================================================================
+

@@ -1,0 +1,18 @@
+Running Frozen 100-Patient Protocol for: Low Growth (Late-Stage)...
+Running Frozen 100-Patient Protocol for: Medium Growth (Typical)...
+Running Frozen 100-Patient Protocol for: High Growth (Early-Stage)...
+Running Frozen 100-Patient Protocol for: Resistance (Dead-End)...
+Running Frozen 100-Patient Protocol for: Toxicity (Slippery Road)...
+
+===============================================================================================
+ FROZEN 100-PATIENT PROTOCOL RESULTS: Renal_Cell_Carcinoma
+===============================================================================================
+Clinical Scenario            | Accuracy (Safety %)  | MHR (%)         | MAT (Max Tox)  
+-----------------------------------------------------------------------------------------------
+Low Growth (Late-Stage)      |                99.0% |           90.6% |           29.14
+Medium Growth (Typical)      |                94.0% |           82.7% |           32.90
+High Growth (Early-Stage)    |                83.0% |           39.1% |           36.31
+Resistance (Dead-End)        |                77.0% |            0.0% |           39.15
+Toxicity (Slippery Road)     |                73.0% |           63.6% |           30.81
+===============================================================================================
+

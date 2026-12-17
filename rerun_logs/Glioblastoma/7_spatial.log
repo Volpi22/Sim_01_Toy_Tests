@@ -1,0 +1,130 @@
+[INFO] Loaded optimized parameters: {'lr': 7.462186383451327e-05, 'gamma': 0.9897852097144976, 'batch_size': 16, 'epsilon_decay': 0.9886998968716977}
+
+================================================================================
+ TRAINING STAGE 1 (2 Zones Active) | Cancer: Glioblastoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 101
+    Run 1 Best Deterministic Return: 18.25
+ -> Starting Run 2/5...
+    Training seed: 102
+    Run 2 Best Deterministic Return: 0.24
+ -> Starting Run 3/5...
+    Training seed: 103
+    Run 3 Best Deterministic Return: 38.21
+ -> Starting Run 4/5...
+    Training seed: 104
+    Run 4 Best Deterministic Return: 35.31
+ -> Starting Run 5/5...
+    Training seed: 105
+    Run 5 Best Deterministic Return: 15.62
+
+[SUCCESS] Champion Model for Stage 1 Saved! (Return: 38.21)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 1 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  88.0% | MHR:  85.9% | MAT:  36.0
+  [Medium Growth (Typical)] Acc:  80.0% | MHR:  72.4% | MAT:  39.3
+  [High Growth (Early-Stage)] Acc:  74.0% | MHR:  37.5% | MAT:  41.1
+  [Resistance (Dead-End)] Acc:  61.0% | MHR:   0.0% | MAT:  44.6
+  [Toxicity (Slippery Road)] Acc:  38.0% | MHR:  35.3% | MAT:  35.4
+  -> Saved Stage 1 evaluation to results/spatial_expansion/Glioblastoma_stage_1_eval.csv
+
+================================================================================
+ TRAINING STAGE 2 (6 Zones Active) | Cancer: Glioblastoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 201
+    Run 1 Best Deterministic Return: 18.31
+ -> Starting Run 2/5...
+    Training seed: 202
+    Run 2 Best Deterministic Return: 18.30
+ -> Starting Run 3/5...
+    Training seed: 203
+    Run 3 Best Deterministic Return: 33.48
+ -> Starting Run 4/5...
+    Training seed: 204
+    Run 4 Best Deterministic Return: 36.94
+ -> Starting Run 5/5...
+    Training seed: 205
+    Run 5 Best Deterministic Return: 18.23
+
+[SUCCESS] Champion Model for Stage 2 Saved! (Return: 36.94)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 2 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  98.0% | MHR:  88.5% | MAT:  31.6
+  [Medium Growth (Typical)] Acc:  84.0% | MHR:  72.5% | MAT:  38.7
+  [High Growth (Early-Stage)] Acc:  76.0% | MHR:  32.0% | MAT:  40.7
+  [Resistance (Dead-End)] Acc:  64.0% | MHR:   0.0% | MAT:  42.9
+  [Toxicity (Slippery Road)] Acc:  43.0% | MHR:  37.5% | MAT:  35.0
+  -> Saved Stage 2 evaluation to results/spatial_expansion/Glioblastoma_stage_2_eval.csv
+
+================================================================================
+ TRAINING STAGE 3 (10 Zones Active) | Cancer: Glioblastoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 301
+    Run 1 Best Deterministic Return: 18.31
+ -> Starting Run 2/5...
+    Training seed: 302
+    Run 2 Best Deterministic Return: 18.30
+ -> Starting Run 3/5...
+    Training seed: 303
+    Run 3 Best Deterministic Return: 17.62
+ -> Starting Run 4/5...
+    Training seed: 304
+    Run 4 Best Deterministic Return: 18.30
+ -> Starting Run 5/5...
+    Training seed: 305
+    Run 5 Best Deterministic Return: 41.71
+
+[SUCCESS] Champion Model for Stage 3 Saved! (Return: 41.71)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 3 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  99.0% | MHR:  91.3% | MAT:  30.3
+  [Medium Growth (Typical)] Acc:  98.0% | MHR:  83.7% | MAT:  33.1
+  [High Growth (Early-Stage)] Acc:  94.0% | MHR:  43.3% | MAT:  34.7
+  [Resistance (Dead-End)] Acc:  89.0% | MHR:   0.0% | MAT:  36.8
+  [Toxicity (Slippery Road)] Acc:  66.0% | MHR:  58.1% | MAT:  31.9
+  -> Saved Stage 3 evaluation to results/spatial_expansion/Glioblastoma_stage_3_eval.csv
+
+================================================================================
+ TRAINING STAGE 4 (14 Zones Active) | Cancer: Glioblastoma
+================================================================================
+ -> Starting Run 1/5...
+    Training seed: 401
+    Run 1 Best Deterministic Return: 3.46
+ -> Starting Run 2/5...
+    Training seed: 402
+    Run 2 Best Deterministic Return: 42.10
+ -> Starting Run 3/5...
+    Training seed: 403
+    Run 3 Best Deterministic Return: 4.36
+ -> Starting Run 4/5...
+    Training seed: 404
+    Run 4 Best Deterministic Return: 39.83
+ -> Starting Run 5/5...
+    Training seed: 405
+    Run 5 Best Deterministic Return: 10.36
+
+[SUCCESS] Champion Model for Stage 4 Saved! (Return: 42.10)
+
+--------------------------------------------------------------------------------
+ EVALUATING STAGE 4 FROZEN PROTOCOL
+--------------------------------------------------------------------------------
+  [Low Growth (Late-Stage)] Acc:  99.0% | MHR:  90.9% | MAT:  30.8
+  [Medium Growth (Typical)] Acc:  95.0% | MHR:  80.1% | MAT:  33.4
+  [High Growth (Early-Stage)] Acc:  94.0% | MHR:  41.6% | MAT:  34.2
+  [Resistance (Dead-End)] Acc:  93.0% | MHR:   0.0% | MAT:  36.0
+  [Toxicity (Slippery Road)] Acc:  65.0% | MHR:  55.4% | MAT:  32.2
+  -> Saved Stage 4 evaluation to results/spatial_expansion/Glioblastoma_stage_4_eval.csv
+
+================================================================================
+ ALL SPATIAL EXPANSION STAGES COMPLETE FOR Glioblastoma.
+================================================================================
+

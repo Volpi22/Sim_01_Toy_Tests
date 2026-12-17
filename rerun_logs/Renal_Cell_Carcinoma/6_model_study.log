@@ -1,0 +1,14 @@
+
+================================================================================
+ RUNNING ZERO-MEMORY ABLATION STUDY: Renal_Cell_Carcinoma
+================================================================================
+Successfully loaded Intact Baseline (Accuracy: 94.0%) from CSV.
+
+Running 100 patients with: Ablated Memory (Zeroed)...
+Saved ablation numbers to results/Renal_Cell_Carcinoma_ablation_summary.csv
+Saved Ablation Chart to results/Renal_Cell_Carcinoma_ablation_chart.png
+
+================================================================================
+ MAPPING LSTM LATENT SPACE (PCA): Renal_Cell_Carcinoma
+================================================================================
+Saved PCA Trajectory to results/Renal_Cell_Carcinoma_pca_trajectory.png/.pdf and _pca_summary.csv
